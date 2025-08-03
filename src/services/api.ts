@@ -1,0 +1,285 @@
+import axios from 'axios';
+import { LoginRequest, LoginResponse, User } from '../types';
+
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://localhost:8000';
+
+const api = axios.create({
+  baseURL: API_BASE_URL,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('access_token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem('access_token');
+      localStorage.removeItem('user');
+      window.location.href = '/login';
+    }
+    return Promise.reject(error);
+  }
+);
+
+export const authApi = {
+  login: async (credentials: LoginRequest): Promise<LoginResponse> => {
+    const response = await api.post('/auth/login', credentials);
+    return response.data;
+  },
+
+  register: async (userData: any) => {
+    const response = await api.post('/auth/register', userData);
+    return response.data;
+  },
+
+  getCurrentUser: async (): Promise<User> => {
+    const response = await api.get('/auth/me');
+    return response.data;
+  },
+};
+
+export const onboardingApi = {
+  getAll: async (params?: any) => {
+    const response = await api.get('/onboarding/', { params });
+    return response.data;
+  },
+
+  getById: async (employeeId: string) => {
+    const response = await api.get(`/onboarding/${employeeId}`);
+    return response.data;
+  },
+
+  create: async (data: any) => {
+    const response = await api.post('/onboarding/', data);
+    return response.data;
+  },
+
+  updateStatus: async (employeeId: string, status: string) => {
+    const response = await api.put(`/onboarding/${employeeId}/status`, null, {
+      params: { status },
+    });
+    return response.data;
+  },
+
+  updateChecklist: async (employeeId: string, checklist: any) => {
+    const response = await api.put(`/onboarding/${employeeId}/checklist`, checklist);
+    return response.data;
+  },
+};
+
+export const immigrationApi = {
+  getAll: async (params?: any) => {
+    const response = await api.get('/immigration', { params });
+    return response.data;
+  },
+
+  getById: async (immigrationId: number) => {
+    const response = await api.get(`/immigration/record/${immigrationId}`);
+    return response.data;
+  },
+
+  getByEmployee: async (employeeId: string) => {
+    const response = await api.get(`/immigration/${employeeId}`);
+    return response.data;
+  },
+
+  create: async (data: any) => {
+    const response = await api.post('/immigration', data);
+    return response.data;
+  },
+
+  update: async (immigrationId: number, data: any) => {
+    const response = await api.put(`/immigration/${immigrationId}`, data);
+    return response.data;
+  },
+
+  updateStatus: async (immigrationId: number, visaStatus: string) => {
+    const response = await api.put(`/immigration/${immigrationId}/status`, null, {
+      params: { visa_status: visaStatus },
+    });
+    return response.data;
+  },
+
+  getExpiringAlerts: async (days: number = 30) => {
+    const response = await api.get('/immigration/alerts/expiring', {
+      params: { days },
+    });
+    return response.data;
+  },
+};
+
+export const timesheetApi = {
+  getAll: async (params?: any) => {
+    const response = await api.get('/timesheets', { params });
+    return response.data;
+  },
+
+  getById: async (timesheetId: number) => {
+    const response = await api.get(`/timesheets/${timesheetId}`);
+    return response.data;
+  },
+
+  create: async (data: any) => {
+    const response = await api.post('/timesheets', data);
+    return response.data;
+  },
+
+  update: async (timesheetId: number, data: any) => {
+    const response = await api.put(`/timesheets/${timesheetId}`, data);
+    return response.data;
+  },
+
+  submit: async (timesheetId: number) => {
+    const response = await api.put(`/timesheets/${timesheetId}/submit`);
+    return response.data;
+  },
+
+  approve: async (timesheetId: number) => {
+    const response = await api.put(`/timesheets/${timesheetId}/approve`);
+    return response.data;
+  },
+
+  pushback: async (timesheetId: number, reason: string) => {
+    const response = await api.put(`/timesheets/${timesheetId}/pushback`, null, {
+      params: { reason },
+    });
+    return response.data;
+  },
+
+  getPendingCount: async () => {
+    const response = await api.get('/timesheets/pending/count');
+    return response.data;
+  },
+};
+
+export const contractApi = {
+  getAll: async (params?: any) => {
+    const response = await api.get('/contracts', { params });
+    return response.data;
+  },
+
+  getById: async (contractId: number) => {
+    const response = await api.get(`/contracts/${contractId}`);
+    return response.data;
+  },
+
+  create: async (data: any) => {
+    const response = await api.post('/contracts', data);
+    return response.data;
+  },
+
+  update: async (contractId: number, data: any) => {
+    const response = await api.put(`/contracts/${contractId}`, data);
+    return response.data;
+  },
+
+  approve: async (contractId: number) => {
+    const response = await api.put(`/contracts/${contractId}/approve`);
+    return response.data;
+  },
+
+  reject: async (contractId: number, reason: string) => {
+    const response = await api.put(`/contracts/${contractId}/reject`, { reason });
+    return response.data;
+  },
+
+  getUnderMargin: async (threshold: number = 20) => {
+    const response = await api.get('/contracts/under-margin', {
+      params: { threshold },
+    });
+    return response.data;
+  },
+};
+
+export const dashboardApi = {
+  getStats: async () => {
+    const response = await api.get('/dashboard/stats');
+    return response.data;
+  },
+
+  getRecentActivity: async (limit: number = 10) => {
+    const response = await api.get('/dashboard/recent-activity', {
+      params: { limit },
+    });
+    return response.data;
+  },
+
+  getAlerts: async () => {
+    const response = await api.get('/dashboard/alerts');
+    return response.data;
+  },
+
+  getMetrics: async () => {
+    const response = await api.get('/dashboard/metrics');
+    return response.data;
+  },
+};
+
+export const dropdownApi = {
+  getCategories: async () => {
+    const response = await api.get('/dropdown-manager/categories');
+    return response.data;
+  },
+
+  getOptions: async (category: string) => {
+    const response = await api.get(`/dropdown-manager/${category}`);
+    return response.data;
+  },
+
+  addOption: async (category: string, value: string) => {
+    const response = await api.post(`/dropdown-manager/${category}`, null, {
+      params: { value },
+    });
+    return response.data;
+  },
+
+  getSuggestions: async (category: string, query: string, limit: number = 5) => {
+    const response = await api.get(`/dropdown-manager/${category}/suggestions`, {
+      params: { query, limit },
+    });
+    return response.data;
+  },
+};
+
+export const consultantRecordApi = {
+  getAll: async (params?: any) => {
+    const response = await api.get('/consultant-records/', { params });
+    return response.data;
+  },
+
+  getById: async (recordId: number) => {
+    const response = await api.get(`/consultant-records/${recordId}`);
+    return response.data;
+  },
+
+  create: async (data: any) => {
+    const response = await api.post('/consultant-records/', data);
+    return response.data;
+  },
+
+  update: async (recordId: number, data: any) => {
+    const response = await api.put(`/consultant-records/${recordId}`, data);
+    return response.data;
+  },
+
+  delete: async (recordId: number) => {
+    const response = await api.delete(`/consultant-records/${recordId}`);
+    return response.data;
+  },
+
+  getStats: async () => {
+    const response = await api.get('/consultant-records/stats/summary');
+    return response.data;
+  },
+};
+
+export default api;
