@@ -337,11 +337,11 @@ const ConsultantRecordForm: React.FC = () => {
             <TableForm>
               {formFields.map((field) => (
                 <tr key={field.name}>
-                  <td className="py-2 pr-4 text-right font-medium text-gray-700 align-top w-1/3">
+                  <td className="py-2 pr-4 text-right font-medium text-gray-700 align-top w-full sm:w-1/3">
                     {field.label}
                     {field.required && <span className="text-red-500 ml-1">*</span>}
                   </td>
-                  <td className="py-2 w-2/3">
+                  <td className="py-2 w-full sm:w-2/3">
                     <FormField
                       label=""
                       name={field.name}

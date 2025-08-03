@@ -145,11 +145,11 @@ const ImmigrationList: React.FC = () => {
       >
         {/* Desktop filter layout */}
         <div className="hidden lg:block">
-          <div className="table-form">
+          <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200 table-form">
             <table>
               <tbody>
                 <tr>
-                  <td className="w-1/4">Employee Filter:</td>
+                  <td className="w-full sm:w-1/4">Employee Filter:</td>
                   <td>
                     <input
                       type="text"

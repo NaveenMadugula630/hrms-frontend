@@ -90,11 +90,11 @@ const OnboardingList: React.FC = () => {
       >
         {/* Desktop filter layout */}
         <div className="hidden lg:block">
-          <div className="table-form">
+          <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200 table-form">
             <table>
               <tbody>
                 <tr>
-                  <td className="w-1/4">Search:</td>
+                  <td className="w-full sm:w-1/4">Search:</td>
                   <td>
                     <div className="relative">
                       <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />

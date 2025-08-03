@@ -251,11 +251,11 @@ const ComplianceList: React.FC = () => {
         
         {/* Desktop filter layout */}
         <div className="hidden lg:block">
-          <div className="table-form">
+          <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200 table-form">
             <table>
               <tbody>
                 <tr>
-                  <td className="form-label w-1/4">Search:</td>
+                  <td className="form-label w-full sm:w-1/4">Search:</td>
                   <td className="form-input-cell">
                     <div className="relative">
                       <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
