@@ -18,9 +18,9 @@ const Layout: React.FC = () => {
         />
       )}
       
-      <div className="flex pt-16">
+      <div className="flex pt-16 w-full">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        <main className="flex-1 lg:ml-64">
+        <main className="flex-1 lg:ml-64 w-full overflow-x-hidden">
           <div className="p-6 sm:p-8 lg:p-10 max-w-7xl mx-auto">
             <Outlet />
           </div>

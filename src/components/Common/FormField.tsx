@@ -134,26 +134,33 @@ const FormField: React.FC<FormFieldProps> = ({
 
   if (label === '') {
     return (
-      <div className="w-full">
-        {renderInput()}
-        {error && (
-          <div className="text-red-600 text-xs sm:text-sm mt-1 px-1">{error}</div>
-        )}
-      </div>
+      <tr className="table-form">
+        <td></td>
+        <td>
+          {renderInput()}
+          {error && (
+            <div className="text-red-600 text-xs sm:text-sm mt-1 px-1">{error}</div>
+          )}
+        </td>
+      </tr>
     );
   }
 
   return (
-    <div className="space-y-1 sm:space-y-2">
-      <label htmlFor={name} className="block text-sm sm:text-base font-medium text-gray-700">
-        {label}
-        {required && <span className="text-red-500 ml-1">*</span>}
-      </label>
-      {renderInput()}
-      {error && (
-        <div className="text-red-600 text-xs sm:text-sm mt-1 px-1">{error}</div>
-      )}
-    </div>
+    <tr className="table-form">
+      <td>
+        <label htmlFor={name} className="block text-sm sm:text-base font-medium text-gray-700">
+          {label}
+          {required && <span className="text-red-500 ml-1">*</span>}
+        </label>
+      </td>
+      <td>
+        {renderInput()}
+        {error && (
+          <div className="text-red-600 text-xs sm:text-sm mt-1 px-1">{error}</div>
+        )}
+      </td>
+    </tr>
   );
 };
 

@@ -14,7 +14,7 @@ const TableForm: React.FC<TableFormProps> = ({
   return (
     <div className="w-full">
       <form onSubmit={onSubmit} className="w-full">
-        <div className="overflow-x-auto shadow-sm rounded-lg border border-gray-200">
+        <div className="shadow-sm rounded-lg border border-gray-200 sm:overflow-x-auto">
           <table className={`w-full border-collapse bg-white ${className}`}>
             <tbody className="divide-y divide-gray-200">
               {React.Children.map(children, (child, index) => {
