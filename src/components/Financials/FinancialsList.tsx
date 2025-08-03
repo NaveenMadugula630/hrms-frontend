@@ -196,7 +196,7 @@ const FinancialsList: React.FC = () => {
   }
 
   return (
-    <div className="space-y-4 sm:space-y-6">
+    <div className="space-y-4">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
         <h1 className="text-xl sm:text-2xl font-bold text-gray-900">Financials Management</h1>
@@ -397,27 +397,27 @@ const FinancialsList: React.FC = () => {
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {financialRecords.length > 0 ? (
-                financialRecords.map((record) => (
+                financialRecords.slice(0, 15).map((record) => (
                   <tr key={record.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-4">
+                    <td className="px-3 py-2 table-row">
                       <div>
                         <div className="text-sm font-medium text-gray-900">{record.employee_name}</div>
                         <div className="text-sm text-gray-500">{record.employee_id}</div>
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-sm text-gray-900">
+                    <td className="px-3 py-2 text-sm text-gray-900 table-row">
                       <div>
                         <div className="font-medium">#{record.contract_id}</div>
                         <div className="text-xs text-gray-500">{record.employment_type}</div>
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-sm text-gray-900">
+                    <td className="px-3 py-2 text-sm text-gray-900 table-row">
                       <div>
                         <div className="font-medium">${record.pay_rate} / ${record.bill_rate}</div>
                         <div className="text-xs text-gray-500">Pay / Bill</div>
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-sm text-gray-900">
+                    <td className="px-3 py-2 text-sm text-gray-900 table-row">
                       <div>
                         <div className="font-medium">${record.total_overhead}</div>
                         <div className="text-xs text-gray-500">
@@ -425,7 +425,7 @@ const FinancialsList: React.FC = () => {
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-4">
+                    <td className="px-3 py-2 table-row">
                       <div>
                         <div className={`text-sm font-medium ${getMarginColor(record.margin_percentage)}`}>
                           ${record.margin} ({record.margin_percentage.toFixed(1)}%)
@@ -436,10 +436,10 @@ const FinancialsList: React.FC = () => {
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-sm font-medium text-gray-900">
+                    <td className="px-3 py-2 text-sm font-medium text-gray-900 table-row">
                       {record.incentive_percentage}%
                     </td>
-                    <td className="px-4 py-4">
+                    <td className="px-3 py-2 table-row">
                       <div>
                         <div className="text-sm font-medium text-gray-900">
                           ${record.total_incentive.toFixed(0)}
@@ -449,7 +449,7 @@ const FinancialsList: React.FC = () => {
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-4">
+                    <td className="px-3 py-2 table-row">
                       <div className="flex items-center">
                         {getStatusIcon(record.status)}
                         <span className={`status-badge ml-2 ${getStatusColor(record.status)}`}>
@@ -457,7 +457,7 @@ const FinancialsList: React.FC = () => {
                         </span>
                       </div>
                     </td>
-                    <td className="px-4 py-4">
+                    <td className="px-3 py-2 table-row">
                       <div className="flex space-x-2">
                         {canEdit && (
                           <ActionButton
@@ -477,7 +477,7 @@ const FinancialsList: React.FC = () => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={9} className="px-4 py-8 text-center text-gray-500">
+                  <td colSpan={9} className="px-3 py-8 text-center text-gray-500">
                     No financial records found
                   </td>
                 </tr>
@@ -490,8 +490,8 @@ const FinancialsList: React.FC = () => {
         <div className="xl:hidden">
           {financialRecords.length > 0 ? (
             <div className="divide-y divide-gray-200">
-              {financialRecords.map((record) => (
-                <div key={record.id} className="p-4 space-y-3">
+              {financialRecords.slice(0, 15).map((record) => (
+                <div key={record.id} className="px-3 py-2 space-y-2">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <h4 className="text-sm font-medium text-gray-900">
@@ -508,7 +508,7 @@ const FinancialsList: React.FC = () => {
                     </div>
                   </div>
                   
-                  <div className="grid grid-cols-2 gap-3 text-sm">
+                  <div className="compact-grid text-sm">
                     <div>
                       <span className="text-gray-600">Pay/Bill Rate:</span>
                       <div className="font-medium">${record.pay_rate} / ${record.bill_rate}</div>
@@ -565,7 +565,7 @@ const FinancialsList: React.FC = () => {
               ))}
             </div>
           ) : (
-            <div className="p-8 text-center text-gray-500">
+            <div className="px-3 py-6 text-center text-gray-500">
               No financial records found
             </div>
           )}

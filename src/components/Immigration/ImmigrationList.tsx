@@ -116,7 +116,7 @@ const ImmigrationList: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <PageHeader
         title="Immigration"
         subtitle="Manage visa status, compliance, and immigration records"

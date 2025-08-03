@@ -63,7 +63,7 @@ const OnboardingList: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <PageHeader
         title="Employee Onboarding"
         subtitle="Manage employee onboarding process and track progress"
@@ -209,7 +209,7 @@ const OnboardingList: React.FC = () => {
 
                   return (
                     <tr key={employee.id} className="hover:bg-gray-50">
-                      <td className="px-4 py-4">
+                      <td className="px-3 py-3 table-row">
                         <div>
                           <div className="text-sm font-medium text-gray-900">
                             {employee.first_name} {employee.last_name}
@@ -218,20 +218,20 @@ const OnboardingList: React.FC = () => {
                           <div className="text-xs text-gray-400">ID: {employee.employee_id}</div>
                         </div>
                       </td>
-                      <td className="px-4 py-4 text-sm text-gray-900">{employee.position}</td>
-                      <td className="px-4 py-4 text-sm text-gray-900">{employee.department}</td>
-                      <td className="px-4 py-4 text-sm text-gray-900">
+                      <td className="px-3 py-3 table-row text-sm text-gray-900">{employee.position}</td>
+                      <td className="px-3 py-3 table-row text-sm text-gray-900">{employee.department}</td>
+                      <td className="px-3 py-3 table-row text-sm text-gray-900">
                         {new Date(employee.start_date).toLocaleDateString()}
                       </td>
-                      <td className="px-4 py-4">
+                      <td className="px-3 py-3 table-row">
                         <span className={`status-badge ${getStatusColor(employee.onboarding_status)}`}>
                           {employee.onboarding_status.replace('_', ' ')}
                         </span>
                       </td>
-                      <td className="px-4 py-4 text-sm text-gray-900">
+                      <td className="px-3 py-3 table-row text-sm text-gray-900">
                         {employee.spoc_assigned || 'Not Assigned'}
                       </td>
-                      <td className="px-4 py-4">
+                      <td className="px-3 py-3 table-row">
                         <div className="flex items-center">
                           <div className="w-full bg-gray-200 rounded-full h-2 mr-2">
                             <div
@@ -245,7 +245,7 @@ const OnboardingList: React.FC = () => {
                         </div>
                       </td>
                       {canEdit && (
-                        <td className="px-4 py-4">
+                        <td className="px-3 py-3 table-row">
                           <ActionButton
                             action="edit"
                             onClick={() => navigate(`/onboarding/edit/${employee.employee_id}`)}

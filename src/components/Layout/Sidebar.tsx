@@ -45,22 +45,17 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   );
 
   return (
-    <aside className={`
-      fixed top-16 left-0 z-40 w-64 h-[calc(100vh-4rem)] bg-white border-r border-gray-200 shadow-lg
-      transform transition-transform duration-300 ease-in-out
-      ${isOpen ? 'translate-x-0' : '-translate-x-full'}
-      lg:translate-x-0 lg:static lg:top-0 lg:h-screen lg:shadow-sm
-    `}>
-      {/* Mobile close button */}
-      <div className="lg:hidden flex items-center justify-between p-4 border-b border-gray-200">
-        <div className="flex items-center space-x-3">
-          <img  
-            src="/home/ubuntu/attachments/6ccde325-ac55-4a0f-a134-134a708b3b18/tekgence_color_Logo.png" 
-            alt="Tekgence" 
-            className="h-6 w-auto"
-          />
-          <h1 className="text-lg font-bold text-gray-900">HRMS</h1>
-        </div>
+    <aside 
+      className={`
+        fixed top-16 left-0 z-40 h-[calc(100vh-4rem)] bg-white border-r border-gray-200 shadow-lg
+        transform transition-all duration-300 ease-in-out
+        ${isOpen ? 'translate-x-0' : '-translate-x-full'}
+        lg:translate-x-0 lg:static lg:top-0 lg:h-screen lg:shadow-sm
+        responsive-sidebar
+      `}
+    >
+      {/* Mobile close button - no logo duplication */}
+      <div className="lg:hidden flex items-center justify-end p-3 border-b border-gray-200">
         <button
           onClick={onClose}
           className="p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors"
@@ -69,52 +64,44 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         </button>
       </div>
 
-      {/* Desktop header */}
-      <div className="hidden lg:flex items-center justify-center h-16 px-4 border-b border-gray-200">
-        <div className="flex items-center space-x-3">
-          <img  
-            src="/home/ubuntu/attachments/6ccde325-ac55-4a0f-a134-134a708b3b18/tekgence_color_Logo.png" 
-            alt="Tekgence" 
-            className="h-8 w-auto"
-          />
-          <h1 className="text-xl font-bold text-gray-900">HRMS</h1>
-        </div>
-      </div>
+      {/* Desktop header - no logo, just spacing */}
+      <div className="hidden lg:block h-16 border-b border-gray-200"></div>
       
-      <nav className="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+      <nav className="flex-1 px-2 py-4 space-y-1 overflow-y-auto">
         {filteredNavigation.map((item) => (
           <NavLink
             key={item.name}
             to={item.href}
             onClick={() => onClose()}
             className={({ isActive }) =>
-              `group flex items-center px-3 py-3 text-sm font-medium rounded-lg transition-colors ${
+              `group flex items-center px-2 py-2 text-sm font-medium rounded-lg transition-colors ${
                 isActive
                   ? 'bg-blue-100 text-blue-700 border-r-2 border-blue-500'
                   : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
               }`
             }
+            title={item.name}
           >
             <item.icon
-              className="flex-shrink-0 w-5 h-5 mr-3"
+              className="flex-shrink-0 w-4 h-4 mr-2"
               aria-hidden="true"
             />
-            <span className="truncate">{item.name}</span>
+            <span className="truncate text-xs lg:text-sm">{item.name}</span>
           </NavLink>
         ))}
       </nav>
       
-      <div className="flex-shrink-0 px-4 py-4 border-t border-gray-200">
+      <div className="flex-shrink-0 px-2 py-3 border-t border-gray-200">
         <div className="flex items-center">
           <div className="flex-shrink-0">
-            <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
-              <span className="text-sm font-medium text-white">
+            <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
+              <span className="text-xs font-medium text-white">
                 {user?.first_name?.[0]}{user?.last_name?.[0]}
               </span>
             </div>
           </div>
-          <div className="ml-3 min-w-0 flex-1">
-            <p className="text-sm font-medium text-gray-700 truncate">
+          <div className="ml-2 min-w-0 flex-1">
+            <p className="text-xs font-medium text-gray-700 truncate">
               {user?.first_name} {user?.last_name}
             </p>
             <p className="text-xs text-gray-500 capitalize truncate">{user?.role}</p>

@@ -134,7 +134,7 @@ const Dashboard: React.FC = () => {
       <TrustIndicators />
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
         {statCards.map((card, index) => (
           <StatCard
             key={index}
@@ -155,7 +155,7 @@ const Dashboard: React.FC = () => {
       {/* Featured Modules */}
       <FeaturedModules />
 
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 lg:gap-10">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 lg:gap-6">
         {/* Recent Activity */}
         <Card 
           title="Recent Activity" 
@@ -164,9 +164,9 @@ const Dashboard: React.FC = () => {
           className="h-fit"
         >
           {recentActivity.length > 0 ? (
-            <div className="space-y-4">
-              {recentActivity.slice(0, 5).map((activity, index) => (
-                <div key={index} className="flex items-center justify-between p-4 bg-neutral-50 dark:bg-dark-700 rounded-lg hover:bg-neutral-100 dark:hover:bg-dark-600 transition-colors">
+            <div className="space-y-3">
+              {recentActivity.slice(0, 8).map((activity, index) => (
+                <div key={index} className="flex items-center justify-between px-3 py-2 bg-neutral-50 dark:bg-dark-700 rounded-lg hover:bg-neutral-100 dark:hover:bg-dark-600 transition-colors">
                   <div className="flex-1">
                     <div className="flex items-center space-x-3">
                       <div className="w-2 h-2 bg-primary-500 rounded-full"></div>
@@ -198,11 +198,11 @@ const Dashboard: React.FC = () => {
           className="h-fit"
         >
           {alerts.length > 0 ? (
-            <div className="space-y-4">
-              {alerts.slice(0, 5).map((alert, index) => (
+            <div className="space-y-3">
+              {alerts.slice(0, 8).map((alert, index) => (
                 <div
                   key={index}
-                  className={`p-4 rounded-lg border-l-4 ${
+                  className={`px-3 py-2 rounded-lg border-l-4 ${
                     alert.severity === 'high' 
                       ? 'bg-error-50 border-error-500' 
                       : alert.severity === 'medium'

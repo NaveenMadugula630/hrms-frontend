@@ -111,7 +111,7 @@
   }
   
   .table-form td {
-    @apply px-4 py-3 border-b border-gray-100;
+    @apply px-3 py-2 border-b border-gray-100;
     @apply block sm:table-cell;
   }
   
@@ -138,14 +138,118 @@
   
   .btn-primary {
     @apply inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500;
+    min-height: 44px;
   }
   
   .btn-secondary {
     @apply inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500;
+    min-height: 44px;
   }
   
   .status-badge {
     @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  /* Responsive Sidebar Styles */
+  .responsive-sidebar {
+    width: 220px;
+    max-width: 15vw;
+    min-width: 60px;
+  }
+
+  @media (max-width: 767px) {
+    .responsive-sidebar {
+      width: 280px;
+      max-width: 80vw;
+      min-width: 280px;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .responsive-sidebar {
+      width: 180px;
+      max-width: 12vw;
+      min-width: 60px;
+    }
+  }
+
+  /* Main Content Wrapper */
+  .main-content-wrapper {
+    width: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    .main-content-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+  }
+
+  /* Compact Spacing Classes */
+  .card-header {
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+
+  .form-group {
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+
+  /* Compact Table Styles */
+  .table-row {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .compact-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+  }
+
+  /* Sidebar Width Variables */
+  .lg\:ml-sidebar-width {
+    margin-left: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .lg\:ml-sidebar-width {
+      margin-left: 220px;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .lg\:ml-sidebar-width {
+      margin-left: 180px;
+    }
+  }
+
+  /* Compact Header Styles */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  h1 {
+    @apply text-2xl leading-tight;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    @apply text-xl leading-tight;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    @apply text-lg leading-snug;
+    padding: 6px 10px;
+    margin-bottom: 10px;
+  }
+
+  h4 {
+    @apply text-base leading-snug;
+    padding: 6px 10px;
+    margin-bottom: 8px;
   }
   
   .status-pending {
