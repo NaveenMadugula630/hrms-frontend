@@ -22,6 +22,7 @@ import ComplianceList from './components/Compliance/ComplianceList';
 import ComplianceForm from './components/Compliance/ComplianceForm';
 import SalesList from './components/Sales/SalesList';
 import ConsultantRecordForm from './components/ConsultantRecords/ConsultantRecordForm';
+import SettingsList from './components/Settings/SettingsList';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, loading } = useAuth();
@@ -89,7 +90,7 @@ const AppRoutes: React.FC = () => {
         <Route path="consultant-records/edit/:recordId" element={<ConsultantRecordForm />} />
         <Route path="consultant-records/view/:recordId" element={<ConsultantRecordForm />} />
         <Route path="reports" element={<div className="p-6">Reports Module - Coming Soon</div>} />
-        <Route path="settings" element={<div className="p-6">Settings Module - Coming Soon</div>} />
+        <Route path="settings" element={<SettingsList />} />
       </Route>
     </Routes>
   );

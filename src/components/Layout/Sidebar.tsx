@@ -37,7 +37,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     { name: 'Financials', href: '/financials', icon: DollarSign, module: 'financials' },
     { name: 'Compliance', href: '/compliance', icon: Shield, module: 'compliance' },
     { name: 'Reports', href: '/reports', icon: BarChart3, module: 'reports' },
-    { name: 'Settings', href: '/settings', icon: Settings, module: 'authentication' },
+    { name: 'Settings', href: '/settings', icon: Settings, module: 'settings' },
   ];
 
   const filteredNavigation = navigation.filter(item => 

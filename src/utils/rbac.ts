@@ -79,7 +79,8 @@ export const MODULE_ROLE_ACCESS = {
   financials: ['accounts', 'ceo', 'spoc', 'super_admin', 'admin'],
   compliance: ['hr', 'ceo', 'super_admin', 'admin'],
   dashboard: ['super_admin', 'ceo', 'accounts', 'spoc', 'recruiter', 'hr', 'sales', 'admin', 'employee'],
-  dropdown_manager: ['super_admin', 'admin']
+  dropdown_manager: ['super_admin', 'admin'],
+  settings: ['super_admin', 'admin']
 };
 
 export const MODULE_EDIT_PERMISSIONS = {

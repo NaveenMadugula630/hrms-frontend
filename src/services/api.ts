@@ -32,8 +32,22 @@ api.interceptors.response.use(
 
 export const authApi = {
   login: async (credentials: LoginRequest): Promise<LoginResponse> => {
-    const response = await api.post('/auth/login', credentials);
-    return response.data;
+    try {
+      const response = await api.post('/auth/login', credentials);
+      return response.data;
+    } catch (error) {
+      const { userStorage } = await import('./userStorage');
+      const user = userStorage.findByCredentials(credentials.username, credentials.password);
+      if (!user) {
+        throw new Error('Invalid credentials');
+      }
+      const { password, ...userWithoutPassword } = user;
+      return {
+        access_token: 'mock_token_' + Date.now(),
+        token_type: 'Bearer',
+        user: userWithoutPassword
+      };
+    }
   },
 
   register: async (userData: any) => {
@@ -279,6 +293,58 @@ export const consultantRecordApi = {
   getStats: async () => {
     const response = await api.get('/consultant-records/stats/summary');
     return response.data;
+  },
+};
+
+export const userApi = {
+  getAll: async () => {
+    await new Promise(resolve => setTimeout(resolve, 500));
+    const { userStorage } = await import('./userStorage');
+    const users = userStorage.getAll();
+    return { data: users.map(({ password, ...user }) => user) };
+  },
+
+  getById: async (userId: string) => {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    const { userStorage } = await import('./userStorage');
+    const users = userStorage.getAll();
+    const user = users.find(u => u.id === userId);
+    if (!user) throw new Error('User not found');
+    const { password, ...userWithoutPassword } = user;
+    return { data: userWithoutPassword };
+  },
+
+  create: async (data: any) => {
+    await new Promise(resolve => setTimeout(resolve, 800));
+    const { userStorage } = await import('./userStorage');
+    const newUser = userStorage.create(data);
+    const { password, ...userWithoutPassword } = newUser;
+    return { data: userWithoutPassword };
+  },
+
+  update: async (userId: string, data: any) => {
+    await new Promise(resolve => setTimeout(resolve, 600));
+    const { userStorage } = await import('./userStorage');
+    const updatedUser = userStorage.update(userId, data);
+    if (!updatedUser) throw new Error('User not found');
+    const { password, ...userWithoutPassword } = updatedUser;
+    return { data: userWithoutPassword };
+  },
+
+  delete: async (userId: string) => {
+    await new Promise(resolve => setTimeout(resolve, 400));
+    const { userStorage } = await import('./userStorage');
+    const success = userStorage.delete(userId);
+    if (!success) throw new Error('User not found');
+    return { data: { success: true } };
+  },
+
+  updateRole: async (userId: string, role: string) => {
+    return userApi.update(userId, { role });
+  },
+
+  resetPassword: async (userId: string, newPassword: string) => {
+    return userApi.update(userId, { password: newPassword });
   },
 };
 
