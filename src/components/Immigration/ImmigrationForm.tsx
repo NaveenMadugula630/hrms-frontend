@@ -186,7 +186,7 @@ const ImmigrationForm: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div className="flex items-center space-x-4">
         <button
           onClick={() => navigate('/immigration')}
@@ -388,7 +388,7 @@ const ImmigrationForm: React.FC = () => {
         </table>
 
         {canEdit && (
-          <div className="px-4 py-4 border-t border-gray-200 flex justify-end space-x-3">
+          <div className="px-3 py-3 border-t border-gray-200 flex justify-end space-x-3">
             <button
               onClick={handleSaveDraft}
               disabled={loading}

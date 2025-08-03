@@ -136,7 +136,7 @@ const SPOCList: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <PageHeader
         title="SPOC Management"
         subtitle="Manage SPOC assignments, track tasks, and monitor employee progress"
@@ -270,13 +270,13 @@ const SPOCList: React.FC = () => {
               {spocAssignments.length > 0 ? (
                 spocAssignments.map((spoc) => (
                   <tr key={spoc.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-4 text-sm font-medium text-gray-900">
+                    <td className="px-3 py-3 text-sm font-medium text-gray-900">
                       {spoc.spoc_name}
                     </td>
-                    <td className="px-4 py-4 text-sm text-gray-900">
+                    <td className="px-3 py-3 text-sm text-gray-900">
                       {spoc.spoc_email}
                     </td>
-                    <td className="px-4 py-4 text-sm text-gray-900">
+                    <td className="px-3 py-3 text-sm text-gray-900">
                       <div className="flex items-center">
                         <Users className="w-4 h-4 mr-2 text-gray-400" />
                         <span className="font-medium">{spoc.assigned_employees.length}</span>
@@ -287,7 +287,7 @@ const SPOCList: React.FC = () => {
                         {spoc.assigned_employees.length > 3 && '...'}
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-sm">
+                    <td className="px-3 py-3 text-sm">
                       <div className="space-y-1">
                         <div className="flex items-center">
                           <Clock className="w-3 h-3 mr-1 text-yellow-500" />
@@ -299,7 +299,7 @@ const SPOCList: React.FC = () => {
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-sm">
+                    <td className="px-3 py-3 text-sm">
                       <div className={`font-medium ${getTaskStatusColor(spoc.pending_tasks, spoc.total_tasks)}`}>
                         {spoc.total_tasks > 0 
                           ? `${Math.round(((spoc.total_tasks - spoc.pending_tasks) / spoc.total_tasks) * 100)}%`
@@ -310,7 +310,7 @@ const SPOCList: React.FC = () => {
                         {spoc.total_tasks} total tasks
                       </div>
                     </td>
-                    <td className="px-4 py-4">
+                    <td className="px-3 py-3">
                       <div className="flex items-center">
                         {getStatusIcon(spoc.status)}
                         <span className={`status-badge ml-2 ${
@@ -320,10 +320,10 @@ const SPOCList: React.FC = () => {
                         </span>
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-sm text-gray-500">
+                    <td className="px-3 py-3 text-sm text-gray-500">
                       {new Date(spoc.updated_at).toLocaleDateString()}
                     </td>
-                    <td className="px-4 py-4">
+                    <td className="px-3 py-3">
                       <div className="flex space-x-2">
                         {canEdit && (
                           <ActionButton

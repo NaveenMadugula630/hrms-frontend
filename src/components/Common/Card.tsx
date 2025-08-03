@@ -42,7 +42,7 @@ const Card: React.FC<CardProps> = ({
   };
 
   const headerSizeClasses = {
-    sm: 'px-4 py-4',
+    sm: 'px-3 py-3',
     md: 'px-6 py-5',
     lg: 'px-8 py-6'
   };

@@ -100,7 +100,7 @@ const TimesheetList: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <PageHeader
         title="Timesheets"
         subtitle="Manage monthly timesheets, hours, and approvals"
@@ -239,14 +239,14 @@ const TimesheetList: React.FC = () => {
               {timesheets.length > 0 ? (
                 timesheets.map((timesheet) => (
                   <tr key={timesheet.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-4 text-sm font-medium text-gray-900">
+                    <td className="px-3 py-3 text-sm font-medium text-gray-900 table-row">
                       {timesheet.employee_id}
                     </td>
-                    <td className="px-4 py-4 text-sm text-gray-900">{timesheet.month}</td>
-                    <td className="px-4 py-4 text-sm text-gray-900">{timesheet.total_hours}h</td>
-                    <td className="px-4 py-4 text-sm text-gray-900">{timesheet.billable_hours}h</td>
-                    <td className="px-4 py-4 text-sm text-gray-900">{timesheet.overtime_hours}h</td>
-                    <td className="px-4 py-4">
+                    <td className="px-3 py-3 text-sm text-gray-900 table-row">{timesheet.month}</td>
+                    <td className="px-3 py-3 text-sm text-gray-900 table-row">{timesheet.total_hours}h</td>
+                    <td className="px-3 py-3 text-sm text-gray-900 table-row">{timesheet.billable_hours}h</td>
+                    <td className="px-3 py-3 text-sm text-gray-900 table-row">{timesheet.overtime_hours}h</td>
+                    <td className="px-3 py-3 table-row">
                       <div className="flex items-center">
                         {getStatusIcon(timesheet.status)}
                         <span className={`status-badge ${getStatusColor(timesheet.status)} ml-2`}>
@@ -254,13 +254,13 @@ const TimesheetList: React.FC = () => {
                         </span>
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-sm text-gray-500">
+                    <td className="px-3 py-3 text-sm text-gray-500 table-row">
                       {timesheet.submitted_at
                         ? new Date(timesheet.submitted_at).toLocaleDateString()
                         : 'Not submitted'}
                     </td>
                     {(canEdit || canApprove) && (
-                      <td className="px-4 py-4">
+                      <td className="px-3 py-3 table-row">
                         <div className="flex space-x-2">
                           {canEdit && timesheet.employee_id === user?.username && (
                             <ActionButton

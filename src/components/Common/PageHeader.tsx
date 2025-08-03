@@ -22,7 +22,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
   className = ''
 }) => {
   return (
-    <div className={`bg-white dark:bg-dark-800 border-b border-gray-200 dark:border-dark-600 px-6 py-8 lg:px-8 lg:py-10 transition-colors duration-200 ${className}`}>
+    <div className={`bg-white dark:bg-dark-800 border-b border-gray-200 dark:border-dark-600 px-4 py-4 lg:px-6 lg:py-6 transition-colors duration-200 card-header ${className}`}>
       {breadcrumbs && breadcrumbs.length > 0 && (
         <nav className="flex mb-4" aria-label="Breadcrumb">
           <ol className="flex items-center space-x-2">

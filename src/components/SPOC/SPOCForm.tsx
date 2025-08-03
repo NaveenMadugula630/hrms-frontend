@@ -228,7 +228,7 @@ const SPOCForm: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div className="flex items-center space-x-4">
         <button
           onClick={() => navigate('/spoc')}
@@ -254,7 +254,7 @@ const SPOCForm: React.FC = () => {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-4">
         {/* Basic Information */}
         <div className="table-form">
           <div className="px-4 py-3 border-b border-gray-200">
@@ -453,17 +453,17 @@ const SPOCForm: React.FC = () => {
                 {formData.tasks.length > 0 ? (
                   formData.tasks.map((task) => (
                     <tr key={task.id} className="hover:bg-gray-50">
-                      <td className="px-4 py-4">
+                      <td className="px-3 py-3">
                         <div>
                           <div className="text-sm font-medium text-gray-900">{task.title}</div>
                           <div className="text-sm text-gray-500">{task.description}</div>
                         </div>
                       </td>
-                      <td className="px-4 py-4 text-sm text-gray-900">{task.assigned_employee}</td>
-                      <td className="px-4 py-4 text-sm text-gray-900">
+                      <td className="px-3 py-3 text-sm text-gray-900">{task.assigned_employee}</td>
+                      <td className="px-3 py-3 text-sm text-gray-900">
                         {task.due_date ? new Date(task.due_date).toLocaleDateString() : '-'}
                       </td>
-                      <td className="px-4 py-4">
+                      <td className="px-3 py-3">
                         <div className="flex items-center">
                           {getTaskStatusIcon(task.status)}
                           <span className={`status-badge ml-2 ${getTaskStatusColor(task.status)}`}>
@@ -472,7 +472,7 @@ const SPOCForm: React.FC = () => {
                         </div>
                       </td>
                       {canEdit && (
-                        <td className="px-4 py-4">
+                        <td className="px-3 py-3">
                           <div className="flex space-x-2">
                             <select
                               className="text-xs border rounded px-2 py-1"

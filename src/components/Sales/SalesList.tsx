@@ -122,7 +122,7 @@ const SalesList: React.FC = () => {
   }
 
   return (
-    <div className="space-y-4 sm:space-y-6">
+    <div className="space-y-4">
       {/* Header */}
       <PageHeader
         title="Sales Dashboard"
@@ -273,17 +273,17 @@ const SalesList: React.FC = () => {
                 {employees.length > 0 ? (
                   employees.map((employee) => (
                     <tr key={employee.id} className="hover:bg-gray-50">
-                      <td className="px-4 py-4 text-sm font-medium text-gray-900">
+                      <td className="px-3 py-3 text-sm font-medium text-gray-900 table-row">
                         {employee.first_name} {employee.last_name}
                       </td>
-                      <td className="px-4 py-4 text-sm text-gray-900">{employee.email}</td>
-                      <td className="px-4 py-4 text-sm text-gray-900">{employee.phone}</td>
-                      <td className="px-4 py-4">
+                      <td className="px-3 py-3 text-sm text-gray-900 table-row">{employee.email}</td>
+                      <td className="px-3 py-3 text-sm text-gray-900 table-row">{employee.phone}</td>
+                      <td className="px-3 py-3 table-row">
                         <span className="status-badge status-approved">
                           {employee.onboarding_status || 'Active'}
                         </span>
                       </td>
-                      <td className="px-4 py-4">
+                      <td className="px-3 py-3 table-row">
                         <div className="flex space-x-2">
                           <button
                             onClick={() => navigate(`/contracts/new?candidate=${employee.id}`)}
@@ -398,17 +398,17 @@ const SalesList: React.FC = () => {
                 {contracts.length > 0 ? (
                   contracts.map((contract) => (
                     <tr key={contract.id} className="hover:bg-gray-50">
-                      <td className="px-4 py-4 text-sm font-medium text-gray-900">
+                      <td className="px-3 py-3 text-sm font-medium text-gray-900 table-row">
                         {contract.contract_number}
                       </td>
-                      <td className="px-4 py-4 text-sm text-gray-900">{contract.candidate_name}</td>
-                      <td className="px-4 py-4 text-sm text-gray-900">{contract.client_name}</td>
-                      <td className="px-4 py-4">
+                      <td className="px-3 py-3 text-sm text-gray-900 table-row">{contract.candidate_name}</td>
+                      <td className="px-3 py-3 text-sm text-gray-900 table-row">{contract.client_name}</td>
+                      <td className="px-3 py-3 table-row">
                         <span className={`status-badge ${getContractStatusColor(contract.status)}`}>
                           {contract.status.replace('_', ' ')}
                         </span>
                       </td>
-                      <td className="px-4 py-4">
+                      <td className="px-3 py-3 table-row">
                         <div className="flex space-x-2">
                           {canEdit && (
                             <button

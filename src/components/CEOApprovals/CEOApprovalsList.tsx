@@ -196,7 +196,7 @@ const CEOApprovalsList: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <PageHeader
         title="CEO Approvals"
         subtitle={`${pendingApprovals.length} pending approval${pendingApprovals.length !== 1 ? 's' : ''} requiring your attention`}
@@ -328,18 +328,18 @@ const CEOApprovalsList: React.FC = () => {
               {pendingApprovals.length > 0 ? (
                 pendingApprovals.map((approval) => (
                   <tr key={`${approval.type}-${approval.id}`} className="hover:bg-gray-50">
-                    <td className="px-4 py-4 text-sm font-medium text-gray-900">
+                    <td className="px-3 py-3 text-sm font-medium text-gray-900 table-row">
                       <div className="flex items-center">
                         <span className="mr-2">{getTypeIcon(approval.type)}</span>
                         {approval.type.charAt(0).toUpperCase() + approval.type.slice(1)}
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-sm text-gray-900">{approval.title}</td>
-                    <td className="px-4 py-4 text-sm text-gray-900">{approval.employee}</td>
-                    <td className="px-4 py-4 text-sm text-gray-900">
+                    <td className="px-3 py-3 text-sm text-gray-900 table-row">{approval.title}</td>
+                    <td className="px-3 py-3 text-sm text-gray-900 table-row">{approval.employee}</td>
+                    <td className="px-3 py-3 text-sm text-gray-900 table-row">
                       {approval.type === 'contract' ? `$${approval.amount}/hr` : `${approval.amount} hrs`}
                     </td>
-                    <td className="px-4 py-4 text-sm text-gray-900">
+                    <td className="px-3 py-3 text-sm text-gray-900 table-row">
                       {approval.margin !== undefined ? (
                         <span className={approval.margin >= 25 ? 'text-green-600' : 'text-red-600'}>
                           {approval.margin.toFixed(1)}%
@@ -348,7 +348,7 @@ const CEOApprovalsList: React.FC = () => {
                         '-'
                       )}
                     </td>
-                    <td className="px-4 py-4">
+                    <td className="px-3 py-3 table-row">
                       <div className="flex items-center">
                         {getPriorityIcon(approval.priority)}
                         <span className={`status-badge ${getPriorityColor(approval.priority)} ml-2`}>
@@ -356,10 +356,10 @@ const CEOApprovalsList: React.FC = () => {
                         </span>
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-sm text-gray-500">
+                    <td className="px-3 py-3 text-sm text-gray-500 table-row">
                       {new Date(approval.submittedDate).toLocaleDateString()}
                     </td>
-                    <td className="px-4 py-4">
+                    <td className="px-3 py-3 table-row">
                       <div className="flex space-x-2">
                         <button
                           onClick={() => handleApprove(approval)}

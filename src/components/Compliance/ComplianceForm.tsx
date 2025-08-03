@@ -179,7 +179,7 @@ const ComplianceForm: React.FC = () => {
   const expirationStatus = getExpirationStatus();
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div className="flex items-center space-x-4">
         <button
           onClick={() => navigate('/compliance')}
@@ -215,7 +215,7 @@ const ComplianceForm: React.FC = () => {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-4">
         {/* Document Information */}
         <div className="table-form">
           <div className="px-4 py-3 border-b border-gray-200">
