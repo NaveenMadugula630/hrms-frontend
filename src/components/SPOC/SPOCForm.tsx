@@ -514,7 +514,7 @@ const SPOCForm: React.FC = () => {
           </div>
           <div className="p-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-yellow-50 p-4 rounded-lg">
+              <div className="bg-yellow-50 p-4 rounded-xl">
                 <div className="flex items-center">
                   <Clock className="w-5 h-5 text-yellow-500 mr-2" />
                   <div>
@@ -525,7 +525,7 @@ const SPOCForm: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <div className="bg-blue-50 p-4 rounded-lg">
+              <div className="bg-blue-50 p-4 rounded-xl">
                 <div className="flex items-center">
                   <Clock className="w-5 h-5 text-blue-500 mr-2" />
                   <div>
@@ -536,7 +536,7 @@ const SPOCForm: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <div className="bg-green-50 p-4 rounded-lg">
+              <div className="bg-green-50 p-4 rounded-xl">
                 <div className="flex items-center">
                   <CheckCircle className="w-5 h-5 text-green-500 mr-2" />
                   <div>

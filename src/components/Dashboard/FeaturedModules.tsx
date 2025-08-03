@@ -79,7 +79,7 @@ const FeaturedModules: React.FC = () => {
   };
 
   return (
-    <div className="bg-white dark:bg-dark-800 rounded-xl shadow-soft border border-gray-200 dark:border-dark-600 p-6">
+    <div className="bg-gradient-to-br from-white via-gray-50 to-white dark:from-dark-800 dark:via-dark-700 dark:to-dark-800 rounded-2xl shadow-lg hover:shadow-xl border border-gray-100 dark:border-dark-600 p-6 transform hover:scale-[1.02] transition-all duration-300">
       <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
         Quick Actions
       </h3>
@@ -91,7 +91,7 @@ const FeaturedModules: React.FC = () => {
           return (
             <div
               key={index}
-              className={`${statusClasses.bg} ${statusClasses.border} border rounded-lg p-4 transition-all duration-200 hover:shadow-medium`}
+              className={`${statusClasses.bg} ${statusClasses.border} border rounded-xl p-4 transition-all duration-200 hover:shadow-medium`}
             >
               <div className="flex items-start justify-between mb-3">
                 <div className="flex items-center">

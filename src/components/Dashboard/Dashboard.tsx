@@ -123,7 +123,7 @@ const Dashboard: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 animate-fade-in">
+    <div className="space-y-8 animate-fade-in bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-dark-900 dark:via-dark-800 dark:to-dark-900 min-h-screen p-4">
       <PageHeader
         title={`Dashboard - ${user?.role?.toUpperCase()} View`}
         subtitle={`Welcome back, ${user?.username}! Here's what's happening today.`}
@@ -166,7 +166,7 @@ const Dashboard: React.FC = () => {
           {recentActivity.length > 0 ? (
             <div className="space-y-3">
               {recentActivity.slice(0, 8).map((activity, index) => (
-                <div key={index} className="flex items-center justify-between px-3 py-2 bg-neutral-50 dark:bg-dark-700 rounded-lg hover:bg-neutral-100 dark:hover:bg-dark-600 transition-colors">
+                <div key={index} className="flex items-center justify-between px-3 py-2 bg-neutral-50 dark:bg-dark-700 rounded-xl hover:bg-neutral-100 dark:hover:bg-dark-600 transition-colors">
                   <div className="flex-1">
                     <div className="flex items-center space-x-3">
                       <div className="w-2 h-2 bg-primary-500 rounded-full"></div>
@@ -202,7 +202,7 @@ const Dashboard: React.FC = () => {
               {alerts.slice(0, 8).map((alert, index) => (
                 <div
                   key={index}
-                  className={`px-3 py-2 rounded-lg border-l-4 ${
+                  className={`px-3 py-2 rounded-xl border-l-4 ${
                     alert.severity === 'high' 
                       ? 'bg-error-50 border-error-500' 
                       : alert.severity === 'medium'

@@ -315,7 +315,7 @@ const ConsultantRecordForm: React.FC = () => {
 
   return (
     <div className="max-w-6xl mx-auto p-4 sm:p-6">
-      <div className="bg-white rounded-lg shadow-md">
+      <div className="bg-white rounded-xl shadow-md">
         <div className="px-4 sm:px-4 py-3 border-b border-gray-200">
           <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
             {isEditing ? 'Edit Consultant Record' : 'New Consultant Record'}
@@ -367,7 +367,7 @@ const ConsultantRecordForm: React.FC = () => {
                   Calculated Margin
                 </td>
                 <td className="py-2">
-                  <div className={`p-3 rounded-lg border ${calculatedMargin >= 0 ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`}>
+                  <div className={`p-3 rounded-xl border ${calculatedMargin >= 0 ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`}>
                     <span className={`font-semibold text-lg ${calculatedMargin >= 0 ? 'text-green-700' : 'text-red-700'}`}>
                       ${calculatedMargin.toFixed(2)}
                     </span>
@@ -401,7 +401,7 @@ const ConsultantRecordForm: React.FC = () => {
             ))}
 
             {/* Calculated Margin Display - Mobile */}
-            <div className="mt-6 p-4 rounded-lg border bg-gray-50">
+            <div className="mt-6 p-4 rounded-xl border bg-gray-50">
               <div className="font-medium text-gray-700 mb-3 text-base">Calculated Margin</div>
               <div className={`p-3 rounded-lg border ${calculatedMargin >= 0 ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`}>
                 <span className={`font-semibold text-lg ${calculatedMargin >= 0 ? 'text-green-700' : 'text-red-700'}`}>
@@ -418,14 +418,14 @@ const ConsultantRecordForm: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/sales')}
-              className="w-full sm:w-auto px-6 py-3 text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors font-medium"
+              className="w-full sm:w-auto px-6 py-3 text-gray-700 bg-gray-200 rounded-xl hover:bg-gray-300 transition-colors font-medium"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="w-full sm:w-auto px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors font-medium"
+              className="w-full sm:w-auto px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 disabled:opacity-50 transition-colors font-medium"
             >
               {submitting ? 'Saving...' : (isEditing ? 'Update Record' : 'Create Record')}
             </button>

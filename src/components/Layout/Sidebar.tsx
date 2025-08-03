@@ -47,10 +47,10 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   return (
     <aside 
       className={`
-        fixed top-16 left-0 z-40 h-[calc(100vh-4rem)] bg-white border-r border-gray-200 shadow-lg
+        fixed top-16 left-0 z-40 h-[calc(100vh-4rem)] bg-gradient-to-b from-white via-gray-50 to-white border-r border-gray-100 shadow-xl
         transform transition-all duration-300 ease-in-out
         ${isOpen ? 'translate-x-0' : '-translate-x-full'}
-        lg:translate-x-0 lg:static lg:top-0 lg:h-screen lg:shadow-sm
+        lg:translate-x-0 lg:static lg:top-0 lg:h-screen lg:shadow-md
         responsive-sidebar
       `}
     >
@@ -74,7 +74,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
             to={item.href}
             onClick={() => onClose()}
             className={({ isActive }) =>
-              `group flex items-center px-2 py-2 text-sm font-medium rounded-lg transition-colors ${
+              `group flex items-center px-2 py-2 text-sm font-medium rounded-xl transition-colors ${
                 isActive
                   ? 'bg-blue-100 text-blue-700 border-r-2 border-blue-500'
                   : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'

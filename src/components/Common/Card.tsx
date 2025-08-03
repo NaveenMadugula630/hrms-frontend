@@ -26,13 +26,13 @@ const Card: React.FC<CardProps> = ({
   variant = 'default',
   size = 'md'
 }) => {
-  const baseClasses = 'bg-white dark:bg-dark-800 rounded-xl border transition-all duration-200';
+  const baseClasses = 'bg-white dark:bg-dark-800 rounded-2xl border transition-all duration-300';
   
   const variantClasses = {
-    default: 'border-gray-200 dark:border-dark-600 shadow-sm hover:shadow-md',
-    elevated: 'border-gray-200 dark:border-dark-600 shadow-lg hover:shadow-xl',
-    outlined: 'border-gray-300 dark:border-dark-500 shadow-none hover:border-gray-400 dark:hover:border-dark-400',
-    gradient: 'border-transparent bg-gradient-to-br from-white to-gray-50 dark:from-dark-800 dark:to-dark-700 shadow-sm hover:shadow-md'
+    default: 'border-gray-100 dark:border-dark-600 shadow-md hover:shadow-lg transform hover:scale-[1.02]',
+    elevated: 'border-gray-100 dark:border-dark-600 shadow-lg hover:shadow-xl transform hover:scale-[1.02]',
+    outlined: 'border-gray-200 dark:border-dark-500 shadow-none hover:border-gray-300 dark:hover:border-dark-400 hover:shadow-md',
+    gradient: 'border-transparent bg-gradient-to-br from-white via-gray-50 to-gray-100 dark:from-dark-800 dark:to-dark-700 shadow-md hover:shadow-lg transform hover:scale-[1.02]'
   };
 
   const sizeClasses = {
@@ -62,7 +62,7 @@ const Card: React.FC<CardProps> = ({
           <div className="flex items-center space-x-3">
             {Icon && (
               <div className="flex-shrink-0">
-                <div className="w-10 h-10 bg-blue-50 dark:bg-blue-900/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 bg-blue-50 dark:bg-blue-900/20 rounded-xl flex items-center justify-center">
                   <Icon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                 </div>
               </div>

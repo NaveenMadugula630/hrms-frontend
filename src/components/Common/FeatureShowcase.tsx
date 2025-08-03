@@ -57,7 +57,7 @@ const features: Feature[] = [
 
 const FeatureShowcase: React.FC = () => {
   return (
-    <div className="bg-white dark:bg-dark-800 rounded-xl shadow-soft border border-gray-200 dark:border-dark-600 p-6">
+    <div className="bg-gradient-to-br from-white via-gray-50 to-white dark:from-dark-800 dark:via-dark-700 dark:to-dark-800 rounded-2xl shadow-lg hover:shadow-xl border border-gray-100 dark:border-dark-600 p-6 transition-all duration-300">
       <div className="flex items-center justify-between mb-6">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
           Explore Key Features
@@ -76,9 +76,9 @@ const FeatureShowcase: React.FC = () => {
             <Link
               key={index}
               to={feature.link}
-              className="group block p-4 rounded-lg border border-gray-200 dark:border-dark-600 hover:shadow-medium transition-all duration-200 hover:border-blue-300 dark:hover:border-blue-500"
+              className="group block p-4 rounded-xl border border-gray-200 dark:border-dark-600 hover:shadow-medium transition-all duration-200 hover:border-blue-300 dark:hover:border-blue-500"
             >
-              <div className={`w-10 h-10 bg-gradient-to-br ${feature.gradient} rounded-lg flex items-center justify-center mb-3`}>
+              <div className={`w-10 h-10 bg-gradient-to-br ${feature.gradient} rounded-xl flex items-center justify-center mb-3`}>
                 <Icon className="w-5 h-5 text-white" />
               </div>
               <h4 className="font-medium text-gray-900 dark:text-white mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">

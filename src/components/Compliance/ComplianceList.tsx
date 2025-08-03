@@ -251,7 +251,7 @@ const ComplianceList: React.FC = () => {
         
         {/* Desktop filter layout */}
         <div className="hidden lg:block">
-          <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200 table-form">
+          <div className="bg-gradient-to-br from-white via-gray-50 to-white p-4 rounded-xl shadow-lg border border-gray-100 table-form">
             <table>
               <tbody>
                 <tr>

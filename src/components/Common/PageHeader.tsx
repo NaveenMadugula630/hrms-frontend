@@ -22,7 +22,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
   className = ''
 }) => {
   return (
-    <div className={`bg-white dark:bg-dark-800 border-b border-gray-200 dark:border-dark-600 px-4 py-4 lg:px-6 lg:py-6 transition-colors duration-200 card-header ${className}`}>
+    <div className={`bg-gradient-to-r from-white via-gray-50 to-white dark:from-dark-800 dark:via-dark-700 dark:to-dark-800 border-b border-gray-100 dark:border-dark-600 px-4 py-4 lg:px-6 lg:py-6 transition-colors duration-200 shadow-md card-header ${className}`}>
       {breadcrumbs && breadcrumbs.length > 0 && (
         <nav className="flex mb-4" aria-label="Breadcrumb">
           <ol className="flex items-center space-x-2">
@@ -51,7 +51,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
           {Icon && (
-            <div className="w-12 h-12 bg-blue-50 dark:bg-blue-900/20 rounded-lg flex items-center justify-center">
+            <div className="w-12 h-12 bg-blue-50 dark:bg-blue-900/20 rounded-xl flex items-center justify-center">
               <Icon className="w-6 h-6 text-blue-600 dark:text-blue-400" />
             </div>
           )}

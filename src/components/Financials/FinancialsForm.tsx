@@ -242,7 +242,7 @@ const FinancialsForm: React.FC = () => {
 
       {/* Margin Status Alert */}
       {formData.bill_rate > 0 && formData.pay_rate > 0 && (
-        <div className={`p-4 rounded-lg border ${marginStatus.color}`}>
+        <div className={`p-4 rounded-xl border ${marginStatus.color}`}>
           <div className="flex items-center">
             {marginStatus.icon}
             <span className="ml-2 font-medium">{marginStatus.text}</span>

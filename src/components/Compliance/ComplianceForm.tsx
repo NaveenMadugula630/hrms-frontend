@@ -207,7 +207,7 @@ const ComplianceForm: React.FC = () => {
 
       {/* Expiration Status Alert */}
       {expirationStatus && (
-        <div className={`p-4 rounded-lg border ${expirationStatus.color}`}>
+        <div className={`p-4 rounded-xl border ${expirationStatus.color}`}>
           <div className="flex items-center">
             {expirationStatus.icon}
             <span className="ml-2 font-medium">{expirationStatus.text}</span>

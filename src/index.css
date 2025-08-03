@@ -16,12 +16,17 @@
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
     
-    /* Modern color palette */
-    --primary-50: 239 246 255;
-    --primary-100: 219 234 254;
-    --primary-500: 59 130 246;
-    --primary-600: 37 99 235;
-    --primary-700: 29 78 216;
+    /* Enhanced color palette inspired by premium templates */
+    --primary-50: 248 250 252;
+    --primary-100: 241 245 249;
+    --primary-500: 100 116 139;
+    --primary-600: 71 85 105;
+    --primary-700: 51 65 85;
+    
+    --accent-50: 254 252 232;
+    --accent-100: 254 249 195;
+    --accent-500: 217 119 6;
+    --accent-600: 180 83 9;
     
     --success-50: 240 253 244;
     --success-100: 220 252 231;

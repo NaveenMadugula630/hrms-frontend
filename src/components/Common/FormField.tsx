@@ -38,7 +38,7 @@ const FormField: React.FC<FormFieldProps> = ({
   multiple = false,
 }) => {
   const baseInputClasses = `
-    w-full px-3 py-2 sm:px-4 sm:py-3 border border-gray-300 rounded-lg shadow-sm 
+    w-full px-3 py-2 sm:px-4 sm:py-3 border border-gray-300 rounded-xl shadow-md 
     focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
     disabled:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-500
     text-sm sm:text-base transition-colors duration-200
@@ -115,7 +115,7 @@ const FormField: React.FC<FormFieldProps> = ({
             onChange={onFileChange || onChange}
             accept={accept}
             multiple={multiple}
-            className={`${baseInputClasses} file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100`}
+            className={`${baseInputClasses} file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100`}
           />
         );
 

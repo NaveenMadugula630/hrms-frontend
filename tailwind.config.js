@@ -13,6 +13,7 @@ export default {
   			sm: 'calc(var(--radius) - 4px)',
         xl: '1rem',
         '2xl': '1.5rem',
+        'premium': '1.25rem',
   		},
   		colors: {
         border: 'rgb(var(--neutral-200))',
@@ -155,6 +156,7 @@ export default {
         'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
         'medium': '0 4px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
         'strong': '0 10px 40px -10px rgba(0, 0, 0, 0.15), 0 4px 25px -5px rgba(0, 0, 0, 0.1)',
+        'premium': '0 20px 60px -10px rgba(0, 0, 0, 0.15), 0 8px 30px -5px rgba(0, 0, 0, 0.1)',
       },
       backgroundImage: {
         'gradient-primary': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',

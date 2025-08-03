@@ -28,15 +28,15 @@ const StatCard: React.FC<StatCardProps> = ({
   const getVariantClasses = () => {
     switch (variant) {
       case 'gradient':
-        return 'bg-gradient-primary text-white shadow-medium';
+        return 'bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700 text-white shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300';
       case 'primary':
-        return 'bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-medium';
+        return 'bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300';
       case 'success':
-        return 'bg-gradient-to-br from-green-500 to-green-600 text-white shadow-medium';
+        return 'bg-gradient-to-br from-green-500 to-green-600 text-white shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300';
       case 'warning':
-        return 'bg-gradient-to-br from-yellow-500 to-yellow-600 text-white shadow-medium';
+        return 'bg-gradient-to-br from-amber-500 to-amber-600 text-white shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300';
       default:
-        return `bg-white dark:bg-dark-800 shadow-soft border border-gray-200 dark:border-dark-600`;
+        return `bg-white dark:bg-dark-800 shadow-md hover:shadow-lg border border-gray-100 dark:border-dark-600 transform hover:scale-105 transition-all duration-300`;
     }
   };
 
@@ -68,9 +68,9 @@ const StatCard: React.FC<StatCardProps> = ({
         orange: 'bg-orange-50 dark:bg-orange-900/20',
         indigo: 'bg-indigo-50 dark:bg-indigo-900/20'
       };
-      return `w-12 h-12 ${colorClasses[color]} rounded-lg flex items-center justify-center`;
+      return `w-12 h-12 ${colorClasses[color]} rounded-xl flex items-center justify-center`;
     }
-    return 'w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center';
+    return 'w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center';
   };
 
   const getIconColor = () => {
@@ -94,7 +94,7 @@ const StatCard: React.FC<StatCardProps> = ({
   return (
     <div 
       className={`
-        ${getVariantClasses()} rounded-xl p-6 transition-all duration-200 hover:shadow-medium
+        ${getVariantClasses()} rounded-2xl p-6
         ${onClick ? 'cursor-pointer hover:border-gray-300' : ''} 
         ${className}
       `}
@@ -103,12 +103,12 @@ const StatCard: React.FC<StatCardProps> = ({
       <div className="flex items-center justify-between">
         <div className="flex-1">
           <div className="flex items-center space-x-3">
-            <div className={getIconClasses()}>
+            <div className={`${getIconClasses()} shadow-lg`}>
               <Icon className={`w-6 h-6 ${getIconColor()}`} />
             </div>
             <div>
-              <p className={`text-sm font-medium mb-1 ${textClasses.title}`}>{title}</p>
-              <p className={`text-2xl font-bold ${textClasses.value}`}>{value}</p>
+              <p className={`text-sm font-semibold tracking-wide mb-1 ${textClasses.title}`}>{title}</p>
+              <p className={`text-2xl font-bold tracking-tight ${textClasses.value}`}>{value}</p>
             </div>
           </div>
         </div>

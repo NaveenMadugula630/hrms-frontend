@@ -212,7 +212,7 @@ const FinancialsList: React.FC = () => {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-blue-50 p-3 sm:p-4 rounded-lg">
+        <div className="bg-blue-50 p-3 sm:p-4 rounded-xl">
           <div className="flex items-center">
             <DollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-blue-500 mr-2" />
             <div>
@@ -223,7 +223,7 @@ const FinancialsList: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="bg-green-50 p-3 sm:p-4 rounded-lg">
+        <div className="bg-green-50 p-3 sm:p-4 rounded-xl">
           <div className="flex items-center">
             <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-green-500 mr-2" />
             <div>
@@ -234,7 +234,7 @@ const FinancialsList: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="bg-red-50 p-3 sm:p-4 rounded-lg">
+        <div className="bg-red-50 p-3 sm:p-4 rounded-xl">
           <div className="flex items-center">
             <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 text-red-500 mr-2" />
             <div>
@@ -245,7 +245,7 @@ const FinancialsList: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="bg-yellow-50 p-3 sm:p-4 rounded-lg">
+        <div className="bg-yellow-50 p-3 sm:p-4 rounded-xl">
           <div className="flex items-center">
             <DollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-500 mr-2" />
             <div>
@@ -259,12 +259,12 @@ const FinancialsList: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-lg shadow p-4 sm:p-6">
+      <div className="bg-white rounded-xl shadow p-4 sm:p-6">
         <h3 className="text-base sm:text-lg font-medium text-gray-900 mb-4">Filters</h3>
         
         {/* Desktop filter layout */}
         <div className="hidden lg:block">
-          <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200 table-form">
+          <div className="bg-gradient-to-br from-white via-gray-50 to-white p-4 rounded-xl shadow-lg border border-gray-100 table-form">
             <table>
               <tbody>
                 <tr>
@@ -356,7 +356,7 @@ const FinancialsList: React.FC = () => {
       </div>
 
       {/* Financial Records List */}
-      <div className="bg-white rounded-lg shadow">
+      <div className="bg-white rounded-xl shadow">
         <div className="px-4 py-3 border-b border-gray-200">
           <h3 className="text-base sm:text-lg font-medium text-gray-900">Financial Records</h3>
         </div>

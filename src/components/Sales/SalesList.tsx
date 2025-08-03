@@ -193,7 +193,7 @@ const SalesList: React.FC = () => {
       </div>
 
       {/* Tab Navigation */}
-      <div className="bg-white rounded-lg shadow p-4">
+      <div className="bg-white rounded-xl shadow p-4">
         <nav className="flex overflow-x-auto space-x-4 sm:space-x-8 border-b border-gray-200 pb-2">
           <button
             onClick={() => setActiveTab('candidates')}
@@ -678,7 +678,7 @@ const SalesList: React.FC = () => {
         >
           <div className="p-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-primary-50 rounded-lg p-4">
+              <div className="bg-primary-50 rounded-xl p-4">
                 <h4 className="font-medium text-gray-900 mb-3">Draft ({contractsByStatus.draft})</h4>
                 <div className="space-y-2">
                   {contracts.filter(c => c.status === 'draft').map(contract => (
@@ -690,7 +690,7 @@ const SalesList: React.FC = () => {
                 </div>
               </div>
 
-              <div className="bg-warning-50 rounded-lg p-4">
+              <div className="bg-warning-50 rounded-xl p-4">
                 <h4 className="font-medium text-gray-900 mb-3">Sent ({contractsByStatus.sent})</h4>
                 <div className="space-y-2">
                   {contracts.filter(c => c.status === 'pending_approval').map(contract => (
@@ -702,7 +702,7 @@ const SalesList: React.FC = () => {
                 </div>
               </div>
 
-              <div className="bg-success-50 rounded-lg p-4">
+              <div className="bg-success-50 rounded-xl p-4">
                 <h4 className="font-medium text-gray-900 mb-3">Signed ({contractsByStatus.signed})</h4>
                 <div className="space-y-2">
                   {contracts.filter(c => c.status === 'approved' || c.status === 'active').map(contract => (

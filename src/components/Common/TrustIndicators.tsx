@@ -32,7 +32,7 @@ const trustIndicators: TrustIndicator[] = [
 
 const TrustIndicators: React.FC = () => {
   return (
-    <div className="bg-white dark:bg-dark-800 rounded-xl shadow-soft border border-gray-200 dark:border-dark-600 p-6">
+    <div className="bg-gradient-to-br from-white via-gray-50 to-white dark:from-dark-800 dark:via-dark-700 dark:to-dark-800 rounded-2xl shadow-lg hover:shadow-xl border border-gray-100 dark:border-dark-600 p-6 transform hover:scale-[1.02] transition-all duration-300">
       <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
         Trusted by Enterprise Teams
       </h3>
@@ -41,7 +41,7 @@ const TrustIndicators: React.FC = () => {
           const Icon = indicator.icon;
           return (
             <div key={index} className="text-center">
-              <div className="w-12 h-12 bg-blue-50 dark:bg-blue-900/20 rounded-lg flex items-center justify-center mx-auto mb-2">
+              <div className="w-12 h-12 bg-blue-50 dark:bg-blue-900/20 rounded-xl flex items-center justify-center mx-auto mb-2">
                 <Icon className="w-6 h-6 text-blue-600 dark:text-blue-400" />
               </div>
               <div className="text-xl font-bold text-gray-900 dark:text-white">
