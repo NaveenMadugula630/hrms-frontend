@@ -5,6 +5,7 @@ const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://app-ndkroppj.fly.d
 
 const api = axios.create({
   baseURL: API_BASE_URL,
+  timeout: 10000, // 10 second timeout
   headers: {
     'Content-Type': 'application/json',
   },
@@ -34,8 +35,13 @@ export const authApi = {
   login: async (credentials: LoginRequest): Promise<LoginResponse> => {
     try {
       const response = await api.post('/auth/login', credentials);
+      console.log('✅ Auth API login success:', response.data);
       return response.data;
-    } catch (error) {
+    } catch (error: any) {
+      console.log('🔄 Auth API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Auth API timeout, falling back to mock authentication');
+      }
       const { userStorage } = await import('./userStorage');
       const user = userStorage.findByCredentials(credentials.username, credentials.password);
       if (!user) {
@@ -51,13 +57,27 @@ export const authApi = {
   },
 
   register: async (userData: any) => {
-    const response = await api.post('/auth/register', userData);
-    return response.data;
+    try {
+      const response = await api.post('/auth/register', userData);
+      return response.data;
+    } catch (error) {
+      console.log('🔄 Register API failed, using mock fallback');
+      throw new Error('Registration not available in offline mode');
+    }
   },
 
   getCurrentUser: async (): Promise<User> => {
-    const response = await api.get('/auth/me');
-    return response.data;
+    try {
+      const response = await api.get('/auth/me');
+      return response.data;
+    } catch (error) {
+      console.log('🔄 getCurrentUser API failed, using mock fallback');
+      const savedUser = localStorage.getItem('user');
+      if (savedUser) {
+        return JSON.parse(savedUser);
+      }
+      throw new Error('No user found');
+    }
   },
 };
 
@@ -65,22 +85,28 @@ export const onboardingApi = {
   getAll: async (params?: any) => {
     try {
       const response = await api.get('/onboarding/', { params });
+      console.log('✅ Onboarding API getAll success:', response.data);
       return response.data;
-    } catch (error) {
-      console.log('🔄 Onboarding API failed, using mock storage');
-      const { onboardingStorage } = await import('./onboardingStorage');
-      return onboardingStorage.getAll();
+    } catch (error: any) {
+      console.log('🔄 Onboarding API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Onboarding API timeout');
+      }
+      return [];
     }
   },
 
   getById: async (employeeId: string) => {
     try {
       const response = await api.get(`/onboarding/${employeeId}`);
+      console.log('✅ Onboarding API getById success:', response.data);
       return response.data;
-    } catch (error) {
-      console.log('🔄 Onboarding API failed, using mock storage');
-      const { onboardingStorage } = await import('./onboardingStorage');
-      return onboardingStorage.getById(employeeId);
+    } catch (error: any) {
+      console.log('🔄 Onboarding API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Onboarding API timeout');
+      }
+      return null;
     }
   },
 
@@ -89,10 +115,12 @@ export const onboardingApi = {
       const response = await api.post('/onboarding/', data);
       console.log('✅ Onboarding API create success:', response.data);
       return response.data;
-    } catch (error) {
-      console.log('🔄 Onboarding API failed, using mock storage');
-      const { onboardingStorage } = await import('./onboardingStorage');
-      return onboardingStorage.create(data);
+    } catch (error: any) {
+      console.log('🔄 Onboarding API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Onboarding API timeout');
+      }
+      throw new Error('Unable to create onboarding record - service unavailable');
     }
   },
 
@@ -103,10 +131,12 @@ export const onboardingApi = {
       });
       console.log('✅ Onboarding status update success:', response.data);
       return response.data;
-    } catch (error) {
-      console.log('🔄 Onboarding API failed, using mock storage');
-      const { onboardingStorage } = await import('./onboardingStorage');
-      return onboardingStorage.updateStatus(employeeId, status);
+    } catch (error: any) {
+      console.log('🔄 Onboarding API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Onboarding API timeout');
+      }
+      throw new Error('Unable to update status - service unavailable');
     }
   },
 
@@ -115,185 +145,466 @@ export const onboardingApi = {
       const response = await api.put(`/onboarding/${employeeId}/checklist`, checklist);
       console.log('✅ Onboarding checklist update success:', response.data);
       return response.data;
-    } catch (error) {
-      console.log('🔄 Onboarding API failed, using mock storage');
-      const { onboardingStorage } = await import('./onboardingStorage');
-      return onboardingStorage.update(employeeId, { checklist_completed: checklist });
+    } catch (error: any) {
+      console.log('🔄 Onboarding API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Onboarding API timeout');
+      }
+      throw new Error('Unable to update checklist - service unavailable');
     }
   },
 };
 
 export const immigrationApi = {
   getAll: async (params?: any) => {
-    const response = await api.get('/immigration', { params });
-    return response.data;
+    try {
+      const response = await api.get('/immigration', { params });
+      console.log('✅ Immigration API getAll success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Immigration API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Immigration API timeout');
+      }
+      return [];
+    }
   },
 
   getById: async (immigrationId: number) => {
-    const response = await api.get(`/immigration/record/${immigrationId}`);
-    return response.data;
+    try {
+      const response = await api.get(`/immigration/record/${immigrationId}`);
+      console.log('✅ Immigration API getById success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Immigration API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Immigration API timeout');
+      }
+      return null;
+    }
   },
 
   getByEmployee: async (employeeId: string) => {
-    const response = await api.get(`/immigration/${employeeId}`);
-    return response.data;
+    try {
+      const response = await api.get(`/immigration/${employeeId}`);
+      console.log('✅ Immigration API getByEmployee success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Immigration API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Immigration API timeout');
+      }
+      return null;
+    }
   },
 
   create: async (data: any) => {
-    const response = await api.post('/immigration', data);
-    return response.data;
+    try {
+      const response = await api.post('/immigration', data);
+      console.log('✅ Immigration API create success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Immigration API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Immigration API timeout');
+      }
+      throw new Error('Unable to create immigration record - service unavailable');
+    }
   },
 
   update: async (immigrationId: number, data: any) => {
-    const response = await api.put(`/immigration/${immigrationId}`, data);
-    return response.data;
+    try {
+      const response = await api.put(`/immigration/${immigrationId}`, data);
+      console.log('✅ Immigration API update success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Immigration API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Immigration API timeout');
+      }
+      throw new Error('Unable to update immigration record - service unavailable');
+    }
   },
 
   updateStatus: async (immigrationId: number, visaStatus: string) => {
-    const response = await api.put(`/immigration/${immigrationId}/status`, null, {
-      params: { visa_status: visaStatus },
-    });
-    return response.data;
+    try {
+      const response = await api.put(`/immigration/${immigrationId}/status`, null, {
+        params: { visa_status: visaStatus },
+      });
+      console.log('✅ Immigration API updateStatus success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Immigration API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Immigration API timeout');
+      }
+      throw new Error('Unable to update immigration status - service unavailable');
+    }
   },
 
   getExpiringAlerts: async (days: number = 30) => {
-    const response = await api.get('/immigration/alerts/expiring', {
-      params: { days },
-    });
-    return response.data;
+    try {
+      const response = await api.get('/immigration/alerts/expiring', {
+        params: { days },
+      });
+      console.log('✅ Immigration API getExpiringAlerts success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Immigration API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Immigration API timeout');
+      }
+      return [];
+    }
   },
 };
 
 export const timesheetApi = {
   getAll: async (params?: any) => {
-    const response = await api.get('/timesheets', { params });
-    return response.data;
+    try {
+      const response = await api.get('/timesheets', { params });
+      console.log('✅ Timesheet API getAll success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Timesheet API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Timesheet API timeout');
+      }
+      return [];
+    }
   },
 
   getById: async (timesheetId: number) => {
-    const response = await api.get(`/timesheets/${timesheetId}`);
-    return response.data;
+    try {
+      const response = await api.get(`/timesheets/${timesheetId}`);
+      console.log('✅ Timesheet API getById success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Timesheet API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Timesheet API timeout');
+      }
+      return null;
+    }
   },
 
   create: async (data: any) => {
-    const response = await api.post('/timesheets', data);
-    return response.data;
+    try {
+      const response = await api.post('/timesheets', data);
+      console.log('✅ Timesheet API create success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Timesheet API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Timesheet API timeout');
+      }
+      throw new Error('Unable to create timesheet - service unavailable');
+    }
   },
 
   update: async (timesheetId: number, data: any) => {
-    const response = await api.put(`/timesheets/${timesheetId}`, data);
-    return response.data;
+    try {
+      const response = await api.put(`/timesheets/${timesheetId}`, data);
+      console.log('✅ Timesheet API update success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Timesheet API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Timesheet API timeout');
+      }
+      throw new Error('Unable to update timesheet - service unavailable');
+    }
   },
 
   submit: async (timesheetId: number) => {
-    const response = await api.put(`/timesheets/${timesheetId}/submit`);
-    return response.data;
+    try {
+      const response = await api.put(`/timesheets/${timesheetId}/submit`);
+      console.log('✅ Timesheet API submit success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Timesheet API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Timesheet API timeout');
+      }
+      throw new Error('Unable to submit timesheet - service unavailable');
+    }
   },
 
   approve: async (timesheetId: number) => {
-    const response = await api.put(`/timesheets/${timesheetId}/approve`);
-    return response.data;
+    try {
+      const response = await api.put(`/timesheets/${timesheetId}/approve`);
+      console.log('✅ Timesheet API approve success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Timesheet API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Timesheet API timeout');
+      }
+      throw new Error('Unable to approve timesheet - service unavailable');
+    }
   },
 
   pushback: async (timesheetId: number, reason: string) => {
-    const response = await api.put(`/timesheets/${timesheetId}/pushback`, null, {
-      params: { reason },
-    });
-    return response.data;
+    try {
+      const response = await api.put(`/timesheets/${timesheetId}/pushback`, null, {
+        params: { reason },
+      });
+      console.log('✅ Timesheet API pushback success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Timesheet API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Timesheet API timeout');
+      }
+      throw new Error('Unable to pushback timesheet - service unavailable');
+    }
   },
 
   getPendingCount: async () => {
-    const response = await api.get('/timesheets/pending/count');
-    return response.data;
+    try {
+      const response = await api.get('/timesheets/pending/count');
+      console.log('✅ Timesheet API getPendingCount success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Timesheet API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Timesheet API timeout');
+      }
+      return { count: 0 };
+    }
   },
 };
 
 export const contractApi = {
   getAll: async (params?: any) => {
-    const response = await api.get('/contracts', { params });
-    return response.data;
+    try {
+      const response = await api.get('/contracts', { params });
+      console.log('✅ Contract API getAll success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Contract API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Contract API timeout');
+      }
+      return [];
+    }
   },
 
   getById: async (contractId: number) => {
-    const response = await api.get(`/contracts/${contractId}`);
-    return response.data;
+    try {
+      const response = await api.get(`/contracts/${contractId}`);
+      console.log('✅ Contract API getById success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Contract API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Contract API timeout');
+      }
+      return null;
+    }
   },
 
   create: async (data: any) => {
-    const response = await api.post('/contracts', data);
-    return response.data;
+    try {
+      const response = await api.post('/contracts', data);
+      console.log('✅ Contract API create success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Contract API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Contract API timeout');
+      }
+      throw new Error('Unable to create contract - service unavailable');
+    }
   },
 
   update: async (contractId: number, data: any) => {
-    const response = await api.put(`/contracts/${contractId}`, data);
-    return response.data;
+    try {
+      const response = await api.put(`/contracts/${contractId}`, data);
+      console.log('✅ Contract API update success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Contract API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Contract API timeout');
+      }
+      throw new Error('Unable to update contract - service unavailable');
+    }
   },
 
   approve: async (contractId: number) => {
-    const response = await api.put(`/contracts/${contractId}/approve`);
-    return response.data;
+    try {
+      const response = await api.put(`/contracts/${contractId}/approve`);
+      console.log('✅ Contract API approve success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Contract API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Contract API timeout');
+      }
+      throw new Error('Unable to approve contract - service unavailable');
+    }
   },
 
   reject: async (contractId: number, reason: string) => {
-    const response = await api.put(`/contracts/${contractId}/reject`, { reason });
-    return response.data;
+    try {
+      const response = await api.put(`/contracts/${contractId}/reject`, { reason });
+      console.log('✅ Contract API reject success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Contract API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Contract API timeout');
+      }
+      throw new Error('Unable to reject contract - service unavailable');
+    }
   },
 
   getUnderMargin: async (threshold: number = 20) => {
-    const response = await api.get('/contracts/under-margin', {
-      params: { threshold },
-    });
-    return response.data;
+    try {
+      const response = await api.get('/contracts/under-margin', {
+        params: { threshold },
+      });
+      console.log('✅ Contract API getUnderMargin success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Contract API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Contract API timeout');
+      }
+      return [];
+    }
   },
 };
 
 export const dashboardApi = {
   getStats: async () => {
-    const response = await api.get('/dashboard/stats');
-    return response.data;
+    try {
+      const response = await api.get('/dashboard/stats');
+      console.log('✅ Dashboard API getStats success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Dashboard API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Dashboard API timeout');
+      }
+      return {
+        totalEmployees: 0,
+        activeContracts: 0,
+        pendingApprovals: 0,
+        expiringDocuments: 0
+      };
+    }
   },
 
   getRecentActivity: async (limit: number = 10) => {
-    const response = await api.get('/dashboard/recent-activity', {
-      params: { limit },
-    });
-    return response.data;
+    try {
+      const response = await api.get('/dashboard/recent-activity', {
+        params: { limit },
+      });
+      console.log('✅ Dashboard API getRecentActivity success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Dashboard API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Dashboard API timeout');
+      }
+      return [];
+    }
   },
 
   getAlerts: async () => {
-    const response = await api.get('/dashboard/alerts');
-    return response.data;
+    try {
+      const response = await api.get('/dashboard/alerts');
+      console.log('✅ Dashboard API getAlerts success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Dashboard API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Dashboard API timeout');
+      }
+      return [];
+    }
   },
 
   getMetrics: async () => {
-    const response = await api.get('/dashboard/metrics');
-    return response.data;
+    try {
+      const response = await api.get('/dashboard/metrics');
+      console.log('✅ Dashboard API getMetrics success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Dashboard API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Dashboard API timeout');
+      }
+      return {
+        revenue: 0,
+        utilization: 0,
+        satisfaction: 0
+      };
+    }
   },
 };
 
 export const dropdownApi = {
   getCategories: async () => {
-    const response = await api.get('/dropdown-manager/categories');
-    return response.data;
+    try {
+      const response = await api.get('/dropdown-manager/categories');
+      console.log('✅ Dropdown API getCategories success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Dropdown API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Dropdown API timeout');
+      }
+      return [];
+    }
   },
 
   getOptions: async (category: string) => {
-    const response = await api.get(`/dropdown-manager/${category}`);
-    return response.data;
+    try {
+      const response = await api.get(`/dropdown-manager/${category}`);
+      console.log('✅ Dropdown API getOptions success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Dropdown API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Dropdown API timeout');
+      }
+      return [];
+    }
   },
 
   addOption: async (category: string, value: string) => {
-    const response = await api.post(`/dropdown-manager/${category}`, null, {
-      params: { value },
-    });
-    return response.data;
+    try {
+      const response = await api.post(`/dropdown-manager/${category}`, null, {
+        params: { value },
+      });
+      console.log('✅ Dropdown API addOption success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Dropdown API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Dropdown API timeout');
+      }
+      throw new Error('Unable to add dropdown option - service unavailable');
+    }
   },
 
   getSuggestions: async (category: string, query: string, limit: number = 5) => {
-    const response = await api.get(`/dropdown-manager/${category}/suggestions`, {
-      params: { query, limit },
-    });
-    return response.data;
+    try {
+      const response = await api.get(`/dropdown-manager/${category}/suggestions`, {
+        params: { query, limit },
+      });
+      console.log('✅ Dropdown API getSuggestions success:', response.data);
+      return response.data;
+    } catch (error: any) {
+      console.log('🔄 Dropdown API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Dropdown API timeout');
+      }
+      return [];
+    }
   },
 };
 
@@ -301,22 +612,28 @@ export const consultantRecordApi = {
   getAll: async (params?: any) => {
     try {
       const response = await api.get('/consultant-records/', { params });
+      console.log('✅ Consultant API getAll success:', response.data);
       return response.data;
-    } catch (error) {
-      console.log('🔄 Consultant API failed, using mock storage');
-      const { consultantStorage } = await import('./consultantStorage');
-      return consultantStorage.getAll();
+    } catch (error: any) {
+      console.log('🔄 Consultant API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Consultant API timeout');
+      }
+      return [];
     }
   },
 
   getById: async (recordId: number) => {
     try {
       const response = await api.get(`/consultant-records/${recordId}`);
+      console.log('✅ Consultant API getById success:', response.data);
       return response.data;
-    } catch (error) {
-      console.log('🔄 Consultant API failed, using mock storage');
-      const { consultantStorage } = await import('./consultantStorage');
-      return consultantStorage.getById(recordId);
+    } catch (error: any) {
+      console.log('🔄 Consultant API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Consultant API timeout');
+      }
+      return null;
     }
   },
 
@@ -325,10 +642,12 @@ export const consultantRecordApi = {
       const response = await api.post('/consultant-records/', data);
       console.log('✅ Consultant API create success:', response.data);
       return response.data;
-    } catch (error) {
-      console.log('🔄 Consultant API failed, using mock storage');
-      const { consultantStorage } = await import('./consultantStorage');
-      return consultantStorage.create(data);
+    } catch (error: any) {
+      console.log('🔄 Consultant API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Consultant API timeout');
+      }
+      throw new Error('Unable to create consultant record - service unavailable');
     }
   },
 
@@ -337,10 +656,12 @@ export const consultantRecordApi = {
       const response = await api.put(`/consultant-records/${recordId}`, data);
       console.log('✅ Consultant API update success:', response.data);
       return response.data;
-    } catch (error) {
-      console.log('🔄 Consultant API failed, using mock storage');
-      const { consultantStorage } = await import('./consultantStorage');
-      return consultantStorage.update(recordId, data);
+    } catch (error: any) {
+      console.log('🔄 Consultant API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Consultant API timeout');
+      }
+      throw new Error('Unable to update consultant record - service unavailable');
     }
   },
 
@@ -349,25 +670,29 @@ export const consultantRecordApi = {
       const response = await api.delete(`/consultant-records/${recordId}`);
       console.log('✅ Consultant API delete success:', response.data);
       return response.data;
-    } catch (error) {
-      console.log('🔄 Consultant API failed, using mock storage');
-      const { consultantStorage } = await import('./consultantStorage');
-      return consultantStorage.delete(recordId);
+    } catch (error: any) {
+      console.log('🔄 Consultant API failed, using mock fallback');
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Consultant API timeout');
+      }
+      throw new Error('Unable to delete consultant record - service unavailable');
     }
   },
 
   getStats: async () => {
     try {
       const response = await api.get('/consultant-records/stats/summary');
+      console.log('✅ Consultant stats API success:', response.data);
       return response.data;
-    } catch (error) {
+    } catch (error: any) {
       console.log('🔄 Consultant stats API failed, using mock data');
-      const { consultantStorage } = await import('./consultantStorage');
-      const records = consultantStorage.getAll();
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        console.log('⏰ Consultant stats API timeout');
+      }
       return {
-        total: records.length,
-        active: records.filter(r => r.active).length,
-        inactive: records.filter(r => !r.active).length
+        total: 0,
+        active: 0,
+        inactive: 0
       };
     }
   },

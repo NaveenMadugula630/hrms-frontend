@@ -8,6 +8,7 @@ import { canEditModule, hasModuleAccess } from '../../utils/rbac';
 import PageHeader from '../Common/PageHeader';
 import Card from '../Common/Card';
 import StatCard from '../Common/StatCard';
+import LoadingWithTimeout from '../Common/LoadingWithTimeout';
 
 interface ConsultantRecord {
   id: number;
@@ -42,15 +43,18 @@ const SalesList: React.FC = () => {
   const [employees, setEmployees] = useState<EmployeeOnboarding[]>([]);
   const [consultantRecords, setConsultantRecords] = useState<ConsultantRecord[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'candidates' | 'contracts' | 'pipeline' | 'consultant_records'>('candidates');
   const { user } = useAuth();
 
   const canEdit = user?.role ? canEditModule(user.role, 'contracts') : false;
   const canView = canEdit || (user?.role ? hasModuleAccess(user.role, 'contracts') : false);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      if (user?.role === 'sales' || user?.role === 'admin' || user?.role === 'hr') {
+  const fetchData = async () => {
+    if (user?.role === 'sales' || user?.role === 'admin' || user?.role === 'hr') {
+      try {
+        setLoading(true);
+        setError(null);
         console.log('🚀 Fetching sales data...');
         
         const contractsData = await contractApi.getAll().catch(() => {
@@ -77,11 +81,18 @@ const SalesList: React.FC = () => {
         setContracts(contractsData || []);
         setEmployees(employeesData || []);
         setConsultantRecords(consultantRecordsData || []);
+      } catch (error: any) {
+        console.error('Failed to fetch sales data:', error);
+        setError(error.message || 'Failed to load sales data. Please try again.');
+      } finally {
+        setLoading(false);
       }
-      
+    } else {
       setLoading(false);
-    };
+    }
+  };
 
+  useEffect(() => {
     fetchData();
   }, [user]);
 
@@ -116,14 +127,6 @@ const SalesList: React.FC = () => {
       ? (consultantRecords.reduce((sum, c) => sum + c.margin, 0) / consultantRecords.length).toFixed(2)
       : '0.00'
   };
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="text-sm text-gray-600">Loading sales data...</div>
-      </div>
-    );
-  }
 
   if (!canView) {
     return (
@@ -252,13 +255,18 @@ const SalesList: React.FC = () => {
 
       {/* Tab Content */}
       {activeTab === 'candidates' && (
-        <Card
-          title="Candidate Management"
-          subtitle={`${employees.length} record${employees.length !== 1 ? 's' : ''} found`}
-          icon={Users}
-          variant="default"
-          size="md"
+        <LoadingWithTimeout
+          isLoading={loading}
+          error={error}
+          onRetry={fetchData}
         >
+          <Card
+            title="Candidate Management"
+            subtitle={`${employees.length} record${employees.length !== 1 ? 's' : ''} found`}
+            icon={Users}
+            variant="default"
+            size="md"
+          >
           {/* Desktop table view */}
           <div className="hidden lg:block responsive-table overflow-x-auto">
             <table className="w-full">
@@ -367,23 +375,29 @@ const SalesList: React.FC = () => {
               </div>
             )}
           </div>
-        </Card>
+          </Card>
+        </LoadingWithTimeout>
       )}
 
       {activeTab === 'contracts' && (
-        <Card
-          title="Contract Management"
-          subtitle={`${contracts.length} record${contracts.length !== 1 ? 's' : ''} found`}
-          icon={FileText}
-          variant="default"
-          size="md"
-          actions={
-            <div className="flex items-center space-x-2">
-              <Filter className="w-4 h-4 text-gray-500" />
-              <span className="text-sm text-gray-500">Filter</span>
-            </div>
-          }
+        <LoadingWithTimeout
+          isLoading={loading}
+          error={error}
+          onRetry={fetchData}
         >
+          <Card
+            title="Contract Management"
+            subtitle={`${contracts.length} record${contracts.length !== 1 ? 's' : ''} found`}
+            icon={FileText}
+            variant="default"
+            size="md"
+            actions={
+              <div className="flex items-center space-x-2">
+                <Filter className="w-4 h-4 text-gray-500" />
+                <span className="text-sm text-gray-500">Filter</span>
+              </div>
+            }
+          >
           {/* Desktop table view */}
           <div className="hidden lg:block responsive-table overflow-x-auto">
             <table className="w-full">
@@ -498,28 +512,34 @@ const SalesList: React.FC = () => {
               </div>
             )}
           </div>
-        </Card>
+          </Card>
+        </LoadingWithTimeout>
       )}
 
       {activeTab === 'consultant_records' && (
-        <Card
-          title="Consultant Record Management"
-          subtitle={`${consultantRecords.length} record${consultantRecords.length !== 1 ? 's' : ''} found`}
-          icon={Briefcase}
-          variant="default"
-          size="md"
-          actions={
-            canEdit && (
-              <button
-                onClick={() => navigate('/consultant-records/new')}
-                className="btn-primary text-sm w-full sm:w-auto"
-              >
-                <Plus className="w-3 h-3 mr-1" />
-                New Record
-              </button>
-            )
-          }
+        <LoadingWithTimeout
+          isLoading={loading}
+          error={error}
+          onRetry={fetchData}
         >
+          <Card
+            title="Consultant Record Management"
+            subtitle={`${consultantRecords.length} record${consultantRecords.length !== 1 ? 's' : ''} found`}
+            icon={Briefcase}
+            variant="default"
+            size="md"
+            actions={
+              canEdit && (
+                <button
+                  onClick={() => navigate('/consultant-records/new')}
+                  className="btn-primary text-sm w-full sm:w-auto"
+                >
+                  <Plus className="w-3 h-3 mr-1" />
+                  New Record
+                </button>
+              )
+            }
+          >
           {/* Desktop table view */}
           <div className="hidden xl:block responsive-table overflow-x-auto">
             <table className="w-full">
@@ -677,17 +697,23 @@ const SalesList: React.FC = () => {
               </div>
             )}
           </div>
-        </Card>
+          </Card>
+        </LoadingWithTimeout>
       )}
 
       {activeTab === 'pipeline' && (
-        <Card
-          title="Sales Pipeline"
-          subtitle="Track your sales opportunities"
-          icon={TrendingUp}
-          variant="default"
-          size="md"
+        <LoadingWithTimeout
+          isLoading={loading}
+          error={error}
+          onRetry={fetchData}
         >
+          <Card
+            title="Sales Pipeline"
+            subtitle="Track your sales opportunities"
+            icon={TrendingUp}
+            variant="default"
+            size="md"
+          >
           <div className="p-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="bg-primary-50 rounded-xl p-4">
@@ -727,7 +753,8 @@ const SalesList: React.FC = () => {
               </div>
             </div>
           </div>
-        </Card>
+          </Card>
+        </LoadingWithTimeout>
       )}
     </div>
   );

@@ -8,11 +8,13 @@ import { canEditModule, hasModuleAccess } from '../../utils/rbac';
 import PageHeader from '../Common/PageHeader';
 import Card from '../Common/Card';
 import ActionButton from '../Common/ActionButton';
+import LoadingWithTimeout from '../Common/LoadingWithTimeout';
 
 const ContractList: React.FC = () => {
   const navigate = useNavigate();
   const [contracts, setContracts] = useState<Contract[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState('');
   const [clientFilter, setClientFilter] = useState('');
   const { user } = useAuth();
@@ -21,22 +23,25 @@ const ContractList: React.FC = () => {
   const canEdit = user?.role ? canEditModule(user.role, 'contracts') : false;
   const canView = canEdit || (user?.role ? hasModuleAccess(user.role, 'contracts') : false);
 
+  const fetchContracts = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const params: any = {};
+      if (statusFilter) params.status = statusFilter;
+      if (clientFilter) params.client_name = clientFilter;
+
+      const data = await contractApi.getAll(params);
+      setContracts(data || []);
+    } catch (error: any) {
+      console.error('Failed to fetch contracts:', error);
+      setError(error.message || 'Failed to load contracts. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    const fetchContracts = async () => {
-      try {
-        const params: any = {};
-        if (statusFilter) params.status = statusFilter;
-        if (clientFilter) params.client_name = clientFilter;
-
-        const data = await contractApi.getAll(params);
-        setContracts(data);
-      } catch (error) {
-        console.error('Failed to fetch contracts:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchContracts();
   }, [statusFilter, clientFilter]);
 
@@ -77,8 +82,7 @@ const ContractList: React.FC = () => {
   const handleApprove = async (contractId: number) => {
     try {
       await contractApi.approve(contractId);
-      const data = await contractApi.getAll();
-      setContracts(data);
+      await fetchContracts();
     } catch (error) {
       console.error('Failed to approve contract:', error);
     }
@@ -89,21 +93,12 @@ const ContractList: React.FC = () => {
     if (reason) {
       try {
         await contractApi.reject(contractId, reason);
-        const data = await contractApi.getAll();
-        setContracts(data);
+        await fetchContracts();
       } catch (error) {
         console.error('Failed to reject contract:', error);
       }
     }
   };
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="text-sm text-gray-600">Loading contracts...</div>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-4">
@@ -206,13 +201,18 @@ const ContractList: React.FC = () => {
       </Card>
 
       {/* Contracts List */}
-      <Card
-        title="Contract Records"
-        subtitle={`${contracts.length} record${contracts.length !== 1 ? 's' : ''} found`}
-        icon={FileText}
-        variant="default"
-        size="md"
+      <LoadingWithTimeout
+        isLoading={loading}
+        error={error}
+        onRetry={fetchContracts}
       >
+        <Card
+          title="Contract Records"
+          subtitle={`${contracts.length} record${contracts.length !== 1 ? 's' : ''} found`}
+          icon={FileText}
+          variant="default"
+          size="md"
+        >
         
         {/* Desktop table view */}
         <div className="hidden xl:block responsive-table overflow-x-auto">
@@ -415,7 +415,8 @@ const ContractList: React.FC = () => {
             </div>
           )}
         </div>
-      </Card>
+        </Card>
+      </LoadingWithTimeout>
     </div>
   );
 };

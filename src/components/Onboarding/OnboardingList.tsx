@@ -7,37 +7,42 @@ import { useAuth } from '../../contexts/AuthContext';
 import PageHeader from '../Common/PageHeader';
 import Card from '../Common/Card';
 import ActionButton from '../Common/ActionButton';
+import LoadingWithTimeout from '../Common/LoadingWithTimeout';
 
 const OnboardingList: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const [onboardingData, setOnboardingData] = useState<EmployeeOnboarding[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
 
   const canEdit = user?.role === 'spoc' || user?.role === 'hr' || user?.role === 'admin';
   const canView = canEdit || user?.role === 'recruiter';
 
-  useEffect(() => {
+  const fetchOnboardingData = async () => {
     if (!canView) {
       return;
     }
+    
+    try {
+      setLoading(true);
+      setError(null);
+      const data = await onboardingApi.getAll({
+        search: searchTerm,
+        status: statusFilter,
+      });
+      setOnboardingData(data || []);
+    } catch (error: any) {
+      console.error('Failed to fetch onboarding data:', error);
+      setError(error.message || 'Failed to load onboarding data. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    const fetchOnboardingData = async () => {
-      try {
-        const data = await onboardingApi.getAll({
-          search: searchTerm,
-          status: statusFilter,
-        });
-        setOnboardingData(data);
-      } catch (error) {
-        console.error('Failed to fetch onboarding data:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
+  useEffect(() => {
     fetchOnboardingData();
   }, [searchTerm, statusFilter]);
 
@@ -53,14 +58,6 @@ const OnboardingList: React.FC = () => {
         return 'status-pending';
     }
   };
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="text-sm text-gray-600">Loading onboarding data...</div>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-4">
@@ -159,13 +156,18 @@ const OnboardingList: React.FC = () => {
         </div>
       </Card>
 
-      <Card
-        title="Onboarding Records"
-        subtitle={`${onboardingData.length} employee${onboardingData.length !== 1 ? 's' : ''} found`}
-        icon={Users}
-        variant="default"
-        size="md"
+      <LoadingWithTimeout
+        isLoading={loading}
+        error={error}
+        onRetry={fetchOnboardingData}
       >
+        <Card
+          title="Onboarding Records"
+          subtitle={`${onboardingData.length} employee${onboardingData.length !== 1 ? 's' : ''} found`}
+          icon={Users}
+          variant="default"
+          size="md"
+        >
         
         {/* Desktop table view */}
         <div className="hidden xl:block responsive-table overflow-x-auto">
@@ -344,7 +346,8 @@ const OnboardingList: React.FC = () => {
             </div>
           )}
         </div>
-      </Card>
+        </Card>
+      </LoadingWithTimeout>
     </div>
   );
 };
