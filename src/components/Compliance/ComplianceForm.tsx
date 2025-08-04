@@ -179,7 +179,7 @@ const ComplianceForm: React.FC = () => {
   const expirationStatus = getExpirationStatus();
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 compliance-form">
       <div className="flex items-center space-x-4">
         <button
           onClick={() => navigate('/compliance')}

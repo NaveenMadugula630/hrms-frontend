@@ -214,7 +214,7 @@ const FinancialsForm: React.FC = () => {
   const marginStatus = getMarginStatus();
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 financials-form">
       <div className="flex items-center space-x-4">
         <button
           onClick={() => navigate('/financials')}

@@ -186,7 +186,7 @@ const TimesheetForm: React.FC = () => {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 timesheet-form">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
           <button

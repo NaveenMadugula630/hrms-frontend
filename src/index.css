@@ -106,6 +106,28 @@
 }
 
 @layer components {
+  /* Global 75% Zoom for All Forms */
+  .form-container {
+    transform: scale(0.75);
+    transform-origin: top left;
+    width: 133.33%; /* Compensate for 75% scale (100/75 = 133.33) */
+    margin-bottom: -25%; /* Reduce bottom margin to prevent excessive spacing */
+  }
+
+  /* Apply zoom to major form components */
+  .onboarding-form,
+  .consultant-form,
+  .contract-form,
+  .immigration-form,
+  .timesheet-form,
+  .spoc-form,
+  .compliance-form,
+  .financials-form,
+  .ceo-approvals-form,
+  .settings-form {
+    @apply form-container;
+  }
+
   .table-form {
     @apply w-full bg-white rounded-lg shadow-sm border border-gray-200;
   }
