@@ -53,17 +53,17 @@ const SalesList: React.FC = () => {
       if (user?.role === 'sales' || user?.role === 'admin' || user?.role === 'hr') {
         console.log('🚀 Fetching sales data...');
         
-        const contractsData = await contractApi.getAll().catch(err => {
+        const contractsData = await contractApi.getAll().catch(() => {
           console.log('🔄 Contracts API failed, using fallback');
           return [];
         });
         
-        const employeesData = await onboardingApi.getAll().catch(err => {
+        const employeesData = await onboardingApi.getAll().catch(() => {
           console.log('🔄 Onboarding API failed, using fallback');
           return [];
         });
         
-        const consultantRecordsData = await consultantRecordApi.getAll().catch(err => {
+        const consultantRecordsData = await consultantRecordApi.getAll().catch(() => {
           console.log('🔄 Consultant API failed, using fallback');
           return [];
         });
