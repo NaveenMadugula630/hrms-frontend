@@ -164,7 +164,7 @@ const TimesheetForm: React.FC = () => {
   if (authLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-lg text-gray-600">Loading...</div>
+        <div className="text-sm text-gray-600">Loading...</div>
       </div>
     );
   }
@@ -172,7 +172,7 @@ const TimesheetForm: React.FC = () => {
   if (loading && timesheetId) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-lg text-gray-600">Loading timesheet...</div>
+        <div className="text-sm text-gray-600">Loading timesheet...</div>
       </div>
     );
   }
@@ -180,7 +180,7 @@ const TimesheetForm: React.FC = () => {
   if (!canView) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-lg text-red-600">Access denied. You do not have permission to view this page.</div>
+        <div className="text-sm text-red-600">Access denied. You do not have permission to view this page.</div>
       </div>
     );
   }
@@ -196,7 +196,7 @@ const TimesheetForm: React.FC = () => {
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to List
           </button>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-xl font-bold text-gray-900">
             {timesheetId ? 'Edit Timesheet' : 'New Timesheet'}
           </h1>
         </div>
@@ -216,7 +216,7 @@ const TimesheetForm: React.FC = () => {
 
       <div className="table-form">
         <div className="px-4 py-3 border-b border-gray-200">
-          <h3 className="text-lg font-medium text-gray-900">Timesheet Information</h3>
+          <h3 className="text-base font-medium text-gray-900">Timesheet Information</h3>
         </div>
         
         <TableForm onSubmit={handleSubmit}>
@@ -343,13 +343,13 @@ const TimesheetForm: React.FC = () => {
             </td>
           </tr>
 
-          <tr>
-            <td>
-              <label htmlFor="file_upload">Screenshot/File Upload:</label>
-            </td>
-            <td>
-              <div className="space-y-2">
-                {canEdit && (
+          {canEdit && (user?.role === 'sales' || user?.role === 'admin' || user?.role === 'super_admin' || user?.role === 'employee') && (
+            <tr>
+              <td>
+                <label htmlFor="file_upload">Screenshot/File Upload:</label>
+              </td>
+              <td>
+                <div className="space-y-2">
                   <div className="flex items-center space-x-2">
                     <input
                       type="file"
@@ -362,15 +362,15 @@ const TimesheetForm: React.FC = () => {
                     />
                     <Upload className="w-4 h-4 text-gray-400" />
                   </div>
-                )}
-                {formData.file_path && (
-                  <div className="text-sm text-gray-600">
-                    Current file: {formData.file_path}
-                  </div>
-                )}
-              </div>
-            </td>
-          </tr>
+                  {formData.file_path && (
+                    <div className="text-sm text-gray-600">
+                      Current file: {formData.file_path}
+                    </div>
+                  )}
+                </div>
+              </td>
+            </tr>
+          )}
 
           <tr>
             <td>

@@ -162,7 +162,7 @@ const ContractForm: React.FC = () => {
   if (authLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-lg text-gray-600">Loading...</div>
+        <div className="text-sm text-gray-600">Loading...</div>
       </div>
     );
   }
@@ -170,7 +170,7 @@ const ContractForm: React.FC = () => {
   if (!canView) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-lg text-red-600">Access denied. You do not have permission to view this page.</div>
+        <div className="text-sm text-red-600">Access denied. You do not have permission to view this page.</div>
       </div>
     );
   }
@@ -186,7 +186,7 @@ const ContractForm: React.FC = () => {
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to List
           </button>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-xl font-bold text-gray-900">
             {contractId ? 'Edit Contract' : 'New Contract'}
           </h1>
         </div>
@@ -206,7 +206,7 @@ const ContractForm: React.FC = () => {
 
       <div className="table-form">
         <div className="px-4 py-3 border-b border-gray-200">
-          <h3 className="text-lg font-medium text-gray-900">Contract Information</h3>
+          <h3 className="text-base font-medium text-gray-900">Contract Information</h3>
           {isAutoApprovable && (
             <div className="mt-2 text-sm text-green-600">
               ✓ This contract meets auto-approval criteria (margin ≥ 25%)
@@ -473,13 +473,13 @@ const ContractForm: React.FC = () => {
             </td>
           </tr>
 
-          <tr>
-            <td>
-              <label htmlFor="contract_file">Contract File Upload:</label>
-            </td>
-            <td>
-              <div className="space-y-2">
-                {canEdit && (
+          {canEdit && (user?.role === 'sales' || user?.role === 'admin' || user?.role === 'super_admin') && (
+            <tr>
+              <td>
+                <label htmlFor="contract_file">Contract File Upload:</label>
+              </td>
+              <td>
+                <div className="space-y-2">
                   <div className="flex items-center space-x-2">
                     <input
                       type="file"
@@ -492,15 +492,15 @@ const ContractForm: React.FC = () => {
                     />
                     <Upload className="w-4 h-4 text-gray-400" />
                   </div>
-                )}
-                {formData.attachments.length > 0 && (
-                  <div className="text-sm text-gray-600">
-                    Files: {formData.attachments.join(', ')}
-                  </div>
-                )}
-              </div>
-            </td>
-          </tr>
+                  {formData.attachments.length > 0 && (
+                    <div className="text-sm text-gray-600">
+                      Files: {formData.attachments.join(', ')}
+                    </div>
+                  )}
+                </div>
+              </td>
+            </tr>
+          )}
 
           <tr>
             <td>

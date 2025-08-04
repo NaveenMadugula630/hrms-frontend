@@ -110,7 +110,7 @@ const ImmigrationList: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-lg text-gray-600">Loading immigration records...</div>
+        <div className="text-sm text-gray-600">Loading immigration records...</div>
       </div>
     );
   }
@@ -219,7 +219,7 @@ const ImmigrationList: React.FC = () => {
       >
         
         {/* Desktop table view */}
-        <div className="hidden xl:block overflow-x-auto">
+        <div className="hidden xl:block responsive-table overflow-x-auto">
           <table className="w-full">
             <thead className="bg-gray-50">
               <tr>
@@ -417,7 +417,7 @@ const ImmigrationList: React.FC = () => {
               ))}
             </div>
           ) : (
-            <div className="p-8 text-center text-gray-500">
+            <div className="p-4 text-center text-gray-500">
               No immigration records found
             </div>
           )}

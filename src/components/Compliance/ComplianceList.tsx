@@ -363,7 +363,7 @@ const ComplianceList: React.FC = () => {
       >
 
         {/* Desktop table view */}
-        <div className="hidden xl:block overflow-x-auto">
+        <div className="hidden xl:block responsive-table overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>

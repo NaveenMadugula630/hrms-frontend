@@ -10,7 +10,7 @@ import ContextualAssistant from '../Common/ContextualAssistant';
 const ImmigrationForm: React.FC = () => {
   const navigate = useNavigate();
   const { immigrationId } = useParams();
-  const { canEditModule, hasModuleAccess } = useAuth();
+  const { user, canEditModule, hasModuleAccess } = useAuth();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
@@ -182,7 +182,7 @@ const ImmigrationForm: React.FC = () => {
   if (!canView) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-lg text-red-600">You do not have permission to view immigration records</div>
+        <div className="text-sm text-red-600">You do not have permission to view immigration records</div>
       </div>
     );
   }
@@ -197,7 +197,7 @@ const ImmigrationForm: React.FC = () => {
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to List
         </button>
-        <h1 className="text-2xl font-bold text-gray-900">
+        <h1 className="text-xl font-bold text-gray-900">
           {immigrationId ? 'Edit Immigration Record' : 'New Immigration Record'}
         </h1>
       </div>
@@ -234,7 +234,7 @@ const ImmigrationForm: React.FC = () => {
 
       <div className="table-form">
         <div className="px-4 py-3 border-b border-gray-200">
-          <h3 className="text-lg font-medium text-gray-900">Immigration Information</h3>
+          <h3 className="text-base font-medium text-gray-900">Immigration Information</h3>
         </div>
 
         <table>
@@ -340,26 +340,28 @@ const ImmigrationForm: React.FC = () => {
               disabled={!canEdit}
             />
 
-            <tr>
-              <td className="form-label">Document Upload:</td>
-              <td className="form-input-cell">
-                <div className="flex items-center space-x-2">
-                  <input
-                    type="file"
-                    onChange={handleFileUpload}
-                    className="form-input"
-                    accept=".pdf,.doc,.docx,.jpg,.png"
-                    disabled={!canEdit}
-                  />
-                  <Upload className="w-4 h-4 text-gray-400" />
-                </div>
-                {formData.document_path && (
-                  <div className="mt-1 text-sm text-gray-600">
-                    Current file: {formData.document_path}
+            {canEdit && (user?.role === 'hr' || user?.role === 'admin' || user?.role === 'super_admin') && (
+              <tr>
+                <td className="form-label">Document Upload:</td>
+                <td className="form-input-cell">
+                  <div className="flex items-center space-x-2">
+                    <input
+                      type="file"
+                      onChange={handleFileUpload}
+                      className="form-input"
+                      accept=".pdf,.doc,.docx,.jpg,.png"
+                      disabled={!canEdit}
+                    />
+                    <Upload className="w-4 h-4 text-gray-400" />
                   </div>
-                )}
-              </td>
-            </tr>
+                  {formData.document_path && (
+                    <div className="mt-1 text-sm text-gray-600">
+                      Current file: {formData.document_path}
+                    </div>
+                  )}
+                </td>
+              </tr>
+            )}
 
             <FormField
               label="Notes"

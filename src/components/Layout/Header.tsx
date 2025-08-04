@@ -27,7 +27,7 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
               alt="Tekgence" 
               className="h-8 w-auto"
             />
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white hidden sm:block">HRMS System</h1>
+            <h1 className="text-lg font-bold text-gray-900 dark:text-white hidden sm:block">HRMS System</h1>
           </div>
         </div>
 
@@ -42,7 +42,14 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
           <div className="flex items-center space-x-3">
             <div className="flex items-center space-x-2 hidden sm:flex">
               <User className="w-5 h-5 text-gray-400 dark:text-dark-400" />
-              <span className="text-sm text-gray-700 dark:text-dark-300">Welcome, {user?.username}</span>
+              <div className="flex flex-col">
+                <span className="text-sm text-gray-700 dark:text-dark-300">Welcome, {user?.username}</span>
+                {user?.role && (
+                  <span className="text-xs px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full capitalize">
+                    {user.role.replace('_', ' ')}
+                  </span>
+                )}
+              </div>
             </div>
             
             <button

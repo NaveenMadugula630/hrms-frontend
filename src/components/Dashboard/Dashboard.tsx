@@ -56,7 +56,7 @@ const Dashboard: React.FC = () => {
         <div className="animate-pulse">
           <div className="w-8 h-8 bg-primary-200 rounded-full animate-bounce"></div>
         </div>
-        <div className="ml-3 text-lg text-neutral-600">Loading dashboard...</div>
+        <div className="ml-3 text-sm text-neutral-600">Loading dashboard...</div>
       </div>
     );
   }
@@ -143,7 +143,7 @@ const Dashboard: React.FC = () => {
       <TrustIndicators />
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="dashboard-grid">
         {statCards.map((card, index) => (
           <StatCard
             key={index}
@@ -164,37 +164,37 @@ const Dashboard: React.FC = () => {
       {/* Featured Modules */}
       <FeaturedModules />
 
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <div className="dashboard-wide-grid">
         {/* Recent Activity */}
         <Card 
           title="Recent Activity" 
           icon={Activity}
           variant="elevated"
-          className="h-fit"
+          className="h-fit responsive-table"
         >
           {recentActivity.length > 0 ? (
-            <div className="space-y-3">
+            <div className="space-y-2">
               {recentActivity.slice(0, 8).map((activity, index) => (
-                <div key={index} className="flex items-center justify-between px-3 py-2 bg-neutral-50 dark:bg-dark-700 rounded-xl hover:bg-neutral-100 dark:hover:bg-dark-600 transition-colors">
+                <div key={index} className="flex items-center justify-between px-2 py-1 bg-neutral-50 dark:bg-dark-700 rounded-xl hover:bg-neutral-100 dark:hover:bg-dark-600 transition-colors">
                   <div className="flex-1">
-                    <div className="flex items-center space-x-3">
+                    <div className="flex items-center space-x-2">
                       <div className="w-2 h-2 bg-primary-500 rounded-full"></div>
                       <div>
-                        <p className="font-medium text-neutral-900 dark:text-white capitalize">{activity.type}</p>
-                        <p className="text-sm text-neutral-600 dark:text-dark-300 mt-1">{activity.title}</p>
+                        <p className="font-medium text-neutral-900 dark:text-white capitalize text-sm">{activity.type}</p>
+                        <p className="text-xs text-neutral-600 dark:text-dark-300 mt-1">{activity.title}</p>
                       </div>
                     </div>
                   </div>
-                  <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(activity.status)}`}>
+                  <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${getStatusColor(activity.status)}`}>
                     {activity.status}
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="text-center py-12">
-              <Activity className="w-12 h-12 text-neutral-400 dark:text-dark-400 mx-auto mb-4" />
-              <p className="text-neutral-500 dark:text-dark-300">No recent activity</p>
+            <div className="text-center py-8">
+              <Activity className="w-8 h-8 text-neutral-400 dark:text-dark-400 mx-auto mb-3" />
+              <p className="text-neutral-500 dark:text-dark-300 text-sm">No recent activity</p>
             </div>
           )}
         </Card>
@@ -207,11 +207,11 @@ const Dashboard: React.FC = () => {
           className="h-fit"
         >
           {alerts.length > 0 ? (
-            <div className="space-y-3">
+            <div className="space-y-2">
               {alerts.slice(0, 8).map((alert, index) => (
                 <div
                   key={index}
-                  className={`px-3 py-2 rounded-xl border-l-4 ${
+                  className={`px-2 py-1 rounded-xl border-l-4 ${
                     alert.severity === 'high' 
                       ? 'bg-error-50 border-error-500' 
                       : alert.severity === 'medium'
@@ -219,8 +219,8 @@ const Dashboard: React.FC = () => {
                       : 'bg-primary-50 border-primary-500'
                   }`}
                 >
-                  <div className="flex items-start space-x-3">
-                    <AlertTriangle className={`w-5 h-5 mt-0.5 ${
+                  <div className="flex items-start space-x-2">
+                    <AlertTriangle className={`w-4 h-4 mt-0.5 ${
                       alert.severity === 'high' 
                         ? 'text-error-600' 
                         : alert.severity === 'medium'
@@ -228,17 +228,17 @@ const Dashboard: React.FC = () => {
                         : 'text-primary-600'
                     }`} />
                     <div className="flex-1">
-                      <h4 className="font-medium text-neutral-900 dark:text-white">{alert.title}</h4>
-                      <p className="text-sm text-neutral-600 dark:text-dark-300 mt-1">{alert.description}</p>
+                      <h4 className="font-medium text-neutral-900 dark:text-white text-sm">{alert.title}</h4>
+                      <p className="text-xs text-neutral-600 dark:text-dark-300 mt-1">{alert.description}</p>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="text-center py-12">
-              <Bell className="w-12 h-12 text-neutral-400 dark:text-dark-400 mx-auto mb-4" />
-              <p className="text-neutral-500 dark:text-dark-300">No active alerts</p>
+            <div className="text-center py-8">
+              <Bell className="w-8 h-8 text-neutral-400 dark:text-dark-400 mx-auto mb-3" />
+              <p className="text-neutral-500 dark:text-dark-300 text-sm">No active alerts</p>
               <p className="text-xs text-neutral-400 dark:text-dark-400 mt-1">All systems are running smoothly</p>
             </div>
           )}

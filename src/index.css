@@ -85,19 +85,19 @@
   }
 
   h1 {
-    @apply text-3xl leading-tight;
+    @apply text-xl leading-tight;
   }
 
   h2 {
-    @apply text-2xl leading-tight;
+    @apply text-lg leading-tight;
   }
 
   h3 {
-    @apply text-xl leading-snug;
+    @apply text-base leading-snug;
   }
 
   h4 {
-    @apply text-lg leading-snug;
+    @apply text-sm leading-snug;
   }
 
   p {
@@ -196,7 +196,7 @@
   }
 
   .compact-grid {
-    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-4;
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 lg:gap-4;
   }
 
   .compact-section {
@@ -209,6 +209,43 @@
 
   .compact-content {
     @apply space-y-1 lg:space-y-2;
+  }
+
+  /* Enhanced Dashboard Layout */
+  .dashboard-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 lg:gap-4;
+  }
+
+  .dashboard-wide-grid {
+    @apply grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4;
+  }
+
+  /* Responsive Table Enhancements */
+  .responsive-table {
+    @apply w-full overflow-x-auto;
+  }
+
+  .responsive-table table {
+    @apply min-w-full divide-y divide-gray-200;
+  }
+
+  .responsive-table th,
+  .responsive-table td {
+    @apply px-2 py-1 text-sm;
+  }
+
+  @media (min-width: 768px) {
+    .responsive-table th,
+    .responsive-table td {
+      @apply px-3 py-2;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .responsive-table th,
+    .responsive-table td {
+      @apply px-4 py-3;
+    }
   }
 
   /* Additional Responsive Utilities */
@@ -275,21 +312,21 @@
   }
 
   h1 {
-    @apply text-2xl leading-tight;
-    padding: 8px 12px;
-    margin-bottom: 12px;
+    @apply text-lg leading-tight;
+    padding: 6px 10px;
+    margin-bottom: 8px;
   }
 
   h2 {
-    @apply text-xl leading-tight;
-    padding: 8px 12px;
-    margin-bottom: 12px;
+    @apply text-base leading-tight;
+    padding: 6px 10px;
+    margin-bottom: 8px;
   }
 
   h3 {
-    @apply text-lg leading-snug;
-    padding: 6px 10px;
-    margin-bottom: 10px;
+    @apply text-sm leading-snug;
+    padding: 4px 8px;
+    margin-bottom: 6px;
   }
 
   h4 {

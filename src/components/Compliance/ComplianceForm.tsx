@@ -171,7 +171,7 @@ const ComplianceForm: React.FC = () => {
   if (loading && isEditing) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-lg text-gray-600">Loading compliance document...</div>
+        <div className="text-sm text-gray-600">Loading compliance document...</div>
       </div>
     );
   }
@@ -188,7 +188,7 @@ const ComplianceForm: React.FC = () => {
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to Compliance List
         </button>
-        <h1 className="text-2xl font-bold text-gray-900">
+        <h1 className="text-xl font-bold text-gray-900">
           {isViewing ? 'View' : isEditing ? 'Edit' : 'New'} Compliance Document
         </h1>
       </div>
@@ -219,7 +219,7 @@ const ComplianceForm: React.FC = () => {
         {/* Document Information */}
         <div className="table-form">
           <div className="px-4 py-3 border-b border-gray-200">
-            <h3 className="text-lg font-medium text-gray-900">Document Information</h3>
+            <h3 className="text-base font-medium text-gray-900">Document Information</h3>
           </div>
 
           <table>
@@ -293,7 +293,7 @@ const ComplianceForm: React.FC = () => {
         {/* Client & Employee Information */}
         <div className="table-form">
           <div className="px-4 py-3 border-b border-gray-200">
-            <h3 className="text-lg font-medium text-gray-900">Client & Employee Information</h3>
+            <h3 className="text-base font-medium text-gray-900">Client & Employee Information</h3>
           </div>
 
           <table>
@@ -347,7 +347,7 @@ const ComplianceForm: React.FC = () => {
         {/* Document File & Expiration */}
         <div className="table-form">
           <div className="px-4 py-3 border-b border-gray-200">
-            <h3 className="text-lg font-medium text-gray-900">Document File & Expiration</h3>
+            <h3 className="text-base font-medium text-gray-900">Document File & Expiration</h3>
           </div>
 
           <table>
@@ -415,7 +415,7 @@ const ComplianceForm: React.FC = () => {
         {/* Notes */}
         <div className="table-form">
           <div className="px-4 py-3 border-b border-gray-200">
-            <h3 className="text-lg font-medium text-gray-900">Additional Notes</h3>
+            <h3 className="text-base font-medium text-gray-900">Additional Notes</h3>
           </div>
 
           <table>
@@ -441,7 +441,7 @@ const ComplianceForm: React.FC = () => {
         {isEditing && formData.created_at && (
           <div className="table-form">
             <div className="px-4 py-3 border-b border-gray-200">
-              <h3 className="text-lg font-medium text-gray-900">Document History</h3>
+              <h3 className="text-base font-medium text-gray-900">Document History</h3>
             </div>
 
             <table>
