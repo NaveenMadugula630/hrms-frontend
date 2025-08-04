@@ -172,7 +172,7 @@ const OnboardingForm: React.FC = () => {
     }
   }, [employeeId, isEditing, canView, navigate]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = async (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     const numericValue = ['bill_rate', 'pay_rate'].includes(name) ? parseFloat(value) || 0 : value;
     
@@ -180,6 +180,20 @@ const OnboardingForm: React.FC = () => {
       ...prev,
       [name]: numericValue,
     }));
+
+    if (name === 'client_name' && value && !isEditing && !formData.employee_id) {
+      try {
+        const { generateEmployeeId } = await import('../../utils/employeeIdGenerator');
+        const newEmployeeId = generateEmployeeId(value);
+        setFormData(prev => ({
+          ...prev,
+          employee_id: newEmployeeId
+        }));
+        console.log('✅ Auto-generated employee ID:', newEmployeeId, 'for client:', value);
+      } catch (error) {
+        console.error('❌ Failed to generate employee ID:', error);
+      }
+    }
 
     const dropdownFields = [
       'recruiter_name', 'department', 'position', 'team_lead', 
@@ -210,15 +224,35 @@ const OnboardingForm: React.FC = () => {
         start_date: new Date(formData.start_date).toISOString(),
       };
 
+      console.log('🚀 Submitting onboarding data:', submitData);
+      console.log('📊 Form validation status:', {
+        hasEmployeeId: !!submitData.employee_id,
+        hasClientName: !!submitData.client_name,
+        hasRequiredFields: !!(submitData.first_name && submitData.last_name && submitData.email)
+      });
+
       if (isEditing) {
-        await onboardingApi.updateStatus(employeeId!, 'in_progress');
+        const result = await onboardingApi.updateStatus(employeeId!, 'in_progress');
+        console.log('✅ Update result:', result);
       } else {
-        await onboardingApi.create(submitData);
+        const result = await onboardingApi.create(submitData);
+        console.log('✅ Create result:', result);
+        
+        const { dataConsistencyService } = await import('../../services/dataConsistencyService');
+        dataConsistencyService.createOrUpdateMasterRecord({
+          employeeId: submitData.employee_id,
+          firstName: submitData.first_name,
+          lastName: submitData.last_name,
+          email: submitData.email,
+          module: 'onboarding',
+          recordId: result.id?.toString() || Date.now().toString()
+        });
       }
 
       setSuccess(isEditing ? 'Employee updated successfully' : 'Employee created successfully');
       setTimeout(() => navigate('/onboarding'), 2000);
     } catch (error: any) {
+      console.error('❌ Onboarding submission failed:', error);
       const errorMessage = error.response?.data?.detail;
       if (typeof errorMessage === 'string') {
         setError(errorMessage);

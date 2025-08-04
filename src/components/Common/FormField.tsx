@@ -17,6 +17,7 @@ export interface FormFieldProps {
   rows?: number;
   accept?: string;
   multiple?: boolean;
+  tableMode?: boolean;
 }
 
 const FormField: React.FC<FormFieldProps> = ({
@@ -36,6 +37,7 @@ const FormField: React.FC<FormFieldProps> = ({
   rows = 3,
   accept,
   multiple = false,
+  tableMode = false,
 }) => {
   const baseInputClasses = `
     w-full px-3 py-2 sm:px-4 sm:py-3 border border-gray-300 rounded-xl shadow-md 
@@ -131,6 +133,17 @@ const FormField: React.FC<FormFieldProps> = ({
         );
     }
   };
+
+  if (tableMode) {
+    return (
+      <div className="w-full">
+        {renderInput()}
+        {error && (
+          <div className="text-red-600 text-xs sm:text-sm mt-1 px-1">{error}</div>
+        )}
+      </div>
+    );
+  }
 
   if (label === '') {
     return (

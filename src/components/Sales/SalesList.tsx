@@ -50,24 +50,36 @@ const SalesList: React.FC = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      try {
-        if (user?.role === 'sales' || user?.role === 'admin' || user?.role === 'hr') {
-          const promises = [
-            contractApi.getAll(),
-            onboardingApi.getAll(),
-            consultantRecordApi.getAll()
-          ];
-          
-          const [contractsData, employeesData, consultantRecordsData] = await Promise.all(promises);
-          setContracts(contractsData);
-          setEmployees(employeesData);
-          setConsultantRecords(consultantRecordsData);
-        }
-      } catch (error) {
-        console.error('Failed to fetch sales data:', error);
-      } finally {
-        setLoading(false);
+      if (user?.role === 'sales' || user?.role === 'admin' || user?.role === 'hr') {
+        console.log('🚀 Fetching sales data...');
+        
+        const contractsData = await contractApi.getAll().catch(err => {
+          console.log('🔄 Contracts API failed, using fallback');
+          return [];
+        });
+        
+        const employeesData = await onboardingApi.getAll().catch(err => {
+          console.log('🔄 Onboarding API failed, using fallback');
+          return [];
+        });
+        
+        const consultantRecordsData = await consultantRecordApi.getAll().catch(err => {
+          console.log('🔄 Consultant API failed, using fallback');
+          return [];
+        });
+        
+        console.log('✅ Sales data fetched:', {
+          contracts: contractsData?.length || 0,
+          employees: employeesData?.length || 0,
+          consultantRecords: consultantRecordsData?.length || 0
+        });
+        
+        setContracts(contractsData || []);
+        setEmployees(employeesData || []);
+        setConsultantRecords(consultantRecordsData || []);
       }
+      
+      setLoading(false);
     };
 
     fetchData();

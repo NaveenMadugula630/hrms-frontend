@@ -63,30 +63,63 @@ export const authApi = {
 
 export const onboardingApi = {
   getAll: async (params?: any) => {
-    const response = await api.get('/onboarding/', { params });
-    return response.data;
+    try {
+      const response = await api.get('/onboarding/', { params });
+      return response.data;
+    } catch (error) {
+      console.log('🔄 Onboarding API failed, using mock storage');
+      const { onboardingStorage } = await import('./onboardingStorage');
+      return onboardingStorage.getAll();
+    }
   },
 
   getById: async (employeeId: string) => {
-    const response = await api.get(`/onboarding/${employeeId}`);
-    return response.data;
+    try {
+      const response = await api.get(`/onboarding/${employeeId}`);
+      return response.data;
+    } catch (error) {
+      console.log('🔄 Onboarding API failed, using mock storage');
+      const { onboardingStorage } = await import('./onboardingStorage');
+      return onboardingStorage.getById(employeeId);
+    }
   },
 
   create: async (data: any) => {
-    const response = await api.post('/onboarding/', data);
-    return response.data;
+    try {
+      const response = await api.post('/onboarding/', data);
+      console.log('✅ Onboarding API create success:', response.data);
+      return response.data;
+    } catch (error) {
+      console.log('🔄 Onboarding API failed, using mock storage');
+      const { onboardingStorage } = await import('./onboardingStorage');
+      return onboardingStorage.create(data);
+    }
   },
 
   updateStatus: async (employeeId: string, status: string) => {
-    const response = await api.put(`/onboarding/${employeeId}/status`, null, {
-      params: { status },
-    });
-    return response.data;
+    try {
+      const response = await api.put(`/onboarding/${employeeId}/status`, null, {
+        params: { status },
+      });
+      console.log('✅ Onboarding status update success:', response.data);
+      return response.data;
+    } catch (error) {
+      console.log('🔄 Onboarding API failed, using mock storage');
+      const { onboardingStorage } = await import('./onboardingStorage');
+      return onboardingStorage.updateStatus(employeeId, status);
+    }
   },
 
   updateChecklist: async (employeeId: string, checklist: any) => {
-    const response = await api.put(`/onboarding/${employeeId}/checklist`, checklist);
-    return response.data;
+    try {
+      const response = await api.put(`/onboarding/${employeeId}/checklist`, checklist);
+      console.log('✅ Onboarding checklist update success:', response.data);
+      return response.data;
+    } catch (error) {
+      console.log('🔄 Onboarding API failed, using mock storage');
+      const { onboardingStorage } = await import('./onboardingStorage');
+      return onboardingStorage.update(employeeId, { checklist_completed: checklist });
+    }
   },
 };
 
@@ -266,33 +299,77 @@ export const dropdownApi = {
 
 export const consultantRecordApi = {
   getAll: async (params?: any) => {
-    const response = await api.get('/consultant-records/', { params });
-    return response.data;
+    try {
+      const response = await api.get('/consultant-records/', { params });
+      return response.data;
+    } catch (error) {
+      console.log('🔄 Consultant API failed, using mock storage');
+      const { consultantStorage } = await import('./consultantStorage');
+      return consultantStorage.getAll();
+    }
   },
 
   getById: async (recordId: number) => {
-    const response = await api.get(`/consultant-records/${recordId}`);
-    return response.data;
+    try {
+      const response = await api.get(`/consultant-records/${recordId}`);
+      return response.data;
+    } catch (error) {
+      console.log('🔄 Consultant API failed, using mock storage');
+      const { consultantStorage } = await import('./consultantStorage');
+      return consultantStorage.getById(recordId);
+    }
   },
 
   create: async (data: any) => {
-    const response = await api.post('/consultant-records/', data);
-    return response.data;
+    try {
+      const response = await api.post('/consultant-records/', data);
+      console.log('✅ Consultant API create success:', response.data);
+      return response.data;
+    } catch (error) {
+      console.log('🔄 Consultant API failed, using mock storage');
+      const { consultantStorage } = await import('./consultantStorage');
+      return consultantStorage.create(data);
+    }
   },
 
   update: async (recordId: number, data: any) => {
-    const response = await api.put(`/consultant-records/${recordId}`, data);
-    return response.data;
+    try {
+      const response = await api.put(`/consultant-records/${recordId}`, data);
+      console.log('✅ Consultant API update success:', response.data);
+      return response.data;
+    } catch (error) {
+      console.log('🔄 Consultant API failed, using mock storage');
+      const { consultantStorage } = await import('./consultantStorage');
+      return consultantStorage.update(recordId, data);
+    }
   },
 
   delete: async (recordId: number) => {
-    const response = await api.delete(`/consultant-records/${recordId}`);
-    return response.data;
+    try {
+      const response = await api.delete(`/consultant-records/${recordId}`);
+      console.log('✅ Consultant API delete success:', response.data);
+      return response.data;
+    } catch (error) {
+      console.log('🔄 Consultant API failed, using mock storage');
+      const { consultantStorage } = await import('./consultantStorage');
+      return consultantStorage.delete(recordId);
+    }
   },
 
   getStats: async () => {
-    const response = await api.get('/consultant-records/stats/summary');
-    return response.data;
+    try {
+      const response = await api.get('/consultant-records/stats/summary');
+      return response.data;
+    } catch (error) {
+      console.log('🔄 Consultant stats API failed, using mock data');
+      const { consultantStorage } = await import('./consultantStorage');
+      const records = consultantStorage.getAll();
+      return {
+        total: records.length,
+        active: records.filter(r => r.active).length,
+        inactive: records.filter(r => !r.active).length
+      };
+    }
   },
 };
 

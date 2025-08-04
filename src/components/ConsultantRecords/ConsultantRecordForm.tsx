@@ -210,6 +210,7 @@ const ConsultantRecordForm: React.FC = () => {
     e.preventDefault();
     
     if (!validateForm()) {
+      console.log('❌ Form validation failed:', errors);
       return;
     }
 
@@ -222,15 +223,25 @@ const ConsultantRecordForm: React.FC = () => {
         end_date: new Date(formData.end_date).toISOString()
       };
 
+      console.log('🚀 Submitting consultant data:', submitData);
+      console.log('📊 Validation status:', {
+        hasConsultantName: !!submitData.consultant_name,
+        hasCustomer: !!submitData.customer,
+        hasValidRates: submitData.bill_rate > 0 && submitData.pay_rate > 0
+      });
+
+      let result;
       if (isEditing && id) {
-        await consultantRecordApi.update(parseInt(id), submitData);
+        result = await consultantRecordApi.update(parseInt(id), submitData);
+        console.log('✅ Consultant update result:', result);
       } else {
-        await consultantRecordApi.create(submitData);
+        result = await consultantRecordApi.create(submitData);
+        console.log('✅ Consultant create result:', result);
       }
 
       navigate('/sales');
     } catch (error: any) {
-      console.error('Failed to save consultant record:', error);
+      console.error('❌ Consultant submission failed:', error);
       setErrors({ 
         general: error.response?.data?.detail || 'Failed to save consultant record' 
       });
@@ -334,7 +345,7 @@ const ConsultantRecordForm: React.FC = () => {
 
           {/* Desktop table layout */}
           <div className="hidden lg:block">
-            <TableForm>
+            <TableForm noForm={true}>
               {formFields.map((field) => (
                 <tr key={field.name}>
                   <td className="py-2 pr-4 text-right font-medium text-gray-700 align-top w-full sm:w-1/3">
@@ -356,6 +367,7 @@ const ConsultantRecordForm: React.FC = () => {
                       required={field.required}
                       disabled={!canEditField(field.name)}
                       className="w-full"
+                      tableMode={true}
                     />
                   </td>
                 </tr>
