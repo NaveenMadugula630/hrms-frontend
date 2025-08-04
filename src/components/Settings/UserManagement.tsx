@@ -6,6 +6,8 @@ import { Users, UserPlus, Edit, Trash2, Shield } from 'lucide-react';
 import UserForm from './UserForm';
 import { User } from '../../types';
 import { userApi } from '../../services/api';
+import PredictiveInsights from '../Common/PredictiveInsights';
+import ContextualAssistant from '../Common/ContextualAssistant';
 
 const UserManagement: React.FC = () => {
   const { user: currentUser, canManageUsers } = useAuth();
@@ -266,6 +268,20 @@ const UserManagement: React.FC = () => {
           )}
         </div>
       </Card>
+
+      <div className="mt-6">
+        <PredictiveInsights 
+          userRole="user" 
+          moduleData={users} 
+          currentModule="settings" 
+        />
+      </div>
+
+      <ContextualAssistant 
+        currentModule="settings" 
+        currentPage="user-management" 
+        contextData={{ totalUsers: users.length, currentUser }} 
+      />
     </div>
   );
 };

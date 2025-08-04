@@ -5,6 +5,8 @@ import { timesheetApi } from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { canEditModule, hasModuleAccess } from '../../utils/rbac';
 import TableForm from '../Common/TableForm';
+import PredictiveInsights from '../Common/PredictiveInsights';
+import ContextualAssistant from '../Common/ContextualAssistant';
 
 const TimesheetForm: React.FC = () => {
   const navigate = useNavigate();
@@ -416,6 +418,22 @@ const TimesheetForm: React.FC = () => {
           )}
         </TableForm>
       </div>
+
+      {formData.employee_id && (
+        <div className="mt-6">
+          <PredictiveInsights 
+            userRole="user" 
+            moduleData={[formData]} 
+            currentModule="timesheets" 
+          />
+        </div>
+      )}
+
+      <ContextualAssistant 
+        currentModule="timesheets" 
+        currentPage="form" 
+        contextData={formData} 
+      />
     </div>
   );
 };

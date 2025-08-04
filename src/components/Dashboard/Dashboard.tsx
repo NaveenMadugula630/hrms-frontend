@@ -18,6 +18,8 @@ import PageHeader from '../Common/PageHeader';
 import TrustIndicators from '../Common/TrustIndicators';
 import FeatureShowcase from '../Common/FeatureShowcase';
 import FeaturedModules from './FeaturedModules';
+import PredictiveInsights from '../Common/PredictiveInsights';
+import ContextualAssistant from '../Common/ContextualAssistant';
 
 const Dashboard: React.FC = () => {
   const [stats, setStats] = useState<DashboardStats | null>(null);
@@ -130,6 +132,13 @@ const Dashboard: React.FC = () => {
         icon={Activity}
       />
 
+      {/* Predictive Insights */}
+      <PredictiveInsights 
+        userRole="user" 
+        moduleData={[]} 
+        currentModule="dashboard" 
+      />
+
       {/* Trust Indicators */}
       <TrustIndicators />
 
@@ -235,6 +244,12 @@ const Dashboard: React.FC = () => {
           )}
         </Card>
       </div>
+
+      <ContextualAssistant 
+        currentModule="dashboard" 
+        currentPage="main" 
+        contextData={{ user: user?.role }} 
+      />
     </div>
   );
 };

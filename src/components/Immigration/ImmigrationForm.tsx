@@ -4,6 +4,8 @@ import { ArrowLeft, Upload, AlertTriangle, CheckCircle } from 'lucide-react';
 import { immigrationApi, dropdownApi } from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import FormField from '../Common/FormField';
+import PredictiveInsights from '../Common/PredictiveInsights';
+import ContextualAssistant from '../Common/ContextualAssistant';
 
 const ImmigrationForm: React.FC = () => {
   const navigate = useNavigate();
@@ -406,6 +408,22 @@ const ImmigrationForm: React.FC = () => {
           </div>
         )}
       </div>
+
+      {formData.employee_id && (
+        <div className="mt-6">
+          <PredictiveInsights 
+            userRole="user" 
+            moduleData={[formData]} 
+            currentModule="immigration" 
+          />
+        </div>
+      )}
+
+      <ContextualAssistant 
+        currentModule="immigration" 
+        currentPage="form" 
+        contextData={formData} 
+      />
     </div>
   );
 };

@@ -5,6 +5,9 @@ import { onboardingApi, dropdownApi } from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import TableForm from '../Common/TableForm';
 import FormField from '../Common/FormField';
+import PredictiveInsights from '../Common/PredictiveInsights';
+import WorkflowAutomation from '../Common/WorkflowAutomation';
+import ContextualAssistant from '../Common/ContextualAssistant';
 
 interface OnboardingFormData {
   employee_id: string;
@@ -524,6 +527,30 @@ const OnboardingForm: React.FC = () => {
           </tr>
         )}
       </TableForm>
+
+      {formData.employee_id && (
+        <div className="mt-6 space-y-6">
+          <PredictiveInsights 
+            userRole="user" 
+            moduleData={[formData]} 
+            currentModule="onboarding" 
+          />
+          
+          <WorkflowAutomation 
+            currentModule="onboarding" 
+            employeeData={formData}
+            onActionTaken={(action, data) => {
+              console.log(`Workflow action taken: ${action}`, data);
+            }}
+          />
+        </div>
+      )}
+
+      <ContextualAssistant 
+        currentModule="onboarding" 
+        currentPage="form" 
+        contextData={formData} 
+      />
     </div>
   );
 };

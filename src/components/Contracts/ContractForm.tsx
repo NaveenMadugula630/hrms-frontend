@@ -5,6 +5,8 @@ import { contractApi, dropdownApi } from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { canEditModule, hasModuleAccess } from '../../utils/rbac';
 import TableForm from '../Common/TableForm';
+import PredictiveInsights from '../Common/PredictiveInsights';
+import ContextualAssistant from '../Common/ContextualAssistant';
 
 const ContractForm: React.FC = () => {
   const navigate = useNavigate();
@@ -543,6 +545,22 @@ const ContractForm: React.FC = () => {
           )}
         </TableForm>
       </div>
+
+      {formData.candidate_name && (
+        <div className="mt-6">
+          <PredictiveInsights 
+            userRole="user" 
+            moduleData={[formData]} 
+            currentModule="contracts" 
+          />
+        </div>
+      )}
+
+      <ContextualAssistant 
+        currentModule="contracts" 
+        currentPage="form" 
+        contextData={formData} 
+      />
     </div>
   );
 };
