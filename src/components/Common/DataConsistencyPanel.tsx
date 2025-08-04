@@ -78,7 +78,7 @@ const DataConsistencyPanel: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white rounded-xl border border-gray-200 p-4">
         <div className="flex items-center justify-center py-8">
           <RefreshCw className="w-6 h-6 text-blue-600 animate-spin mr-2" />
           <span className="text-gray-600">Analyzing data consistency...</span>
@@ -88,7 +88,7 @@ const DataConsistencyPanel: React.FC = () => {
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-6">
+    <div className="bg-white rounded-xl border border-gray-200 p-4">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center space-x-2">
           <Link className="w-5 h-5 text-blue-600" />

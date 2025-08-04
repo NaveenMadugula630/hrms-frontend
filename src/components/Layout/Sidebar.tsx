@@ -51,7 +51,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         transform transition-all duration-300 ease-in-out
         ${isOpen ? 'translate-x-0' : '-translate-x-full'}
         lg:translate-x-0 lg:static lg:top-0 lg:h-screen lg:shadow-md
-        responsive-sidebar
+        w-64 lg:w-56 xl:w-60
       `}
     >
       {/* Mobile close button - no logo duplication */}
@@ -67,14 +67,14 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       {/* Desktop header - no logo, just spacing */}
       <div className="hidden lg:block h-16 border-b border-gray-200"></div>
       
-      <nav className="flex-1 px-2 py-4 space-y-1 overflow-y-auto">
+      <nav className="flex-1 px-2 py-3 space-y-0.5 overflow-y-auto">
         {filteredNavigation.map((item) => (
           <NavLink
             key={item.name}
             to={item.href}
             onClick={() => onClose()}
             className={({ isActive }) =>
-              `group flex items-center px-2 py-2 text-sm font-medium rounded-xl transition-colors ${
+              `group flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                 isActive
                   ? 'bg-blue-100 text-blue-700 border-r-2 border-blue-500'
                   : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'

@@ -208,7 +208,7 @@ const WorkflowAutomation: React.FC<WorkflowAutomationProps> = ({
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white rounded-xl border border-gray-200 p-4">
         <div className="flex items-center space-x-2 mb-4">
           <Zap className="w-5 h-5 text-blue-600" />
           <h3 className="text-lg font-semibold text-gray-900">Workflow Automation</h3>
@@ -223,7 +223,7 @@ const WorkflowAutomation: React.FC<WorkflowAutomationProps> = ({
 
   if (workflowSteps.length === 0) {
     return (
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white rounded-xl border border-gray-200 p-4">
         <div className="flex items-center space-x-2 mb-4">
           <Zap className="w-5 h-5 text-blue-600" />
           <h3 className="text-lg font-semibold text-gray-900">Workflow Automation</h3>
@@ -237,7 +237,7 @@ const WorkflowAutomation: React.FC<WorkflowAutomationProps> = ({
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-6">
+    <div className="bg-white rounded-xl border border-gray-200 p-4">
       <div className="flex items-center space-x-2 mb-6">
         <Zap className="w-5 h-5 text-blue-600" />
         <h3 className="text-lg font-semibold text-gray-900">Smart Workflow Suggestions</h3>

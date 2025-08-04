@@ -190,7 +190,27 @@
     }
   }
 
-  /* Compact Spacing Classes */
+  /* Enhanced Compact Spacing Classes */
+  .compact-card {
+    @apply p-4 mb-4;
+  }
+
+  .compact-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
+  }
+
+  .compact-section {
+    @apply mb-4 space-y-3;
+  }
+
+  .compact-header {
+    @apply mb-3 pb-2;
+  }
+
+  .compact-content {
+    @apply space-y-2;
+  }
+
   .card-header {
     padding: 8px 12px;
     margin-bottom: 12px;
@@ -207,10 +227,6 @@
     font-size: 14px;
   }
 
-  .compact-grid {
-    @apply grid grid-cols-1 md:grid-cols-2 gap-4;
-  }
-
   /* Sidebar Width Variables */
   .lg\:ml-sidebar-width {
     margin-left: 0;
@@ -218,13 +234,13 @@
 
   @media (min-width: 1024px) {
     .lg\:ml-sidebar-width {
-      margin-left: 220px;
+      margin-left: 224px; /* w-56 = 14rem = 224px */
     }
   }
 
-  @media (min-width: 768px) and (max-width: 1024px) {
+  @media (min-width: 1280px) {
     .lg\:ml-sidebar-width {
-      margin-left: 180px;
+      margin-left: 240px; /* w-60 = 15rem = 240px */
     }
   }
 

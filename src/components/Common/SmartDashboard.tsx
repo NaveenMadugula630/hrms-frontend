@@ -81,10 +81,10 @@ const SmartDashboard: React.FC<SmartDashboardProps> = ({ className = "" }) => {
   if (loading) {
     return (
       <div className={`space-y-6 ${className}`}>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[...Array(6)].map((_, i) => (
             <Card key={i} className="animate-pulse">
-              <div className="p-6">
+              <div className="p-4">
                 <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
                 <div className="h-8 bg-gray-200 rounded w-1/2"></div>
               </div>
@@ -97,9 +97,9 @@ const SmartDashboard: React.FC<SmartDashboardProps> = ({ className = "" }) => {
 
   return (
     <div className={`space-y-6 ${className}`}>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
-          <div className="p-6">
+          <div className="p-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-blue-600">Total Employees</p>
@@ -115,7 +115,7 @@ const SmartDashboard: React.FC<SmartDashboardProps> = ({ className = "" }) => {
         </Card>
 
         <Card className="bg-gradient-to-br from-yellow-50 to-yellow-100 border-yellow-200">
-          <div className="p-6">
+          <div className="p-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-yellow-600">Pending Onboarding</p>
@@ -132,7 +132,7 @@ const SmartDashboard: React.FC<SmartDashboardProps> = ({ className = "" }) => {
         </Card>
 
         <Card className="bg-gradient-to-br from-red-50 to-red-100 border-red-200">
-          <div className="p-6">
+          <div className="p-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-red-600">Expiring Visas</p>
@@ -149,7 +149,7 @@ const SmartDashboard: React.FC<SmartDashboardProps> = ({ className = "" }) => {
         </Card>
 
         <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200">
-          <div className="p-6">
+          <div className="p-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-purple-600">Compliance Issues</p>
@@ -166,7 +166,7 @@ const SmartDashboard: React.FC<SmartDashboardProps> = ({ className = "" }) => {
         </Card>
 
         <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
-          <div className="p-6">
+          <div className="p-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-green-600">Active Workflows</p>
@@ -181,7 +181,7 @@ const SmartDashboard: React.FC<SmartDashboardProps> = ({ className = "" }) => {
         </Card>
 
         <Card className="bg-gradient-to-br from-indigo-50 to-indigo-100 border-indigo-200">
-          <div className="p-6">
+          <div className="p-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-indigo-600">Data Consistency</p>
@@ -198,7 +198,7 @@ const SmartDashboard: React.FC<SmartDashboardProps> = ({ className = "" }) => {
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <PredictiveInsights
           userRole={user?.role || 'user'}
           moduleData={[]}

@@ -94,7 +94,7 @@ const StatCard: React.FC<StatCardProps> = ({
   return (
     <div 
       className={`
-        ${getVariantClasses()} rounded-2xl p-6
+        ${getVariantClasses()} rounded-2xl p-4
         ${onClick ? 'cursor-pointer hover:border-gray-300' : ''} 
         ${className}
       `}
