@@ -226,8 +226,8 @@ const OnboardingList: React.FC = () => {
                         {new Date(employee.start_date).toLocaleDateString()}
                       </td>
                       <td className="px-3 py-3 table-row">
-                        <span className={`status-badge ${getStatusColor(employee.onboarding_status)}`}>
-                          {employee.onboarding_status.replace('_', ' ')}
+                        <span className={`status-badge ${getStatusColor(employee.onboarding_status || 'pending')}`}>
+                          {(employee.onboarding_status || 'pending').replace('_', ' ')}
                         </span>
                       </td>
                       <td className="px-3 py-3 table-row text-sm text-gray-900">
@@ -288,8 +288,8 @@ const OnboardingList: React.FC = () => {
                         <p className="text-sm text-gray-600 mt-1">{employee.email}</p>
                         <p className="text-xs text-gray-400">ID: {employee.employee_id}</p>
                       </div>
-                      <span className={`status-badge ${getStatusColor(employee.onboarding_status)} ml-2`}>
-                        {employee.onboarding_status.replace('_', ' ')}
+                      <span className={`status-badge ${getStatusColor(employee.onboarding_status || 'pending')} ml-2`}>
+                        {(employee.onboarding_status || 'pending').replace('_', ' ')}
                       </span>
                     </div>
                     

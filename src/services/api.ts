@@ -86,13 +86,61 @@ export const onboardingApi = {
     try {
       const response = await api.get('/onboarding/', { params });
       console.log('✅ Onboarding API getAll success:', response.data);
+      
+      if (!response.data || response.data.length === 0) {
+        console.log('🔄 Backend returned empty data, checking local storage fallback');
+        const { onboardingStorage } = await import('./onboardingStorage');
+        const allRecords = onboardingStorage.getAll();
+        
+        if (allRecords && allRecords.length > 0) {
+          console.log('📦 Using local storage data:', allRecords.length, 'records found');
+          
+          let filteredRecords = allRecords;
+          if (params?.search) {
+            const searchTerm = params.search.toLowerCase();
+            filteredRecords = filteredRecords.filter(record => 
+              record.first_name?.toLowerCase().includes(searchTerm) ||
+              record.last_name?.toLowerCase().includes(searchTerm) ||
+              record.email?.toLowerCase().includes(searchTerm) ||
+              record.employee_id?.toLowerCase().includes(searchTerm)
+            );
+          }
+          if (params?.status) {
+            filteredRecords = filteredRecords.filter(record => 
+              record.onboarding_status === params.status
+            );
+          }
+          
+          return filteredRecords;
+        }
+      }
+      
       return response.data;
     } catch (error: any) {
       console.log('🔄 Onboarding API failed, using mock fallback');
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Onboarding API timeout');
       }
-      return [];
+      const { onboardingStorage } = await import('./onboardingStorage');
+      const allRecords = onboardingStorage.getAll();
+      
+      let filteredRecords = allRecords;
+      if (params?.search) {
+        const searchTerm = params.search.toLowerCase();
+        filteredRecords = filteredRecords.filter(record => 
+          record.first_name?.toLowerCase().includes(searchTerm) ||
+          record.last_name?.toLowerCase().includes(searchTerm) ||
+          record.email?.toLowerCase().includes(searchTerm) ||
+          record.employee_id?.toLowerCase().includes(searchTerm)
+        );
+      }
+      if (params?.status) {
+        filteredRecords = filteredRecords.filter(record => 
+          record.onboarding_status === params.status
+        );
+      }
+      
+      return filteredRecords;
     }
   },
 
@@ -106,7 +154,8 @@ export const onboardingApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Onboarding API timeout');
       }
-      return null;
+      const { onboardingStorage } = await import('./onboardingStorage');
+      return onboardingStorage.getById(employeeId);
     }
   },
 
@@ -120,7 +169,9 @@ export const onboardingApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Onboarding API timeout');
       }
-      throw new Error('Unable to create onboarding record - service unavailable');
+      const { onboardingStorage } = await import('./onboardingStorage');
+      const newRecord = onboardingStorage.create(data);
+      return newRecord;
     }
   },
 
@@ -136,7 +187,12 @@ export const onboardingApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Onboarding API timeout');
       }
-      throw new Error('Unable to update status - service unavailable');
+      const { onboardingStorage } = await import('./onboardingStorage');
+      const updatedRecord = onboardingStorage.updateStatus(employeeId, status);
+      if (!updatedRecord) {
+        throw new Error('Employee not found');
+      }
+      return updatedRecord;
     }
   },
 
