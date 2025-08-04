@@ -11,7 +11,7 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
   const { user, logout } = useAuth();
 
   return (
-    <header className="bg-gradient-to-r from-white via-gray-50 to-white dark:from-dark-800 dark:via-dark-700 dark:to-dark-800 shadow-lg border-b border-gray-100 dark:border-dark-600 fixed top-0 left-0 right-0 z-30 transition-colors duration-200">
+    <header className="sticky-header bg-gradient-to-r from-white via-gray-50 to-white dark:from-dark-800 dark:via-dark-700 dark:to-dark-800 shadow-lg border-b border-gray-100 dark:border-dark-600 transition-colors duration-200">
       <div className="flex items-center justify-between px-4 py-3">
         <div className="flex items-center space-x-4">
           <button

@@ -18,7 +18,7 @@ const Layout: React.FC = () => {
         />
       )}
       
-      <div className="flex pt-16 min-h-screen">
+      <div className="flex pt-20 min-h-screen">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <main className="flex-1 w-full overflow-x-hidden bg-gray-50 lg:ml-sidebar-width">
           <div className="main-content-wrapper px-3 py-3 lg:px-4 lg:py-4">

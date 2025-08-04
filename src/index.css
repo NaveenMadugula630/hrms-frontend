@@ -289,6 +289,16 @@
     font-size: 14px;
   }
 
+  /* Fixed Header Styles */
+  .sticky-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    width: 100%;
+  }
+
   /* Sidebar Width Variables */
   .lg\:ml-sidebar-width {
     margin-left: 0;
