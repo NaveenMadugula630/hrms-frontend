@@ -426,7 +426,7 @@ const SPOCForm: React.FC = () => {
             </div>
           )}
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto responsive-table">
             <table className="w-full">
               <thead className="bg-gray-50">
                 <tr>

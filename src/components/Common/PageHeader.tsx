@@ -56,7 +56,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
             </div>
           )}
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{title}</h1>
+            <h1 className="text-xl font-bold text-gray-900 dark:text-white">{title}</h1>
             {subtitle && (
               <p className="text-sm text-gray-600 dark:text-dark-300 mt-1">{subtitle}</p>
             )}

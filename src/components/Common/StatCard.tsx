@@ -108,7 +108,7 @@ const StatCard: React.FC<StatCardProps> = ({
             </div>
             <div>
               <p className={`text-sm font-semibold tracking-wide mb-1 ${textClasses.title}`}>{title}</p>
-              <p className={`text-2xl font-bold tracking-tight ${textClasses.value}`}>{value}</p>
+              <p className={`text-xl font-bold tracking-tight ${textClasses.value}`}>{value}</p>
             </div>
           </div>
         </div>

@@ -36,21 +36,21 @@ const Card: React.FC<CardProps> = ({
   };
 
   const sizeClasses = {
-    sm: 'p-4',
-    md: 'p-6',
-    lg: 'p-8'
+    sm: 'p-3',
+    md: 'p-4',
+    lg: 'p-6'
   };
 
   const headerSizeClasses = {
-    sm: 'px-3 py-3',
-    md: 'px-6 py-5',
-    lg: 'px-8 py-6'
+    sm: 'px-3 py-2',
+    md: 'px-4 py-3',
+    lg: 'px-6 py-4'
   };
 
   const bodySizeClasses = {
-    sm: 'p-4',
-    md: 'p-6',
-    lg: 'p-8'
+    sm: 'p-3',
+    md: 'p-4',
+    lg: 'p-6'
   };
 
   const hasHeader = title || subtitle || Icon;
@@ -69,7 +69,7 @@ const Card: React.FC<CardProps> = ({
             )}
             <div className="flex-1 min-w-0">
               {title && (
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white truncate">
+                <h3 className="text-base font-semibold text-gray-900 dark:text-white truncate">
                   {title}
                 </h3>
               )}

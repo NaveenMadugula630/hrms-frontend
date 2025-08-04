@@ -179,7 +179,7 @@ const UserManagement: React.FC = () => {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="responsive-table overflow-x-auto">
           {loading ? (
             <div className="p-8 text-center">
               <div className="text-gray-600">Loading users...</div>

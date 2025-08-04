@@ -30,7 +30,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
   if (loading) {
     return (
       <div className="flex items-center justify-center h-screen">
-        <div className="text-lg text-gray-600">Loading...</div>
+        <div className="text-sm text-gray-600">Loading...</div>
       </div>
     );
   }
@@ -89,7 +89,7 @@ const AppRoutes: React.FC = () => {
         <Route path="consultant-records/new" element={<ConsultantRecordForm />} />
         <Route path="consultant-records/edit/:recordId" element={<ConsultantRecordForm />} />
         <Route path="consultant-records/view/:recordId" element={<ConsultantRecordForm />} />
-        <Route path="reports" element={<div className="p-6">Reports Module - Coming Soon</div>} />
+        <Route path="reports" element={<div className="p-4">Reports Module - Coming Soon</div>} />
         <Route path="settings" element={<SettingsList />} />
       </Route>
     </Routes>

@@ -103,7 +103,7 @@ const SmartDashboard: React.FC<SmartDashboardProps> = ({ className = "" }) => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-medium text-blue-600">Total Employees</p>
-                <p className="text-2xl font-bold text-blue-900">{metrics.totalEmployees}</p>
+                <p className="text-xl font-bold text-blue-900">{metrics.totalEmployees}</p>
               </div>
               <Users className="w-6 h-6 text-blue-500" />
             </div>
@@ -119,7 +119,7 @@ const SmartDashboard: React.FC<SmartDashboardProps> = ({ className = "" }) => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-medium text-yellow-600">Pending Onboarding</p>
-                <p className={`text-2xl font-bold ${getMetricColor(metrics.pendingOnboarding, 5)}`}>
+                <p className={`text-xl font-bold ${getMetricColor(metrics.pendingOnboarding, 5)}`}>
                   {metrics.pendingOnboarding}
                 </p>
               </div>
@@ -136,7 +136,7 @@ const SmartDashboard: React.FC<SmartDashboardProps> = ({ className = "" }) => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-medium text-red-600">Expiring Visas</p>
-                <p className={`text-2xl font-bold ${getMetricColor(metrics.expiringVisas, 3)}`}>
+                <p className={`text-xl font-bold ${getMetricColor(metrics.expiringVisas, 3)}`}>
                   {metrics.expiringVisas}
                 </p>
               </div>
@@ -153,7 +153,7 @@ const SmartDashboard: React.FC<SmartDashboardProps> = ({ className = "" }) => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-medium text-purple-600">Compliance Issues</p>
-                <p className={`text-2xl font-bold ${getMetricColor(metrics.complianceIssues, 2)}`}>
+                <p className={`text-xl font-bold ${getMetricColor(metrics.complianceIssues, 2)}`}>
                   {metrics.complianceIssues}
                 </p>
               </div>
@@ -170,7 +170,7 @@ const SmartDashboard: React.FC<SmartDashboardProps> = ({ className = "" }) => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-medium text-green-600">Active Workflows</p>
-                <p className="text-2xl font-bold text-green-900">{metrics.activeWorkflows}</p>
+                <p className="text-xl font-bold text-green-900">{metrics.activeWorkflows}</p>
               </div>
               <Zap className="w-6 h-6 text-green-500" />
             </div>
@@ -185,7 +185,7 @@ const SmartDashboard: React.FC<SmartDashboardProps> = ({ className = "" }) => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-medium text-indigo-600">Data Consistency</p>
-                <p className={`text-2xl font-bold ${getConsistencyScoreColor(metrics.dataConsistencyScore)}`}>
+                <p className={`text-xl font-bold ${getConsistencyScoreColor(metrics.dataConsistencyScore)}`}>
                   {metrics.dataConsistencyScore}%
                 </p>
               </div>

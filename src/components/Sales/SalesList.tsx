@@ -108,7 +108,7 @@ const SalesList: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-lg text-gray-600">Loading sales data...</div>
+        <div className="text-sm text-gray-600">Loading sales data...</div>
       </div>
     );
   }
@@ -116,7 +116,7 @@ const SalesList: React.FC = () => {
   if (!canView) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-lg text-red-600">Access denied. You do not have permission to view this page.</div>
+        <div className="text-sm text-red-600">Access denied. You do not have permission to view this page.</div>
       </div>
     );
   }
@@ -162,7 +162,7 @@ const SalesList: React.FC = () => {
       />
 
       {/* Sales Metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <StatCard 
           title="Draft Contracts"
           value={contractsByStatus.draft.toString()}
@@ -248,7 +248,7 @@ const SalesList: React.FC = () => {
           size="md"
         >
           {/* Desktop table view */}
-          <div className="hidden lg:block overflow-x-auto">
+          <div className="hidden lg:block responsive-table overflow-x-auto">
             <table className="w-full">
               <thead className="bg-gray-50">
                 <tr>
@@ -350,7 +350,7 @@ const SalesList: React.FC = () => {
                 ))}
               </div>
             ) : (
-              <div className="p-8 text-center text-gray-500">
+              <div className="p-4 text-center text-gray-500">
                 No candidates found
               </div>
             )}
@@ -373,7 +373,7 @@ const SalesList: React.FC = () => {
           }
         >
           {/* Desktop table view */}
-          <div className="hidden lg:block overflow-x-auto">
+          <div className="hidden lg:block responsive-table overflow-x-auto">
             <table className="w-full">
               <thead className="bg-gray-50">
                 <tr>
@@ -481,7 +481,7 @@ const SalesList: React.FC = () => {
                 ))}
               </div>
             ) : (
-              <div className="p-8 text-center text-gray-500">
+              <div className="p-4 text-center text-gray-500">
                 No contracts found
               </div>
             )}
@@ -509,7 +509,7 @@ const SalesList: React.FC = () => {
           }
         >
           {/* Desktop table view */}
-          <div className="hidden xl:block overflow-x-auto">
+          <div className="hidden xl:block responsive-table overflow-x-auto">
             <table className="w-full">
               <thead className="bg-gray-50">
                 <tr>
@@ -660,7 +660,7 @@ const SalesList: React.FC = () => {
                 ))}
               </div>
             ) : (
-              <div className="p-8 text-center text-gray-500">
+              <div className="p-4 text-center text-gray-500">
                 No consultant records found
               </div>
             )}
@@ -676,8 +676,8 @@ const SalesList: React.FC = () => {
           variant="default"
           size="md"
         >
-          <div className="p-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="p-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="bg-primary-50 rounded-xl p-4">
                 <h4 className="font-medium text-gray-900 mb-3">Draft ({contractsByStatus.draft})</h4>
                 <div className="space-y-2">

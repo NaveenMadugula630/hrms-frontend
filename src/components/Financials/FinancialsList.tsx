@@ -362,7 +362,7 @@ const FinancialsList: React.FC = () => {
         </div>
         
         {/* Desktop table view */}
-        <div className="hidden xl:block overflow-x-auto">
+        <div className="hidden xl:block responsive-table overflow-x-auto">
           <table className="w-full">
             <thead className="bg-gray-50">
               <tr>

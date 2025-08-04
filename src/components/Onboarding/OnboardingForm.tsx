@@ -237,7 +237,7 @@ const OnboardingForm: React.FC = () => {
   if (!canView) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-lg text-red-600">Access Denied: You do not have permission to view this page</div>
+        <div className="text-sm text-red-600">Access Denied: You do not have permission to view this page</div>
       </div>
     );
   }
@@ -245,7 +245,7 @@ const OnboardingForm: React.FC = () => {
   if (loading && isEditing) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-lg text-gray-600">Loading employee data...</div>
+        <div className="text-sm text-gray-600">Loading employee data...</div>
       </div>
     );
   }
@@ -261,7 +261,7 @@ const OnboardingForm: React.FC = () => {
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to List
           </button>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-lg font-bold text-gray-900">
             {isEditing ? 'Edit Employee' : 'New Employee Onboarding'}
           </h1>
         </div>
