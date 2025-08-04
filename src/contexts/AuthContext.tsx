@@ -65,11 +65,15 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           const userData = JSON.parse(savedUser);
           setUser(userData);
           
-          await authApi.getCurrentUser();
+          if (!token.startsWith('mock_token_')) {
+            await authApi.getCurrentUser();
+          }
         } catch (error) {
-          localStorage.removeItem('access_token');
-          localStorage.removeItem('user');
-          setUser(null);
+          if (!token.startsWith('mock_token_')) {
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('user');
+            setUser(null);
+          }
         }
       }
       setLoading(false);
