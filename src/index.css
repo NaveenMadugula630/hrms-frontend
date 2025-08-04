@@ -192,23 +192,48 @@
 
   /* Enhanced Compact Spacing Classes */
   .compact-card {
-    @apply p-4 mb-4;
+    @apply p-3 lg:p-4 mb-3 lg:mb-4;
   }
 
   .compact-grid {
-    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-4;
   }
 
   .compact-section {
-    @apply mb-4 space-y-3;
+    @apply mb-3 lg:mb-4 space-y-2 lg:space-y-3;
   }
 
   .compact-header {
-    @apply mb-3 pb-2;
+    @apply mb-2 lg:mb-3 pb-1 lg:pb-2;
   }
 
   .compact-content {
-    @apply space-y-2;
+    @apply space-y-1 lg:space-y-2;
+  }
+
+  /* Additional Responsive Utilities */
+  .responsive-padding {
+    @apply p-3 lg:p-4;
+  }
+
+  .responsive-margin {
+    @apply m-2 lg:m-3;
+  }
+
+  .responsive-gap {
+    @apply gap-3 lg:gap-4;
+  }
+
+  .responsive-text-sm {
+    @apply text-xs lg:text-sm;
+  }
+
+  .responsive-text-base {
+    @apply text-sm lg:text-base;
+  }
+
+  .responsive-icon {
+    @apply w-4 h-4 lg:w-5 lg:h-5;
   }
 
   .card-header {
