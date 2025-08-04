@@ -124,7 +124,7 @@ const SalesList: React.FC = () => {
     inactive: consultantRecords.filter(c => !c.active).length,
     total: consultantRecords.length,
     avgMargin: consultantRecords.length > 0 
-      ? (consultantRecords.reduce((sum, c) => sum + c.margin, 0) / consultantRecords.length).toFixed(2)
+      ? (consultantRecords.reduce((sum, c) => sum + (c.margin || 0), 0) / consultantRecords.length).toFixed(2)
       : '0.00'
   };
 
