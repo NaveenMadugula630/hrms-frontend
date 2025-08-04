@@ -619,7 +619,9 @@ export const consultantRecordApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Consultant API timeout');
       }
-      return [];
+      const { consultantStorage } = await import('./consultantStorage');
+      const records = consultantStorage.getAll();
+      return records;
     }
   },
 
@@ -633,7 +635,9 @@ export const consultantRecordApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Consultant API timeout');
       }
-      return null;
+      const { consultantStorage } = await import('./consultantStorage');
+      const record = consultantStorage.getById(recordId);
+      return record;
     }
   },
 
@@ -647,7 +651,9 @@ export const consultantRecordApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Consultant API timeout');
       }
-      throw new Error('Unable to create consultant record - service unavailable');
+      const { consultantStorage } = await import('./consultantStorage');
+      const newRecord = consultantStorage.create(data);
+      return newRecord;
     }
   },
 
@@ -661,7 +667,12 @@ export const consultantRecordApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Consultant API timeout');
       }
-      throw new Error('Unable to update consultant record - service unavailable');
+      const { consultantStorage } = await import('./consultantStorage');
+      const updatedRecord = consultantStorage.update(recordId, data);
+      if (!updatedRecord) {
+        throw new Error('Consultant record not found');
+      }
+      return updatedRecord;
     }
   },
 
@@ -675,7 +686,12 @@ export const consultantRecordApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Consultant API timeout');
       }
-      throw new Error('Unable to delete consultant record - service unavailable');
+      const { consultantStorage } = await import('./consultantStorage');
+      const success = consultantStorage.delete(recordId);
+      if (!success) {
+        throw new Error('Consultant record not found');
+      }
+      return { success: true };
     }
   },
 
