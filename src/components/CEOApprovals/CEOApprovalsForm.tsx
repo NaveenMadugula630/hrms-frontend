@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, CheckCircle, XCircle, AlertTriangle } from 'lucide-react';
 import { contractApi, timesheetApi } from '../../services/api';
+import { workflowService } from '../../services/workflowService';
 import { Contract, Timesheet } from '../../types';
 import { useAuth } from '../../contexts/AuthContext';
 import FormField from '../Common/FormField';
@@ -57,8 +58,17 @@ const CEOApprovalsForm: React.FC = () => {
       
       if (approvalType === 'contract') {
         await contractApi.approve(parseInt(approvalId));
+        
+        if (approvalData && 'candidate_name' in approvalData) {
+          const employeeId = approvalData.candidate_name?.replace(/\s+/g, '').toUpperCase() || '';
+          workflowService.updateModuleStatus(employeeId, 'ceo', 'completed');
+        }
       } else if (approvalType === 'timesheet') {
         await timesheetApi.approve(parseInt(approvalId));
+        
+        if (approvalData && 'employee_id' in approvalData) {
+          workflowService.updateModuleStatus(approvalData.employee_id, 'ceo', 'completed');
+        }
       }
       
       setSuccess('Approval completed successfully');

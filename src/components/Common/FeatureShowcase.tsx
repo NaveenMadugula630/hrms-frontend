@@ -13,7 +13,7 @@ interface Feature {
 const features: Feature[] = [
   {
     icon: Users,
-    title: 'Employee Onboarding',
+    title: 'HR Module',
     description: 'Streamline new hire processes with automated workflows',
     link: '/onboarding',
     gradient: 'from-blue-500 to-blue-600'

@@ -282,7 +282,7 @@ class AIService {
   ): Promise<{ title: string; content: string; actions?: string[] }> {
     const helpContent: Record<string, any> = {
       'onboarding': {
-        title: 'Employee Onboarding Guide',
+        title: 'HR Module Guide',
         content: 'Complete all required fields to onboard a new employee. Required documents include I-9, W-4, and emergency contact information.',
         actions: ['View checklist', 'Download forms', 'Contact HR']
       },

@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Plus, Eye, Edit, Users, FileText, TrendingUp, Briefcase, BarChart4, Filter } from 'lucide-react';
 import { contractApi, onboardingApi, consultantRecordApi } from '../../services/api';
+import { generateEmployeeId } from '../../utils/employeeIdGenerator';
+import { workflowService } from '../../services/workflowService';
 import { Contract, EmployeeOnboarding } from '../../types';
 import { useAuth } from '../../contexts/AuthContext';
 import { canEditModule, hasModuleAccess } from '../../utils/rbac';
@@ -89,6 +91,39 @@ const SalesList: React.FC = () => {
       }
     } else {
       setLoading(false);
+    }
+  };
+
+  const handleCreateContract = async (candidate: any) => {
+    try {
+      const employeeId = generateEmployeeId(candidate.client_name || 'DEFAULT');
+      
+      const employeeData = {
+        employee_id: employeeId,
+        candidate_name: candidate.candidate_name || candidate.name,
+        candidate_email: candidate.candidate_email || candidate.email,
+        first_name: candidate.name?.split(' ')[0] || '',
+        last_name: candidate.name?.split(' ').slice(1).join(' ') || '',
+        email: candidate.candidate_email || candidate.email,
+        phone: candidate.phone,
+        client_name: candidate.client_name,
+        job_title: candidate.job_title || candidate.position,
+        position: candidate.job_title || candidate.position,
+        employment_type: candidate.employment_type || 'W2',
+        pay_rate: candidate.pay_rate || 0,
+        bill_rate: candidate.bill_rate || 0,
+        start_date: candidate.start_date || new Date().toISOString().split('T')[0],
+        work_location: candidate.location || '',
+        status: 'active'
+      };
+
+      workflowService.triggerCrossModuleCreation(employeeData);
+      
+      console.log('✅ Employee record created with 360-degree data flow:', employeeId);
+      
+      await fetchData();
+    } catch (error) {
+      console.error('❌ Failed to create employee record:', error);
     }
   };
 
@@ -318,10 +353,10 @@ const SalesList: React.FC = () => {
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex space-x-2">
                           <button
-                            onClick={() => navigate(`/contracts/new?candidate=${employee.id}`)}
+                            onClick={() => handleCreateContract(employee)}
                             className="btn-primary text-sm"
                           >
-                            Create Contract
+                            Create Employee
                           </button>
                           <button
                             onClick={() => navigate(`/onboarding/view/${employee.id}`)}
@@ -365,10 +400,10 @@ const SalesList: React.FC = () => {
                     </div>
                     <div className="flex flex-col space-y-2">
                       <button
-                        onClick={() => navigate(`/contracts/new?candidate=${employee.id}`)}
+                        onClick={() => handleCreateContract(employee)}
                         className="btn-primary text-sm w-full"
                       >
-                        Create Contract
+                        Create Employee
                       </button>
                       <button
                         onClick={() => navigate(`/onboarding/view/${employee.id}`)}

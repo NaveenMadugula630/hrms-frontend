@@ -8,6 +8,8 @@ import FormField from '../Common/FormField';
 import PredictiveInsights from '../Common/PredictiveInsights';
 import WorkflowAutomation from '../Common/WorkflowAutomation';
 import ContextualAssistant from '../Common/ContextualAssistant';
+import { workflowService } from '../../services/workflowService';
+import { generateEmployeeId } from '../../utils/employeeIdGenerator';
 
 interface OnboardingFormData {
   employee_id: string;
@@ -32,6 +34,8 @@ interface OnboardingFormData {
   pay_rate: number;
   start_date: string;
   equipment_assigned: string[];
+  status?: string;
+  onboarding_status?: string;
 }
 
 const OnboardingForm: React.FC = () => {
@@ -63,6 +67,8 @@ const OnboardingForm: React.FC = () => {
     pay_rate: 0,
     start_date: '',
     equipment_assigned: [],
+    status: 'draft',
+    onboarding_status: 'draft',
   });
 
   const [loading, setLoading] = useState(false);
@@ -221,8 +227,33 @@ const OnboardingForm: React.FC = () => {
     try {
       const submitData = {
         ...formData,
+        employee_id: formData.employee_id || generateEmployeeId(formData.client_name || 'DEFAULT'),
         start_date: new Date(formData.start_date).toISOString(),
       };
+
+      if (!isEditing && submitData.employee_id && submitData.employment_type) {
+        workflowService.triggerCrossModuleCreation({
+          employee_id: submitData.employee_id,
+          candidate_name: `${submitData.first_name} ${submitData.last_name}`,
+          candidate_email: submitData.email,
+          first_name: submitData.first_name,
+          last_name: submitData.last_name,
+          email: submitData.email,
+          phone: submitData.phone,
+          client_name: submitData.client_name,
+          job_title: submitData.position,
+          position: submitData.position,
+          employment_type: submitData.employment_type,
+          pay_rate: submitData.pay_rate || 0,
+          bill_rate: submitData.bill_rate || 0,
+          start_date: submitData.start_date,
+          work_location: submitData.work_location,
+          status: 'active'
+        });
+        
+        console.log('✅ Triggered 360-degree data flow from HR Module for employee:', submitData.employee_id);
+        console.log(`🔄 ${submitData.employment_type === 'W2' ? 'PARALLEL (HR+Contracts+Immigration simultaneous)' : 'DIRECT (skip HR module)'} workflow initiated for ${submitData.employment_type} employee`);
+      }
 
       console.log('🚀 Submitting onboarding data:', submitData);
       console.log('📊 Form validation status:', {
@@ -234,6 +265,12 @@ const OnboardingForm: React.FC = () => {
       if (isEditing) {
         const result = await onboardingApi.updateStatus(employeeId!, 'in_progress');
         console.log('✅ Update result:', result);
+        
+        if (formData.onboarding_status === 'completed') {
+          workflowService.updateModuleStatus(employeeId!, 'hr', 'completed');
+        } else {
+          workflowService.updateModuleStatus(employeeId!, 'hr', 'in_progress');
+        }
       } else {
         const result = await onboardingApi.create(submitData);
         console.log('✅ Create result:', result);
@@ -247,6 +284,10 @@ const OnboardingForm: React.FC = () => {
           module: 'onboarding',
           recordId: result.id?.toString() || Date.now().toString()
         });
+        
+        if (submitData.employment_type) {
+          workflowService.createWorkflowState(submitData.employee_id, submitData.employment_type as any);
+        }
       }
 
       setSuccess(isEditing ? 'Employee updated successfully' : 'Employee created successfully');
@@ -296,7 +337,7 @@ const OnboardingForm: React.FC = () => {
             Back to List
           </button>
           <h1 className="text-lg font-bold text-gray-900">
-            {isEditing ? 'Edit Employee' : 'New Employee Onboarding'}
+            {isEditing ? 'Edit Employee - HR Module' : 'New Employee - HR Module'}
           </h1>
         </div>
       </div>
@@ -540,6 +581,21 @@ const OnboardingForm: React.FC = () => {
           name="start_date"
           type="date"
           value={formData.start_date}
+          onChange={handleChange}
+          required
+          readOnly={!canEdit}
+        />
+
+        <FormField
+          label="Onboarding Status"
+          name="onboarding_status"
+          type="smart-select"
+          value={formData.onboarding_status || 'draft'}
+          options={[
+            { value: 'draft', label: 'Draft' },
+            { value: 'in_progress', label: 'In Progress' },
+            { value: 'completed', label: 'Completed' }
+          ]}
           onChange={handleChange}
           required
           readOnly={!canEdit}

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Upload, AlertTriangle, CheckCircle } from 'lucide-react';
 import { immigrationApi, dropdownApi } from '../../services/api';
+import { workflowService } from '../../services/workflowService';
 import { useAuth } from '../../contexts/AuthContext';
 import FormField from '../Common/FormField';
 import PredictiveInsights from '../Common/PredictiveInsights';
@@ -130,9 +131,13 @@ const ImmigrationForm: React.FC = () => {
       if (immigrationId) {
         await immigrationApi.update(parseInt(immigrationId), formData);
         setSuccess('Immigration record updated successfully');
+        
+        workflowService.updateModuleStatus(formData.employee_id, 'immigration', 'in_progress');
       } else {
         await immigrationApi.create(formData);
         setSuccess('Immigration record created successfully');
+        
+        workflowService.updateModuleStatus(formData.employee_id, 'immigration', 'in_progress');
       }
     } catch (error) {
       console.error('Failed to save immigration record:', error);
@@ -169,6 +174,8 @@ const ImmigrationForm: React.FC = () => {
         await immigrationApi.create(submitData);
       }
       
+      workflowService.updateModuleStatus(submitData.employee_id, 'immigration', 'completed');
+      
       setSuccess('Immigration record submitted successfully');
       setTimeout(() => navigate('/immigration'), 2000);
     } catch (error) {
@@ -197,7 +204,7 @@ const ImmigrationForm: React.FC = () => {
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to List
         </button>
-        <h1 className="text-xl font-bold text-gray-900">
+        <h1 className="text-lg font-bold text-gray-900">
           {immigrationId ? 'Edit Immigration Record' : 'New Immigration Record'}
         </h1>
       </div>

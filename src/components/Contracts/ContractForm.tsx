@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Upload, Save, Send } from 'lucide-react';
 import { contractApi, dropdownApi } from '../../services/api';
+import { workflowService } from '../../services/workflowService';
 import { useAuth } from '../../contexts/AuthContext';
 import { canEditModule, hasModuleAccess } from '../../utils/rbac';
 import TableForm from '../Common/TableForm';
@@ -118,9 +119,17 @@ const ContractForm: React.FC = () => {
       if (contractId) {
         await contractApi.update(parseInt(contractId), formData);
         setSuccess('Contract updated successfully');
+        
+        const employeeId = formData.candidate_name?.replace(/\s+/g, '').toUpperCase() || '';
+        workflowService.updateModuleStatus(employeeId, 'contracts', 'in_progress');
       } else {
         await contractApi.create(formData);
         setSuccess('Contract created successfully');
+        
+        if (formData.candidate_name) {
+          const employeeId = formData.candidate_name.replace(/\s+/g, '').toUpperCase();
+          workflowService.updateModuleStatus(employeeId, 'contracts', 'in_progress');
+        }
       }
       
       setTimeout(() => navigate('/contracts'), 2000);
@@ -145,6 +154,11 @@ const ContractForm: React.FC = () => {
         await contractApi.update(parseInt(contractId), submitData);
       } else {
         await contractApi.create(submitData);
+      }
+      
+      if (submitData.candidate_name) {
+        const employeeId = submitData.candidate_name.replace(/\s+/g, '').toUpperCase();
+        workflowService.updateModuleStatus(employeeId, 'contracts', 'pending_approval');
       }
       
       setSuccess('Contract submitted for approval successfully');
@@ -186,7 +200,7 @@ const ContractForm: React.FC = () => {
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to List
           </button>
-          <h1 className="text-xl font-bold text-gray-900">
+          <h1 className="text-lg font-bold text-gray-900">
             {contractId ? 'Edit Contract' : 'New Contract'}
           </h1>
         </div>

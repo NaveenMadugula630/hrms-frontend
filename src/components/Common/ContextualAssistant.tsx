@@ -94,7 +94,7 @@ const ContextualAssistant: React.FC<ContextualAssistantProps> = ({
     if (lowerQuery.includes('help') || lowerQuery.includes('how')) {
       if (currentModule === 'onboarding') {
         return {
-          content: 'I can help you with employee onboarding. Here are the key steps: 1) Fill in employee details, 2) Set up immigration status if needed, 3) Assign equipment, 4) Complete compliance documents.',
+          content: 'I can help you with HR module processes. Here are the key steps: 1) Fill in employee details, 2) Set up immigration status if needed, 3) Assign equipment, 4) Complete compliance documents.',
           suggestions: ['Show onboarding checklist', 'Help with required fields', 'Immigration requirements']
         };
       } else if (currentModule === 'immigration') {

@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { consultantRecordApi, dropdownApi } from '../../services/api';
+import { generateEmployeeId } from '../../utils/employeeIdGenerator';
+import { workflowService } from '../../services/workflowService';
 import { useAuth } from '../../contexts/AuthContext';
 import TableForm from '../Common/TableForm';
 import FormField from '../Common/FormField';
 
 interface ConsultantRecordFormData {
+  employee_id?: string;
   consultant_name: string;
   role: string;
   type: string;
@@ -25,6 +28,8 @@ interface ConsultantRecordFormData {
   addon_oh: number;
   margin_in_process: number;
   margin_completed: number;
+  email?: string;
+  phone?: string;
 }
 
 interface FormErrors {
@@ -38,6 +43,7 @@ const ConsultantRecordForm: React.FC = () => {
   const isEditing = Boolean(id);
 
   const [formData, setFormData] = useState<ConsultantRecordFormData>({
+    employee_id: '',
     consultant_name: '',
     role: '',
     type: 'W2',
@@ -56,7 +62,9 @@ const ConsultantRecordForm: React.FC = () => {
     overhead_w2: 0,
     addon_oh: 0,
     margin_in_process: 0,
-    margin_completed: 0
+    margin_completed: 0,
+    email: '',
+    phone: ''
   });
 
   const [calculatedMargin, setCalculatedMargin] = useState<number>(0);
@@ -217,8 +225,14 @@ const ConsultantRecordForm: React.FC = () => {
     try {
       setSubmitting(true);
       
-      const submitData = {
-        ...formData,
+      let submitData = { ...formData };
+      
+      if (!isEditing && !submitData.employee_id && submitData.customer) {
+        submitData.employee_id = generateEmployeeId(submitData.customer);
+      }
+      
+      submitData = {
+        ...submitData,
         start_date: new Date(formData.start_date).toISOString(),
         end_date: new Date(formData.end_date).toISOString()
       };
@@ -237,6 +251,29 @@ const ConsultantRecordForm: React.FC = () => {
       } else {
         result = await consultantRecordApi.create(submitData);
         console.log('✅ Consultant create result:', result);
+        
+        if (submitData.employee_id && submitData.type) {
+          workflowService.triggerCrossModuleCreation({
+            employee_id: submitData.employee_id,
+            candidate_name: submitData.consultant_name,
+            candidate_email: submitData.email || '',
+            first_name: submitData.consultant_name?.split(' ')[0] || '',
+            last_name: submitData.consultant_name?.split(' ').slice(1).join(' ') || '',
+            email: submitData.email || '',
+            phone: submitData.phone || '',
+            client_name: submitData.customer,
+            job_title: submitData.role,
+            position: submitData.role,
+            employment_type: submitData.type,
+            pay_rate: submitData.pay_rate || 0,
+            bill_rate: submitData.bill_rate || 0,
+            start_date: submitData.start_date,
+            work_location: submitData.customer_poc_location || '',
+            status: 'active'
+          });
+          
+          console.log('✅ Triggered 360-degree data flow for employee:', submitData.employee_id);
+        }
       }
 
       navigate('/sales');
@@ -245,7 +282,7 @@ const ConsultantRecordForm: React.FC = () => {
       setErrors({ 
         general: error.response?.data?.detail || 'Failed to save consultant record' 
       });
-    } finally {
+    }finally {
       setSubmitting(false);
     }
   };
@@ -280,7 +317,10 @@ const ConsultantRecordForm: React.FC = () => {
   }
 
   const formFields = [
+    { label: 'Employee ID', name: 'employee_id', type: 'text', required: false },
     { label: 'Consultant Name', name: 'consultant_name', type: 'text', required: true },
+    { label: 'Email', name: 'email', type: 'email', required: false },
+    { label: 'Phone', name: 'phone', type: 'text', required: false },
     { label: 'Role', name: 'role', type: 'smart-select', required: true, options: dropdownOptions.consultant_role || [] },
     { 
       label: 'Type', 

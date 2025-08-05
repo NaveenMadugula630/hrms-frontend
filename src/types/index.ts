@@ -33,6 +33,7 @@ export interface EmployeeOnboarding {
   team_lead: string;
   onboarding_status: 'pending' | 'in_progress' | 'completed';
   spoc_assigned?: string;
+  status?: string;
   checklist_completed: {
     personal_info: boolean;
     equipment_assigned: boolean;

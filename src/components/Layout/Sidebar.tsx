@@ -16,6 +16,7 @@ import {
   X
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
+import { workflowService } from '../../services/workflowService';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -24,10 +25,11 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const { user, hasModuleAccess } = useAuth();
+  
 
   const navigation = [
     { name: 'Dashboard', href: '/dashboard', icon: Home, module: 'dashboard' },
-    { name: 'Employee Onboarding', href: '/onboarding', icon: UserCheck, module: 'onboarding' },
+    { name: 'HR Module', href: '/onboarding', icon: UserCheck, module: 'onboarding' },
     { name: 'Immigration', href: '/immigration', icon: Plane, module: 'immigration' },
     { name: 'Timesheets', href: '/timesheets', icon: Clock, module: 'timesheets' },
     { name: 'Contracts', href: '/contracts', icon: FileText, module: 'contracts' },
@@ -40,9 +42,17 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     { name: 'Settings', href: '/settings', icon: Settings, module: 'settings' },
   ];
 
-  const filteredNavigation = navigation.filter(item => 
-    hasModuleAccess(item.module)
-  );
+  const filteredNavigation = navigation.filter(item => {
+    if (!hasModuleAccess(item.module)) {
+      return false;
+    }
+    
+    if (user?.username && item.module !== 'dashboard' && item.module !== 'sales') {
+      return workflowService.getModuleVisibility(user.username, item.module);
+    }
+    
+    return true;
+  });
 
   return (
     <aside 

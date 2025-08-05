@@ -62,7 +62,7 @@ const OnboardingList: React.FC = () => {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="Employee Onboarding"
+        title="HR Module"
         subtitle="Manage employee onboarding process and track progress"
         icon={Users}
         actions={
@@ -75,7 +75,7 @@ const OnboardingList: React.FC = () => {
         }
         breadcrumbs={[
           { label: "Dashboard", href: "/dashboard" },
-          { label: "Employee Onboarding", href: "/onboarding" }
+          { label: "HR Module", href: "/onboarding" }
         ]}
       />
 
