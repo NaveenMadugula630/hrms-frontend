@@ -203,108 +203,170 @@ const TimesheetList: React.FC = () => {
       >
         
         {/* Desktop table view */}
-        <div className="hidden xl:block responsive-table overflow-x-auto">
-          <table className="w-full">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Employee
-                </th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Month
-                </th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Total Hours
-                </th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Billable Hours
-                </th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Overtime
-                </th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Status
-                </th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Submitted
-                </th>
-                {(canEdit || canApprove) && (
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Actions
+        <div className="hidden xl:block overflow-x-auto">
+          <div className="min-w-full bg-white shadow-sm rounded-lg border border-gray-200">
+            <table className="min-w-full divide-y divide-gray-200">
+              <thead className="bg-gradient-to-r from-gray-50 to-gray-100">
+                <tr>
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider w-32">
+                    Employee
                   </th>
-                )}
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {timesheets.length > 0 ? (
-                timesheets.map((timesheet) => (
-                  <tr key={timesheet.id} className="hover:bg-gray-50">
-                    <td className="px-3 py-3 text-sm font-medium text-gray-900 table-row">
-                      {timesheet.employee_id}
-                    </td>
-                    <td className="px-3 py-3 text-sm text-gray-900 table-row">{timesheet.month}</td>
-                    <td className="px-3 py-3 text-sm text-gray-900 table-row">{timesheet.total_hours}h</td>
-                    <td className="px-3 py-3 text-sm text-gray-900 table-row">{timesheet.billable_hours}h</td>
-                    <td className="px-3 py-3 text-sm text-gray-900 table-row">{timesheet.overtime_hours}h</td>
-                    <td className="px-3 py-3 table-row">
-                      <div className="flex items-center">
-                        {getStatusIcon(timesheet.status)}
-                        <span className={`status-badge ${getStatusColor(timesheet.status)} ml-2`}>
-                          {timesheet.status}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="px-3 py-3 text-sm text-gray-500 table-row">
-                      {timesheet.submitted_at
-                        ? new Date(timesheet.submitted_at).toLocaleDateString()
-                        : 'Not submitted'}
-                    </td>
-                    {(canEdit || canApprove) && (
-                      <td className="px-3 py-3 table-row">
-                        <div className="flex space-x-2">
-                          {canEdit && timesheet.employee_id === user?.username && (
-                            <ActionButton
-                              action="edit"
-                              onClick={() => navigate(`/timesheets/edit/${timesheet.id}`)}
-                              size="sm"
-                            />
-                          )}
-                          {canApprove && timesheet.status === 'submitted' && (
-                            <>
-                              <ActionButton
-                                action="approve"
-                                onClick={() => handleApprove(timesheet.id)}
-                                size="sm"
-                              />
-                              <ActionButton
-                                action="reject"
-                                label="Pushback"
-                                onClick={() => handlePushback(timesheet.id)}
-                                size="sm"
-                              />
-                            </>
-                          )}
-                          {timesheet.file_path && (
-                            <ActionButton
-                              action="download"
-                              onClick={() => {/* Add download logic */}}
-                              size="sm"
-                            />
-                          )}
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider w-28">
+                    Month
+                  </th>
+                  <th className="px-6 py-4 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider w-24">
+                    Total Hours
+                  </th>
+                  <th className="px-6 py-4 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider w-24">
+                    Billable Hours
+                  </th>
+                  <th className="px-6 py-4 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider w-20">
+                    Overtime
+                  </th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider w-32">
+                    Status
+                  </th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider w-28">
+                    Submitted
+                  </th>
+                  {(canEdit || canApprove) && (
+                    <th className="px-6 py-4 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider w-40">
+                      Actions
+                    </th>
+                  )}
+                </tr>
+              </thead>
+              <tbody className="bg-white divide-y divide-gray-100">
+                {timesheets.length > 0 ? (
+                  timesheets.map((timesheet, index) => (
+                    <tr 
+                      key={timesheet.id} 
+                      className={`
+                        h-16 transition-all duration-200 ease-in-out
+                        ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50/30'}
+                        hover:bg-blue-50/50 hover:shadow-sm hover:scale-[1.001]
+                        border-l-4 border-l-transparent hover:border-l-blue-400
+                      `}
+                    >
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center">
+                          <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center">
+                            <span className="text-xs font-semibold text-white">
+                              {timesheet.employee_id.slice(-2)}
+                            </span>
+                          </div>
+                          <div className="ml-3">
+                            <div className="text-sm font-semibold text-gray-900">{timesheet.employee_id}</div>
+                            <div className="text-xs text-gray-500">Employee</div>
+                          </div>
                         </div>
                       </td>
-                    )}
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm font-medium text-gray-900">{timesheet.month}</div>
+                        <div className="text-xs text-gray-500">
+                          {new Date(timesheet.month + '-01').toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-center">
+                        <div className="text-sm font-bold text-gray-900">{timesheet.total_hours}</div>
+                        <div className="text-xs text-gray-500">hours</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-center">
+                        <div className="text-sm font-bold text-green-600">{timesheet.billable_hours}</div>
+                        <div className="text-xs text-gray-500">billable</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-center">
+                        <div className="text-sm font-bold text-orange-600">{timesheet.overtime_hours}</div>
+                        <div className="text-xs text-gray-500">overtime</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center space-x-2">
+                          <div className={`
+                            w-2 h-2 rounded-full flex-shrink-0
+                            ${timesheet.status === 'approved' ? 'bg-green-400' : ''}
+                            ${timesheet.status === 'submitted' ? 'bg-blue-400' : ''}
+                            ${timesheet.status === 'draft' ? 'bg-gray-400' : ''}
+                            ${timesheet.status === 'rejected' || timesheet.status === 'pushback' ? 'bg-red-400' : ''}
+                          `} />
+                          <div className="flex items-center">
+                            {getStatusIcon(timesheet.status)}
+                            <span className={`
+                              ml-1 px-2 py-1 text-xs font-medium rounded-full
+                              ${timesheet.status === 'approved' ? 'bg-green-100 text-green-800' : ''}
+                              ${timesheet.status === 'submitted' ? 'bg-blue-100 text-blue-800' : ''}
+                              ${timesheet.status === 'draft' ? 'bg-gray-100 text-gray-800' : ''}
+                              ${timesheet.status === 'rejected' || timesheet.status === 'pushback' ? 'bg-red-100 text-red-800' : ''}
+                            `}>
+                              {timesheet.status.charAt(0).toUpperCase() + timesheet.status.slice(1)}
+                            </span>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-900">
+                          {timesheet.submitted_at
+                            ? new Date(timesheet.submitted_at).toLocaleDateString('en-US', { 
+                                month: 'short', 
+                                day: 'numeric',
+                                year: 'numeric'
+                              })
+                            : 'Not submitted'}
+                        </div>
+                        <div className="text-xs text-gray-500">
+                          {timesheet.submitted_at ? 'Submitted' : 'Draft status'}
+                        </div>
+                      </td>
+                      {(canEdit || canApprove) && (
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="flex items-center justify-center space-x-2">
+                            {canEdit && timesheet.employee_id === user?.username && (
+                              <ActionButton
+                                action="edit"
+                                onClick={() => navigate(`/timesheets/edit/${timesheet.id}`)}
+                                size="sm"
+                              />
+                            )}
+                            {canApprove && timesheet.status === 'submitted' && (
+                              <div className="flex items-center space-x-2">
+                                <ActionButton
+                                  action="approve"
+                                  onClick={() => handleApprove(timesheet.id)}
+                                  size="sm"
+                                />
+                                <ActionButton
+                                  action="reject"
+                                  label="Pushback"
+                                  onClick={() => handlePushback(timesheet.id)}
+                                  size="sm"
+                                />
+                              </div>
+                            )}
+                            {timesheet.file_path && (
+                              <ActionButton
+                                action="download"
+                                onClick={() => {/* Add download logic */}}
+                                size="sm"
+                              />
+                            )}
+                          </div>
+                        </td>
+                      )}
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={canEdit || canApprove ? 8 : 7} className="px-6 py-12 text-center">
+                      <div className="flex flex-col items-center justify-center space-y-3">
+                        <Clock className="w-12 h-12 text-gray-300" />
+                        <div className="text-sm font-medium text-gray-500">No timesheets found</div>
+                        <div className="text-xs text-gray-400">Try adjusting your filters or create a new timesheet</div>
+                      </div>
+                    </td>
                   </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan={canEdit || canApprove ? 8 : 7} className="px-4 py-8 text-center text-gray-500">
-                    No timesheets found
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
 
         {/* Mobile and tablet card view */}
