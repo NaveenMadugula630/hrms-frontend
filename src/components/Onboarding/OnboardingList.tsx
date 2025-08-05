@@ -210,30 +210,42 @@ const OnboardingList: React.FC = () => {
                   const progressPercentage = (completedTasks / totalTasks) * 100;
 
                   return (
-                    <tr key={employee.id} className="hover:bg-gray-50">
-                      <td className="px-3 py-3 table-row">
-                        <div>
-                          <div className="text-sm font-medium text-gray-900">
-                            {employee.first_name} {employee.last_name}
+                    <tr key={employee.id} className="h-16 hover:bg-gray-50 transition-colors duration-150">
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center">
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm">
+                            {`${employee.first_name?.charAt(0) || ''}${employee.last_name?.charAt(0) || ''}`.toUpperCase()}
                           </div>
-                          <div className="text-sm text-gray-500">{employee.email}</div>
-                          <div className="text-xs text-gray-400">ID: {employee.employee_id}</div>
+                          <div className="ml-3">
+                            <div className="text-sm font-semibold text-gray-900">
+                              {employee.first_name} {employee.last_name}
+                            </div>
+                            <div className="text-xs text-gray-500">{employee.email}</div>
+                            <div className="text-xs text-gray-400">ID: {employee.employee_id}</div>
+                          </div>
                         </div>
                       </td>
-                      <td className="px-3 py-3 table-row text-sm text-gray-900">{employee.position}</td>
-                      <td className="px-3 py-3 table-row text-sm text-gray-900">{employee.department}</td>
-                      <td className="px-3 py-3 table-row text-sm text-gray-900">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{employee.position}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{employee.department}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                         {new Date(employee.start_date).toLocaleDateString()}
                       </td>
-                      <td className="px-3 py-3 table-row">
-                        <span className={`status-badge ${getStatusColor(employee.onboarding_status || 'pending')}`}>
-                          {(employee.onboarding_status || 'pending').replace('_', ' ')}
-                        </span>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center">
+                          <div className={`w-2 h-2 rounded-full mr-2 ${
+                            (employee.onboarding_status || 'pending') === 'completed' ? 'bg-green-500' :
+                            (employee.onboarding_status || 'pending') === 'in_progress' ? 'bg-blue-500' :
+                            'bg-yellow-500'
+                          }`}></div>
+                          <span className={`status-badge ${getStatusColor(employee.onboarding_status || 'pending')}`}>
+                            {(employee.onboarding_status || 'pending').replace('_', ' ')}
+                          </span>
+                        </div>
                       </td>
-                      <td className="px-3 py-3 table-row text-sm text-gray-900">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                         {employee.spoc_assigned || 'Not Assigned'}
                       </td>
-                      <td className="px-3 py-3 table-row">
+                      <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className="w-full bg-gray-200 rounded-full h-2 mr-2">
                             <div
@@ -247,12 +259,14 @@ const OnboardingList: React.FC = () => {
                         </div>
                       </td>
                       {canEdit && (
-                        <td className="px-3 py-3 table-row">
-                          <ActionButton
-                            action="edit"
-                            onClick={() => navigate(`/onboarding/edit/${employee.employee_id}`)}
-                            size="sm"
-                          />
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="flex space-x-2">
+                            <ActionButton
+                              action="edit"
+                              onClick={() => navigate(`/onboarding/edit/${employee.employee_id}`)}
+                              size="sm"
+                            />
+                          </div>
                         </td>
                       )}
                     </tr>

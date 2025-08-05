@@ -397,88 +397,110 @@ const FinancialsList: React.FC = () => {
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {financialRecords.length > 0 ? (
-                financialRecords.slice(0, 15).map((record) => (
-                  <tr key={record.id} className="hover:bg-gray-50">
-                    <td className="px-3 py-2 table-row">
-                      <div>
-                        <div className="text-sm font-medium text-gray-900">{record.employee_name}</div>
-                        <div className="text-sm text-gray-500">{record.employee_id}</div>
-                      </div>
-                    </td>
-                    <td className="px-3 py-2 text-sm text-gray-900 table-row">
-                      <div>
-                        <div className="font-medium">#{record.contract_id}</div>
-                        <div className="text-xs text-gray-500">{record.employment_type}</div>
-                      </div>
-                    </td>
-                    <td className="px-3 py-2 text-sm text-gray-900 table-row">
-                      <div>
-                        <div className="font-medium">${record.pay_rate} / ${record.bill_rate}</div>
-                        <div className="text-xs text-gray-500">Pay / Bill</div>
-                      </div>
-                    </td>
-                    <td className="px-3 py-2 text-sm text-gray-900 table-row">
-                      <div>
-                        <div className="font-medium">${record.total_overhead}</div>
-                        <div className="text-xs text-gray-500">
-                          Base: ${record.base_overhead} + Add: ${record.additional_overhead}
+                financialRecords.slice(0, 15).map((record) => {
+                  const initials = record.employee_name?.split(' ').map(n => n.charAt(0)).join('').toUpperCase() || 'EE';
+                  return (
+                    <tr key={record.id} className="h-16 hover:bg-gray-50 transition-colors duration-150">
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center">
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center text-white font-semibold text-sm">
+                            {initials}
+                          </div>
+                          <div className="ml-3">
+                            <div className="text-sm font-semibold text-gray-900">{record.employee_name}</div>
+                            <div className="text-xs text-gray-500">{record.employee_id}</div>
+                          </div>
                         </div>
-                      </div>
-                    </td>
-                    <td className="px-3 py-2 table-row">
-                      <div>
-                        <div className={`text-sm font-medium ${getMarginColor(record.margin_percentage)}`}>
-                          ${record.margin} ({record.margin_percentage.toFixed(1)}%)
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        <div>
+                          <div className="font-medium">#{record.contract_id}</div>
+                          <div className="text-xs text-gray-500">{record.employment_type}</div>
                         </div>
-                        <div className="text-xs text-gray-500">
-                          {record.margin_percentage < 20 && '⚠️ Under margin'}
-                          {record.margin_percentage >= 25 && '✅ Auto-approvable'}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        <div>
+                          <div className="font-medium">${record.pay_rate} / ${record.bill_rate}</div>
+                          <div className="text-xs text-gray-500">Pay / Bill</div>
                         </div>
-                      </div>
-                    </td>
-                    <td className="px-3 py-2 text-sm font-medium text-gray-900 table-row">
-                      {record.incentive_percentage}%
-                    </td>
-                    <td className="px-3 py-2 table-row">
-                      <div>
-                        <div className="text-sm font-medium text-gray-900">
-                          ${record.total_incentive.toFixed(0)}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        <div>
+                          <div className="font-medium">${record.total_overhead}</div>
+                          <div className="text-xs text-gray-500">
+                            Base: ${record.base_overhead} + Add: ${record.additional_overhead}
+                          </div>
                         </div>
-                        <div className="text-xs text-gray-500">
-                          {record.total_billable_hours}h × ${record.margin} × {record.incentive_percentage}%
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div>
+                          <span className={`px-2 py-1 rounded-full text-xs font-semibold ${
+                            record.margin_percentage >= 25 ? 'bg-green-100 text-green-800' :
+                            record.margin_percentage >= 20 ? 'bg-yellow-100 text-yellow-800' :
+                            'bg-red-100 text-red-800'
+                          }`}>
+                            ${record.margin} ({record.margin_percentage.toFixed(1)}%)
+                          </span>
+                          <div className="text-xs text-gray-500 mt-1">
+                            {record.margin_percentage < 20 && '⚠️ Under margin'}
+                            {record.margin_percentage >= 25 && '✅ Auto-approvable'}
+                          </div>
                         </div>
-                      </div>
-                    </td>
-                    <td className="px-3 py-2 table-row">
-                      <div className="flex items-center">
-                        {getStatusIcon(record.status)}
-                        <span className={`status-badge ml-2 ${getStatusColor(record.status)}`}>
-                          {record.status.replace('_', ' ')}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="px-3 py-2 table-row">
-                      <div className="flex space-x-2">
-                        {canEdit && (
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                        {record.incentive_percentage}%
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div>
+                          <div className="text-sm font-semibold text-gray-900">
+                            ${record.total_incentive.toFixed(0)}
+                          </div>
+                          <div className="text-xs text-gray-500">
+                            {record.total_billable_hours}h × ${record.margin} × {record.incentive_percentage}%
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center">
+                          <div className={`w-2 h-2 rounded-full mr-2 ${
+                            record.status === 'active' ? 'bg-green-500' :
+                            record.status === 'approved' ? 'bg-blue-500' :
+                            record.status === 'under_margin' ? 'bg-yellow-500' :
+                            'bg-red-500'
+                          }`}></div>
+                          {getStatusIcon(record.status)}
+                          <span className={`status-badge ml-2 ${getStatusColor(record.status)}`}>
+                            {record.status.replace('_', ' ')}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex space-x-2">
+                          {canEdit && (
+                            <ActionButton
+                              action="edit"
+                              onClick={() => navigate(`/financials/edit/${record.id}`)}
+                              size="sm"
+                            />
+                          )}
                           <ActionButton
-                            action="edit"
-                            onClick={() => navigate(`/financials/edit/${record.id}`)}
+                            action="view"
+                            onClick={() => navigate(`/financials/view/${record.id}`)}
                             size="sm"
                           />
-                        )}
-                        <ActionButton
-                          action="view"
-                          onClick={() => navigate(`/financials/view/${record.id}`)}
-                          size="sm"
-                        />
-                      </div>
-                    </td>
-                  </tr>
-                ))
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
               ) : (
                 <tr>
-                  <td colSpan={9} className="px-3 py-8 text-center text-gray-500">
-                    No financial records found
+                  <td colSpan={9} className="px-6 py-12 text-center">
+                    <div className="flex flex-col items-center">
+                      <DollarSign className="w-12 h-12 text-gray-400 mb-4" />
+                      <h3 className="text-lg font-medium text-gray-900 mb-2">No financial records found</h3>
+                      <p className="text-gray-500">Get started by adding a new financial record.</p>
+                    </div>
                   </td>
                 </tr>
               )}

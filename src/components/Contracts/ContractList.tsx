@@ -256,33 +256,51 @@ const ContractList: React.FC = () => {
             <tbody className="bg-white divide-y divide-gray-200">
               {contracts.length > 0 ? (
                 contracts.map((contract) => (
-                  <tr key={contract.id} className="hover:bg-gray-50">
-                    <td className="px-3 py-3 text-sm font-medium text-gray-900 table-row">
+                  <tr key={contract.id} className="h-16 hover:bg-gray-50 transition-colors duration-150">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">
                       {contract.contract_number}
                     </td>
-                    <td className="px-3 py-3 text-sm text-gray-900 table-row">{contract.candidate_name}</td>
-                    <td className="px-3 py-3 text-sm text-gray-900 table-row">{contract.client_name}</td>
-                    <td className="px-3 py-3 text-sm text-gray-900 table-row">{contract.job_title}</td>
-                    <td className="px-3 py-3 text-sm text-gray-900 table-row">${contract.pay_rate}/hr</td>
-                    <td className="px-3 py-3 text-sm text-gray-900 table-row">${contract.bill_rate}/hr</td>
-                    <td className="px-3 py-3 text-sm text-gray-900 table-row">
-                      <span className={getMarginPercentage(contract.bill_rate, contract.pay_rate) >= 25 ? 'text-green-600' : 'text-red-600'}>
-                        {getMarginPercentage(contract.bill_rate, contract.pay_rate)}%
-                      </span>
-                    </td>
-                    <td className="px-3 py-3 table-row">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white font-semibold text-sm">
+                          {contract.candidate_name?.split(' ').map(n => n.charAt(0)).join('').toUpperCase() || 'CN'}
+                        </div>
+                        <div className="ml-3">
+                          <div className="text-sm font-semibold text-gray-900">{contract.candidate_name}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{contract.client_name}</td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{contract.job_title}</td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${contract.pay_rate}/hr</td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${contract.bill_rate}/hr</td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center">
+                        <div className={`w-2 h-2 rounded-full mr-2 ${getMarginPercentage(contract.bill_rate, contract.pay_rate) >= 25 ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                        <span className={`text-sm font-semibold ${getMarginPercentage(contract.bill_rate, contract.pay_rate) >= 25 ? 'text-green-600' : 'text-red-600'}`}>
+                          {getMarginPercentage(contract.bill_rate, contract.pay_rate)}%
+                        </span>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center">
+                        <div className={`w-2 h-2 rounded-full mr-2 ${
+                          contract.status === 'active' ? 'bg-green-500' :
+                          contract.status === 'pending_approval' ? 'bg-yellow-500' :
+                          contract.status === 'draft' ? 'bg-gray-500' :
+                          'bg-red-500'
+                        }`}></div>
                         {getStatusIcon(contract.status)}
                         <span className={`status-badge ${getStatusColor(contract.status)} ml-2`}>
                           {contract.status.replace('_', ' ')}
                         </span>
                       </div>
                     </td>
-                    <td className="px-3 py-3 text-sm text-gray-500 table-row">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                       {new Date(contract.start_date).toLocaleDateString()}
                     </td>
                     {canView && (
-                      <td className="px-3 py-3 table-row">
+                      <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex space-x-2">
                           {canEdit && (
                             <ActionButton

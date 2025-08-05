@@ -393,39 +393,49 @@ const ComplianceList: React.FC = () => {
             <tbody className="bg-white divide-y divide-gray-200">
               {filteredDocuments.map((doc) => {
                 const expirationAlert = getExpirationAlert(doc);
+                const initials = doc.employee_name?.split(' ').map(n => n.charAt(0)).join('').toUpperCase() || doc.employee_id?.slice(-2) || 'DC';
                 return (
-                  <tr key={doc.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-3 whitespace-nowrap">
+                  <tr key={doc.id} className="h-16 hover:bg-gray-50 transition-colors duration-150">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
-                        <FileText className="w-5 h-5 text-gray-400 mr-3" />
-                        <div>
-                          <div className="text-sm font-medium text-gray-900">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-semibold text-sm">
+                          <FileText className="w-5 h-5" />
+                        </div>
+                        <div className="ml-3">
+                          <div className="text-sm font-semibold text-gray-900">
                             {doc.document_name}
                           </div>
                           {doc.notes && (
-                            <div className="text-sm text-gray-500 truncate max-w-xs">
+                            <div className="text-xs text-gray-500 truncate max-w-xs">
                               {doc.notes}
                             </div>
                           )}
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
                         {doc.document_type}
                       </span>
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">{doc.client_name}</div>
-                      <div className="text-sm text-gray-500">
-                        {doc.employee_name} ({doc.employee_id})
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-gray-500 to-gray-600 flex items-center justify-center text-white font-semibold text-xs">
+                          {initials}
+                        </div>
+                        <div className="ml-3">
+                          <div className="text-sm font-semibold text-gray-900">{doc.client_name}</div>
+                          <div className="text-xs text-gray-500">
+                            {doc.employee_name} ({doc.employee_id})
+                          </div>
+                        </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-medium">
                       v{doc.version}
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900 font-medium">
                         {new Date(doc.expiration_date).toLocaleDateString()}
                       </div>
                       {expirationAlert && (
@@ -434,13 +444,21 @@ const ComplianceList: React.FC = () => {
                         </div>
                       )}
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(doc.status)}`}>
-                        {getStatusIcon(doc.status)}
-                        <span className="ml-1 capitalize">{doc.status.replace('_', ' ')}</span>
-                      </span>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center">
+                        <div className={`w-2 h-2 rounded-full mr-2 ${
+                          doc.status === 'active' ? 'bg-green-500' :
+                          doc.status === 'expiring_soon' ? 'bg-yellow-500' :
+                          doc.status === 'expired' ? 'bg-red-500' :
+                          'bg-gray-500'
+                        }`}></div>
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(doc.status)}`}>
+                          {getStatusIcon(doc.status)}
+                          <span className="ml-1 capitalize">{doc.status.replace('_', ' ')}</span>
+                        </span>
+                      </div>
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap text-sm font-medium">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex space-x-2">
                         {canView && (
                           <ActionButton

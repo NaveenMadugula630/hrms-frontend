@@ -264,40 +264,58 @@ const ImmigrationList: React.FC = () => {
               <tbody className="bg-white divide-y divide-gray-200">
                 {immigrations.length > 0 ? (
                   immigrations.map((immigration) => (
-                    <tr key={immigration.id} className="hover:bg-gray-50">
-                      <td className="px-4 py-4 text-sm font-medium text-gray-900">
-                        {immigration.employee_id}
-                      </td>
-                      <td className="px-4 py-4 text-sm text-gray-900">{immigration.visa_type}</td>
-                      <td className="px-4 py-4">
+                    <tr key={immigration.id} className="h-16 hover:bg-gray-50 transition-colors duration-150">
+                      <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center">
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center text-white font-semibold text-sm">
+                            {immigration.employee_id?.slice(-2) || 'EE'}
+                          </div>
+                          <div className="ml-3">
+                            <div className="text-sm font-semibold text-gray-900">{immigration.employee_id}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{immigration.visa_type}</td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center">
+                          <div className={`w-2 h-2 rounded-full mr-2 ${
+                            immigration.visa_status === 'pending' ? 'bg-green-500' :
+                            immigration.visa_status === 'rejected' ? 'bg-red-500' :
+                            immigration.visa_status === 'expired' ? 'bg-red-500' :
+                            'bg-yellow-500'
+                          }`}></div>
                           {getStatusIcon(immigration.visa_status)}
                           <span className={`status-badge ${getStatusColor(immigration.visa_status)} ml-2`}>
                             {immigration.visa_status}
                           </span>
                         </div>
                       </td>
-                      <td className="px-4 py-4 text-sm text-gray-900">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                         {new Date(immigration.issue_date).toLocaleDateString()}
                       </td>
-                      <td className="px-4 py-4 text-sm text-gray-900">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                         <span className={
                           isExpired(immigration.expiration_date) ? 'text-red-600 font-semibold' :
                           isExpiringWithin30Days(immigration.expiration_date) ? 'text-yellow-600 font-semibold' :
-                          'text-gray-900'
+                          'text-gray-900 font-medium'
                         }>
                           {new Date(immigration.expiration_date).toLocaleDateString()}
                         </span>
                       </td>
-                      <td className="px-4 py-4">
+                      <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center">
+                          <div className={`w-2 h-2 rounded-full mr-2 ${
+                            immigration.compliance_status === 'compliant' ? 'bg-green-500' :
+                            immigration.compliance_status === 'pending_review' ? 'bg-yellow-500' :
+                            'bg-red-500'
+                          }`}></div>
                           {getComplianceIcon(immigration.compliance_status)}
                           <span className={`status-badge ${getComplianceColor(immigration.compliance_status)} ml-2`}>
                             {immigration.compliance_status.replace('_', ' ')}
                           </span>
                         </div>
                       </td>
-                      <td className="px-4 py-4">
+                      <td className="px-6 py-4 whitespace-nowrap">
                         {isExpired(immigration.expiration_date) && (
                           <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
                             <XCircle className="w-3 h-3 mr-1" />
@@ -312,7 +330,7 @@ const ImmigrationList: React.FC = () => {
                         )}
                       </td>
                       {canView && (
-                        <td className="px-4 py-4">
+                        <td className="px-6 py-4 whitespace-nowrap">
                           <div className="flex space-x-2">
                             {canEdit && (
                               <ActionButton

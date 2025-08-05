@@ -268,83 +268,101 @@ const SPOCList: React.FC = () => {
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {spocAssignments.length > 0 ? (
-                spocAssignments.map((spoc) => (
-                  <tr key={spoc.id} className="hover:bg-gray-50">
-                    <td className="px-3 py-3 text-sm font-medium text-gray-900">
-                      {spoc.spoc_name}
-                    </td>
-                    <td className="px-3 py-3 text-sm text-gray-900">
-                      {spoc.spoc_email}
-                    </td>
-                    <td className="px-3 py-3 text-sm text-gray-900">
-                      <div className="flex items-center">
-                        <Users className="w-4 h-4 mr-2 text-gray-400" />
-                        <span className="font-medium">{spoc.assigned_employees.length}</span>
-                        <span className="text-gray-500 ml-1">employees</span>
-                      </div>
-                      <div className="text-xs text-gray-500 mt-1">
-                        {spoc.assigned_employees.slice(0, 3).join(', ')}
-                        {spoc.assigned_employees.length > 3 && '...'}
-                      </div>
-                    </td>
-                    <td className="px-3 py-3 text-sm">
-                      <div className="space-y-1">
+                spocAssignments.map((spoc) => {
+                  const initials = spoc.spoc_name?.split(' ').map(n => n.charAt(0)).join('').toUpperCase() || 'SP';
+                  return (
+                    <tr key={spoc.id} className="h-16 hover:bg-gray-50 transition-colors duration-150">
+                      <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center">
-                          <Clock className="w-3 h-3 mr-1 text-yellow-500" />
-                          <span className="text-yellow-600">{spoc.pending_tasks} pending</span>
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white font-semibold text-sm">
+                            {initials}
+                          </div>
+                          <div className="ml-3">
+                            <div className="text-sm font-semibold text-gray-900">{spoc.spoc_name}</div>
+                            <div className="text-xs text-gray-500">SPOC</div>
+                          </div>
                         </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        {spoc.spoc_email}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                         <div className="flex items-center">
-                          <CheckCircle className="w-3 h-3 mr-1 text-green-500" />
-                          <span className="text-green-600">{spoc.completed_tasks} completed</span>
+                          <Users className="w-4 h-4 mr-2 text-gray-400" />
+                          <span className="font-medium">{spoc.assigned_employees.length}</span>
+                          <span className="text-gray-500 ml-1">employees</span>
                         </div>
-                      </div>
-                    </td>
-                    <td className="px-3 py-3 text-sm">
-                      <div className={`font-medium ${getTaskStatusColor(spoc.pending_tasks, spoc.total_tasks)}`}>
-                        {spoc.total_tasks > 0 
-                          ? `${Math.round(((spoc.total_tasks - spoc.pending_tasks) / spoc.total_tasks) * 100)}%`
-                          : '0%'
-                        }
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        {spoc.total_tasks} total tasks
-                      </div>
-                    </td>
-                    <td className="px-3 py-3">
-                      <div className="flex items-center">
-                        {getStatusIcon(spoc.status)}
-                        <span className={`status-badge ml-2 ${
-                          spoc.status === 'active' ? 'status-approved' : 'status-pending'
-                        }`}>
-                          {spoc.status}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="px-3 py-3 text-sm text-gray-500">
-                      {new Date(spoc.updated_at).toLocaleDateString()}
-                    </td>
-                    <td className="px-3 py-3">
-                      <div className="flex space-x-2">
-                        {canEdit && (
+                        <div className="text-xs text-gray-500 mt-1">
+                          {spoc.assigned_employees.slice(0, 3).join(', ')}
+                          {spoc.assigned_employees.length > 3 && '...'}
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm">
+                        <div className="space-y-1">
+                          <div className="flex items-center">
+                            <Clock className="w-3 h-3 mr-1 text-yellow-500" />
+                            <span className="text-yellow-600 font-medium">{spoc.pending_tasks} pending</span>
+                          </div>
+                          <div className="flex items-center">
+                            <CheckCircle className="w-3 h-3 mr-1 text-green-500" />
+                            <span className="text-green-600 font-medium">{spoc.completed_tasks} completed</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm">
+                        <div className={`font-semibold text-lg ${getTaskStatusColor(spoc.pending_tasks, spoc.total_tasks)}`}>
+                          {spoc.total_tasks > 0 
+                            ? `${Math.round(((spoc.total_tasks - spoc.pending_tasks) / spoc.total_tasks) * 100)}%`
+                            : '0%'
+                          }
+                        </div>
+                        <div className="text-xs text-gray-500">
+                          {spoc.total_tasks} total tasks
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center">
+                          <div className={`w-2 h-2 rounded-full mr-2 ${
+                            spoc.status === 'active' ? 'bg-green-500' : 'bg-gray-500'
+                          }`}></div>
+                          {getStatusIcon(spoc.status)}
+                          <span className={`status-badge ml-2 ${
+                            spoc.status === 'active' ? 'status-approved' : 'status-pending'
+                          }`}>
+                            {spoc.status}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        {new Date(spoc.updated_at).toLocaleDateString()}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex space-x-2">
+                          {canEdit && (
+                            <ActionButton
+                              action="edit"
+                              onClick={() => navigate(`/spoc/edit/${spoc.id}`)}
+                              size="sm"
+                            />
+                          )}
                           <ActionButton
-                            action="edit"
-                            onClick={() => navigate(`/spoc/edit/${spoc.id}`)}
+                            action="view"
+                            onClick={() => navigate(`/spoc/view/${spoc.id}`)}
                             size="sm"
                           />
-                        )}
-                        <ActionButton
-                          action="view"
-                          onClick={() => navigate(`/spoc/view/${spoc.id}`)}
-                          size="sm"
-                        />
-                      </div>
-                    </td>
-                  </tr>
-                ))
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
               ) : (
                 <tr>
-                  <td colSpan={8} className="px-4 py-8 text-center text-gray-500">
-                    No SPOC assignments found
+                  <td colSpan={8} className="px-6 py-12 text-center">
+                    <div className="flex flex-col items-center">
+                      <Users className="w-12 h-12 text-gray-400 mb-4" />
+                      <h3 className="text-lg font-medium text-gray-900 mb-2">No SPOC assignments found</h3>
+                      <p className="text-gray-500">Get started by creating a new SPOC assignment.</p>
+                    </div>
                   </td>
                 </tr>
               )}

@@ -292,18 +292,30 @@ const SalesList: React.FC = () => {
               <tbody className="bg-white divide-y divide-gray-200">
                 {employees.length > 0 ? (
                   employees.map((employee) => (
-                    <tr key={employee.id} className="hover:bg-gray-50">
-                      <td className="px-3 py-3 text-sm font-medium text-gray-900 table-row">
-                        {employee.first_name} {employee.last_name}
+                    <tr key={employee.id} className="h-16 hover:bg-gray-50 transition-colors duration-150">
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center">
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm">
+                            {`${employee.first_name?.charAt(0) || ''}${employee.last_name?.charAt(0) || ''}`.toUpperCase()}
+                          </div>
+                          <div className="ml-3">
+                            <div className="text-sm font-semibold text-gray-900">
+                              {employee.first_name} {employee.last_name}
+                            </div>
+                          </div>
+                        </div>
                       </td>
-                      <td className="px-3 py-3 text-sm text-gray-900 table-row">{employee.email}</td>
-                      <td className="px-3 py-3 text-sm text-gray-900 table-row">{employee.phone}</td>
-                      <td className="px-3 py-3 table-row">
-                        <span className="status-badge status-approved">
-                          {employee.onboarding_status || 'Active'}
-                        </span>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{employee.email}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{employee.phone}</td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center">
+                          <div className="w-2 h-2 rounded-full bg-green-500 mr-2"></div>
+                          <span className="status-badge status-approved">
+                            {employee.onboarding_status || 'Active'}
+                          </span>
+                        </div>
                       </td>
-                      <td className="px-3 py-3 table-row">
+                      <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex space-x-2">
                           <button
                             onClick={() => navigate(`/contracts/new?candidate=${employee.id}`)}

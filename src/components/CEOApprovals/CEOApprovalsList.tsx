@@ -327,39 +327,62 @@ const CEOApprovalsList: React.FC = () => {
             <tbody className="bg-white divide-y divide-gray-200">
               {pendingApprovals.length > 0 ? (
                 pendingApprovals.map((approval) => (
-                  <tr key={`${approval.type}-${approval.id}`} className="hover:bg-gray-50">
-                    <td className="px-3 py-3 text-sm font-medium text-gray-900 table-row">
+                  <tr key={`${approval.type}-${approval.id}`} className="h-16 hover:bg-gray-50 transition-colors duration-150">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
-                        <span className="mr-2">{getTypeIcon(approval.type)}</span>
-                        {approval.type.charAt(0).toUpperCase() + approval.type.slice(1)}
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white font-semibold text-sm">
+                          {getTypeIcon(approval.type)}
+                        </div>
+                        <div className="ml-3">
+                          <div className="text-sm font-semibold text-gray-900">
+                            {approval.type.charAt(0).toUpperCase() + approval.type.slice(1)}
+                          </div>
+                        </div>
                       </div>
                     </td>
-                    <td className="px-3 py-3 text-sm text-gray-900 table-row">{approval.title}</td>
-                    <td className="px-3 py-3 text-sm text-gray-900 table-row">{approval.employee}</td>
-                    <td className="px-3 py-3 text-sm text-gray-900 table-row">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{approval.title}</td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-gray-500 to-gray-600 flex items-center justify-center text-white font-semibold text-xs">
+                          {approval.employee?.split(' ').map(n => n.charAt(0)).join('').toUpperCase() || 'EE'}
+                        </div>
+                        <div className="ml-3">
+                          <div className="text-sm font-semibold text-gray-900">{approval.employee}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                       {approval.type === 'contract' ? `$${approval.amount}/hr` : `${approval.amount} hrs`}
                     </td>
-                    <td className="px-3 py-3 text-sm text-gray-900 table-row">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       {approval.margin !== undefined ? (
-                        <span className={approval.margin >= 25 ? 'text-green-600' : 'text-red-600'}>
-                          {approval.margin.toFixed(1)}%
-                        </span>
+                        <div className="flex items-center">
+                          <div className={`w-2 h-2 rounded-full mr-2 ${approval.margin >= 25 ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                          <span className={`text-sm font-semibold ${approval.margin >= 25 ? 'text-green-600' : 'text-red-600'}`}>
+                            {approval.margin.toFixed(1)}%
+                          </span>
+                        </div>
                       ) : (
-                        '-'
+                        <span className="text-sm font-medium text-gray-500">-</span>
                       )}
                     </td>
-                    <td className="px-3 py-3 table-row">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
+                        <div className={`w-2 h-2 rounded-full mr-2 ${
+                          approval.priority === 'high' ? 'bg-red-500' :
+                          approval.priority === 'medium' ? 'bg-yellow-500' :
+                          'bg-green-500'
+                        }`}></div>
                         {getPriorityIcon(approval.priority)}
                         <span className={`status-badge ${getPriorityColor(approval.priority)} ml-2`}>
                           {approval.priority}
                         </span>
                       </div>
                     </td>
-                    <td className="px-3 py-3 text-sm text-gray-500 table-row">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                       {new Date(approval.submittedDate).toLocaleDateString()}
                     </td>
-                    <td className="px-3 py-3 table-row">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex space-x-2">
                         <button
                           onClick={() => handleApprove(approval)}
