@@ -222,7 +222,9 @@ export const immigrationApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Immigration API timeout');
       }
-      return [];
+      const { immigrationStorage } = await import('./immigrationStorage');
+      const records = immigrationStorage.getAll();
+      return records;
     }
   },
 
@@ -264,7 +266,9 @@ export const immigrationApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Immigration API timeout');
       }
-      throw new Error('Unable to create immigration record - service unavailable');
+      const { immigrationStorage } = await import('./immigrationStorage');
+      const newRecord = immigrationStorage.create(data);
+      return newRecord;
     }
   },
 
@@ -278,7 +282,12 @@ export const immigrationApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Immigration API timeout');
       }
-      throw new Error('Unable to update immigration record - service unavailable');
+      const { immigrationStorage } = await import('./immigrationStorage');
+      const updatedRecord = immigrationStorage.update(immigrationId, data);
+      if (!updatedRecord) {
+        throw new Error('Immigration record not found');
+      }
+      return updatedRecord;
     }
   },
 
@@ -326,7 +335,9 @@ export const timesheetApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Timesheet API timeout');
       }
-      return [];
+      const { timesheetStorage } = await import('./timesheetStorage');
+      const records = timesheetStorage.getAll();
+      return records;
     }
   },
 
@@ -354,7 +365,9 @@ export const timesheetApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Timesheet API timeout');
       }
-      throw new Error('Unable to create timesheet - service unavailable');
+      const { timesheetStorage } = await import('./timesheetStorage');
+      const newRecord = timesheetStorage.create(data);
+      return newRecord;
     }
   },
 
@@ -442,7 +455,9 @@ export const contractApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Contract API timeout');
       }
-      return [];
+      const { contractStorage } = await import('./contractStorage');
+      const records = contractStorage.getAll();
+      return records;
     }
   },
 
@@ -470,7 +485,9 @@ export const contractApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Contract API timeout');
       }
-      throw new Error('Unable to create contract - service unavailable');
+      const { contractStorage } = await import('./contractStorage');
+      const newRecord = contractStorage.create(data);
+      return newRecord;
     }
   },
 
@@ -484,7 +501,12 @@ export const contractApi = {
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         console.log('⏰ Contract API timeout');
       }
-      throw new Error('Unable to update contract - service unavailable');
+      const { contractStorage } = await import('./contractStorage');
+      const updatedRecord = contractStorage.update(contractId, data);
+      if (!updatedRecord) {
+        throw new Error('Contract not found');
+      }
+      return updatedRecord;
     }
   },
 
