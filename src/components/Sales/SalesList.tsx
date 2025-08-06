@@ -350,21 +350,24 @@ const SalesList: React.FC = () => {
                 {employees.length > 0 ? (
                   employees.map((employee) => (
                     <tr key={employee.id} className="h-16 hover:bg-gray-50 transition-colors duration-150">
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm">
-                            {`${employee.first_name?.charAt(0) || ''}${employee.last_name?.charAt(0) || ''}`.toUpperCase()}
+                            {`${employee.first_name?.charAt(0) || employee.email?.charAt(0) || 'U'}${employee.last_name?.charAt(0) || employee.email?.charAt(1) || 'N'}`.toUpperCase()}
                           </div>
                           <div className="ml-3">
                             <div className="text-sm font-semibold text-gray-900">
-                              {employee.first_name} {employee.last_name}
+                              {employee.first_name && employee.last_name 
+                                ? `${employee.first_name} ${employee.last_name}`
+                                : employee.email || 'Unknown User'
+                              }
                             </div>
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{employee.email}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{employee.phone}</td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{employee.email}</td>
+                      <td className="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{employee.phone}</td>
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className="w-2 h-2 rounded-full bg-green-500 mr-2"></div>
                           <span className="status-badge status-approved">
@@ -372,7 +375,7 @@ const SalesList: React.FC = () => {
                           </span>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <div className="flex space-x-2">
                           <button
                             onClick={() => handleCreateContract(employee)}

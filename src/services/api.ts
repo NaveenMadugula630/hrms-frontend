@@ -3,8 +3,17 @@ import { LoginRequest, LoginResponse, User } from '../types';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://app-ndkroppj.fly.dev';
 
+const ensureHttps = (url: string) => {
+  if (url.startsWith('http://') && window.location.protocol === 'https:') {
+    return url.replace('http://', 'https://');
+  }
+  return url;
+};
+
+const SECURE_API_BASE_URL = ensureHttps(API_BASE_URL);
+
 const api = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: SECURE_API_BASE_URL,
   timeout: 10000, // 10 second timeout
   headers: {
     'Content-Type': 'application/json',
