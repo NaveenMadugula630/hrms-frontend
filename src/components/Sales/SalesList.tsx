@@ -353,13 +353,16 @@ const SalesList: React.FC = () => {
                       <td className="px-4 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm">
-                            {`${employee.first_name?.charAt(0) || employee.email?.charAt(0) || 'U'}${employee.last_name?.charAt(0) || employee.email?.charAt(1) || 'N'}`.toUpperCase()}
+                            {employee.first_name && employee.last_name 
+                              ? `${employee.first_name.charAt(0)}${employee.last_name.charAt(0)}`.toUpperCase()
+                              : employee.email?.charAt(0)?.toUpperCase() || 'U'
+                            }
                           </div>
                           <div className="ml-3">
                             <div className="text-sm font-semibold text-gray-900">
                               {employee.first_name && employee.last_name 
                                 ? `${employee.first_name} ${employee.last_name}`
-                                : employee.email || 'Unknown User'
+                                : employee.email?.split('@')[0] || 'Unknown User'
                               }
                             </div>
                           </div>
