@@ -23,7 +23,7 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
           
           <div className="flex items-center space-x-3">
             <img  
-              src="/tekgence-logo.png" 
+              src="/tekgence-logo.svg" 
               alt="Tekgence" 
               className="h-8 w-auto"
             />

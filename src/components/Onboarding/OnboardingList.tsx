@@ -8,6 +8,7 @@ import PageHeader from '../Common/PageHeader';
 import Card from '../Common/Card';
 import ActionButton from '../Common/ActionButton';
 import LoadingWithTimeout from '../Common/LoadingWithTimeout';
+import BulkUploadForm from '../ExcelUpload/BulkUploadForm';
 
 const OnboardingList: React.FC = () => {
   const navigate = useNavigate();
@@ -59,6 +60,23 @@ const OnboardingList: React.FC = () => {
     }
   };
 
+  const handleBulkUpload = (_count: number) => {
+    fetchOnboardingData();
+  };
+
+  const onboardingTemplateColumns = [
+    'employee_id',
+    'employee_name',
+    'email',
+    'phone',
+    'start_date',
+    'department',
+    'position',
+    'manager',
+    'status',
+    'emergency_contact'
+  ];
+
   return (
     <div className="space-y-4">
       <PageHeader
@@ -66,12 +84,19 @@ const OnboardingList: React.FC = () => {
         subtitle="Manage employee onboarding process and track progress"
         icon={Users}
         actions={
-          <ActionButton
-            action="add"
-            label="New Employee"
-            onClick={() => navigate('/onboarding/new')}
-            size="md"
-          />
+          <div className="flex items-center space-x-3">
+            <BulkUploadForm
+              module="onboarding"
+              onUploadComplete={handleBulkUpload}
+              templateColumns={onboardingTemplateColumns}
+            />
+            <ActionButton
+              action="add"
+              label="New Employee"
+              onClick={() => navigate('/onboarding/new')}
+              size="md"
+            />
+          </div>
         }
         breadcrumbs={[
           { label: "Dashboard", href: "/dashboard" },
