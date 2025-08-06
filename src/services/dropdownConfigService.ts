@@ -92,24 +92,27 @@ class DropdownConfigService {
   /**
    * Clean and standardize a value (find closest match)
    */
-  standardizeValue(fieldName: string, value: string): string {
+  standardizeValue(fieldName: string, value: string | any): string {
     if (!value) return '';
+    
+    const stringValue = typeof value === 'string' ? value : String(value);
+    if (!stringValue || stringValue.trim() === '') return '';
     
     const options = this.getOptions(fieldName);
     
     const exactMatch = options.find(option => 
-      option.toLowerCase() === value.toLowerCase()
+      option.toLowerCase() === stringValue.toLowerCase()
     );
     if (exactMatch) return exactMatch;
     
     const partialMatch = options.find(option => 
-      option.toLowerCase().includes(value.toLowerCase()) ||
-      value.toLowerCase().includes(option.toLowerCase())
+      option.toLowerCase().includes(stringValue.toLowerCase()) ||
+      stringValue.toLowerCase().includes(option.toLowerCase())
     );
     if (partialMatch) return partialMatch;
     
-    console.warn(`No standardized match found for ${fieldName}: ${value}`);
-    return value;
+    console.warn(`No standardized match found for ${fieldName}: ${stringValue}`);
+    return stringValue;
   }
 
   /**
@@ -143,7 +146,15 @@ class DropdownConfigService {
       
       if (apiOptions && Array.isArray(apiOptions) && apiOptions.length > 0) {
         const cleanedOptions = apiOptions
-          .map(option => this.standardizeValue(fieldName, option))
+          .map(option => {
+            if (typeof option === 'string') {
+              return this.standardizeValue(fieldName, option);
+            } else if (typeof option === 'object' && option !== null) {
+              const stringValue = option.value || option.label || option.name || option.text || String(option);
+              return this.standardizeValue(fieldName, stringValue);
+            }
+            return String(option);
+          })
           .filter(option => option && option.trim() !== '');
         
         const standardOptions = this.getOptions(fieldName);

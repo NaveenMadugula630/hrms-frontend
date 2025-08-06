@@ -68,21 +68,22 @@ const TimesheetForm: React.FC = () => {
   }, [timesheetId, canView, navigate, authLoading]);
 
   const handleInputChange = (field: string, value: any) => {
-    setFormData(prev => ({
-      ...prev,
-      [field]: value
-    }));
-
-    if (['billable_hours', 'non_billable_hours', 'overtime_hours'].includes(field)) {
-      const billable = field === 'billable_hours' ? parseFloat(value) || 0 : formData.billable_hours;
-      const nonBillable = field === 'non_billable_hours' ? parseFloat(value) || 0 : formData.non_billable_hours;
-      const overtime = field === 'overtime_hours' ? parseFloat(value) || 0 : formData.overtime_hours;
-      
-      setFormData(prev => ({
+    setFormData(prev => {
+      const newData = {
         ...prev,
-        total_hours: billable + nonBillable + overtime
-      }));
-    }
+        [field]: value
+      };
+
+      if (['billable_hours', 'non_billable_hours', 'overtime_hours'].includes(field)) {
+        const billable = field === 'billable_hours' ? parseFloat(value) || 0 : prev.billable_hours;
+        const nonBillable = field === 'non_billable_hours' ? parseFloat(value) || 0 : prev.non_billable_hours;
+        const overtime = field === 'overtime_hours' ? parseFloat(value) || 0 : prev.overtime_hours;
+        
+        newData.total_hours = billable + nonBillable + overtime;
+      }
+
+      return newData;
+    });
   };
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -103,8 +104,18 @@ const TimesheetForm: React.FC = () => {
       return;
     }
 
-    if (!formData.month || formData.total_hours <= 0) {
-      setError('Please fill in all required fields');
+    if (!formData.employee_id) {
+      setError('Employee ID is required');
+      return;
+    }
+
+    if (!formData.month || formData.month.trim() === '') {
+      setError('Please select a valid month');
+      return;
+    }
+
+    if (formData.total_hours <= 0) {
+      setError('Total hours must be greater than 0');
       return;
     }
 
@@ -112,11 +123,18 @@ const TimesheetForm: React.FC = () => {
       setLoading(true);
       setError('');
       
+      const saveData = {
+        ...formData,
+        status: formData.status || 'draft'
+      };
+      
       if (timesheetId) {
-        await timesheetApi.update(parseInt(timesheetId), formData);
+        const result = await timesheetApi.update(parseInt(timesheetId), saveData);
+        console.log('Timesheet update result:', result);
         setSuccess('Timesheet updated successfully');
       } else {
-        await timesheetApi.create(formData);
+        const result = await timesheetApi.create(saveData);
+        console.log('Timesheet create result:', result);
         setSuccess('Timesheet created successfully');
       }
       
@@ -125,7 +143,7 @@ const TimesheetForm: React.FC = () => {
       }, 2000);
     } catch (error) {
       console.error('Failed to save timesheet:', error);
-      setError('Failed to save timesheet. Please try again.');
+      setError(`Failed to save timesheet: ${error instanceof Error ? error.message : 'Please try again'}`);
     } finally {
       setLoading(false);
     }
@@ -137,6 +155,21 @@ const TimesheetForm: React.FC = () => {
       return;
     }
 
+    if (!formData.employee_id) {
+      setError('Employee ID is required');
+      return;
+    }
+
+    if (!formData.month || formData.month.trim() === '') {
+      setError('Please select a valid month');
+      return;
+    }
+
+    if (formData.total_hours <= 0) {
+      setError('Total hours must be greater than 0');
+      return;
+    }
+
     try {
       setLoading(true);
       setError('');
@@ -144,9 +177,11 @@ const TimesheetForm: React.FC = () => {
       const submitData = { ...formData, status: 'submitted' as const };
       
       if (timesheetId) {
-        await timesheetApi.update(parseInt(timesheetId), submitData);
+        const result = await timesheetApi.update(parseInt(timesheetId), submitData);
+        console.log('Timesheet submit update result:', result);
       } else {
-        await timesheetApi.create(submitData);
+        const result = await timesheetApi.create(submitData);
+        console.log('Timesheet submit create result:', result);
       }
       
       setSuccess('Timesheet submitted for approval successfully');
@@ -155,7 +190,7 @@ const TimesheetForm: React.FC = () => {
       }, 2000);
     } catch (error) {
       console.error('Failed to submit timesheet:', error);
-      setError('Failed to submit timesheet. Please try again.');
+      setError(`Failed to submit timesheet: ${error instanceof Error ? error.message : 'Please try again'}`);
     } finally {
       setLoading(false);
     }
@@ -251,12 +286,13 @@ const TimesheetForm: React.FC = () => {
             </td>
             <td>
               <input
-                type="month"
+                type="text"
                 id="month"
                 name="month"
                 className="form-input"
                 value={formData.month}
                 onChange={(e) => handleInputChange('month', e.target.value)}
+                placeholder="YYYY-MM (e.g., 2024-08)"
                 disabled={!canEdit}
                 required
               />

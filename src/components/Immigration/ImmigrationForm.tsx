@@ -125,24 +125,45 @@ const ImmigrationForm: React.FC = () => {
       return;
     }
 
+    if (!formData.employee_id) {
+      setError('Employee ID is required');
+      return;
+    }
+
     try {
       setLoading(true);
       setError('');
       
+      const saveData = {
+        ...formData,
+        visa_status: formData.visa_status || 'pending',
+        compliance_status: formData.compliance_status || 'pending_review'
+      };
+      
       if (immigrationId) {
-        await immigrationApi.update(parseInt(immigrationId), formData);
+        const result = await immigrationApi.update(parseInt(immigrationId), saveData);
+        console.log('Immigration update result:', result);
         setSuccess('Immigration record updated successfully');
         
-        workflowService.updateModuleStatus(formData.employee_id, 'immigration', 'in_progress');
+        if (formData.employee_id) {
+          workflowService.updateModuleStatus(formData.employee_id, 'immigration', 'in_progress');
+        }
       } else {
-        await immigrationApi.create(formData);
+        const result = await immigrationApi.create(saveData);
+        console.log('Immigration create result:', result);
         setSuccess('Immigration record created successfully');
         
-        workflowService.updateModuleStatus(formData.employee_id, 'immigration', 'in_progress');
+        if (formData.employee_id) {
+          workflowService.updateModuleStatus(formData.employee_id, 'immigration', 'in_progress');
+        }
       }
+      
+      setTimeout(() => {
+        navigate('/immigration');
+      }, 2000);
     } catch (error) {
       console.error('Failed to save immigration record:', error);
-      setError('Failed to save immigration record');
+      setError(`Failed to save immigration record: ${error instanceof Error ? error.message : 'Unknown error'}`);
     } finally {
       setLoading(false);
     }
@@ -155,7 +176,7 @@ const ImmigrationForm: React.FC = () => {
     }
 
     if (!formData.employee_id || !formData.visa_type || !formData.expiration_date) {
-      setError('Please fill in all required fields');
+      setError('Please fill in all required fields: Employee ID, Visa Type, and Expiry Date');
       return;
     }
 
@@ -170,18 +191,22 @@ const ImmigrationForm: React.FC = () => {
       };
       
       if (immigrationId) {
-        await immigrationApi.update(parseInt(immigrationId), submitData);
+        const result = await immigrationApi.update(parseInt(immigrationId), submitData);
+        console.log('Immigration submit update result:', result);
       } else {
-        await immigrationApi.create(submitData);
+        const result = await immigrationApi.create(submitData);
+        console.log('Immigration submit create result:', result);
       }
       
-      workflowService.updateModuleStatus(submitData.employee_id, 'immigration', 'completed');
+      if (submitData.employee_id) {
+        workflowService.updateModuleStatus(submitData.employee_id, 'immigration', 'completed');
+      }
       
       setSuccess('Immigration record submitted successfully');
       setTimeout(() => navigate('/immigration'), 2000);
     } catch (error) {
       console.error('Failed to submit immigration record:', error);
-      setError('Failed to submit immigration record');
+      setError(`Failed to submit immigration record: ${error instanceof Error ? error.message : 'Unknown error'}`);
     } finally {
       setLoading(false);
     }
@@ -252,7 +277,7 @@ const ImmigrationForm: React.FC = () => {
               name="employee_id"
               type="text"
               value={formData.employee_id}
-              onChange={(value) => handleInputChange('employee_id', value)}
+              onChange={(e) => handleInputChange('employee_id', e.target.value)}
               required
               disabled={!canEdit}
               placeholder="Enter employee ID"
@@ -263,7 +288,7 @@ const ImmigrationForm: React.FC = () => {
               name="visa_type"
               type="select"
               value={formData.visa_type}
-              onChange={(value) => handleInputChange('visa_type', value)}
+              onChange={(e) => handleInputChange('visa_type', e.target.value)}
               options={[
                 { value: '', label: 'Select visa type' },
                 ...visaTypes.map(type => ({ value: type, label: type }))
@@ -277,7 +302,7 @@ const ImmigrationForm: React.FC = () => {
               name="visa_number"
               type="text"
               value={formData.visa_number}
-              onChange={(value) => handleInputChange('visa_number', value)}
+              onChange={(e) => handleInputChange('visa_number', e.target.value)}
               disabled={!canEdit}
               placeholder="Enter visa number"
             />
@@ -287,7 +312,7 @@ const ImmigrationForm: React.FC = () => {
               name="visa_status"
               type="select"
               value={formData.visa_status}
-              onChange={(value) => handleInputChange('visa_status', value)}
+              onChange={(e) => handleInputChange('visa_status', e.target.value)}
               options={[
                 { value: 'pending', label: 'Pending' },
                 { value: 'active', label: 'Active' },
@@ -302,7 +327,7 @@ const ImmigrationForm: React.FC = () => {
               name="issue_date"
               type="date"
               value={formData.issue_date}
-              onChange={(value) => handleInputChange('issue_date', value)}
+              onChange={(e) => handleInputChange('issue_date', e.target.value)}
               disabled={!canEdit}
             />
 
@@ -311,7 +336,7 @@ const ImmigrationForm: React.FC = () => {
               name="expiration_date"
               type="date"
               value={formData.expiration_date}
-              onChange={(value) => handleInputChange('expiration_date', value)}
+              onChange={(e) => handleInputChange('expiration_date', e.target.value)}
               required
               disabled={!canEdit}
             />
@@ -321,7 +346,7 @@ const ImmigrationForm: React.FC = () => {
               name="sponsor_company"
               type="select"
               value={formData.sponsor_company}
-              onChange={(value) => handleInputChange('sponsor_company', value)}
+              onChange={(e) => handleInputChange('sponsor_company', e.target.value)}
               options={[
                 { value: '', label: 'Select sponsor company' },
                 ...sponsorCompanies.map(company => ({ value: company, label: company }))
@@ -334,7 +359,7 @@ const ImmigrationForm: React.FC = () => {
               name="compliance_status"
               type="select"
               value={formData.compliance_status}
-              onChange={(value) => handleInputChange('compliance_status', value)}
+              onChange={(e) => handleInputChange('compliance_status', e.target.value)}
               options={[
                 { value: 'pending_review', label: 'Pending Review' },
                 { value: 'compliant', label: 'Compliant' },
@@ -371,7 +396,7 @@ const ImmigrationForm: React.FC = () => {
               name="notes"
               type="textarea"
               value={formData.notes}
-              onChange={(value) => handleInputChange('notes', value)}
+              onChange={(e) => handleInputChange('notes', e.target.value)}
               disabled={!canEdit}
               placeholder="Additional notes or comments"
             />

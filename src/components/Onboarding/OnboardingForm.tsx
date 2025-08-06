@@ -111,15 +111,15 @@ const OnboardingForm: React.FC = () => {
         ]);
 
         setDropdownOptions({
-          recruiters: Array.isArray(recruiters) ? recruiters.map((r: any) => ({ value: r.value, label: r.value })) : [],
-          departments: Array.isArray(departments) ? departments.map((d: any) => ({ value: d.value, label: d.value })) : [],
-          positions: Array.isArray(positions) ? positions.map((p: any) => ({ value: p.value, label: p.value })) : [],
-          team_leads: Array.isArray(teamLeads) ? teamLeads.map((t: any) => ({ value: t.value, label: t.value })) : [],
-          clients: Array.isArray(clients) ? clients.map((c: any) => ({ value: c.value, label: c.value })) : [],
-          account_managers: Array.isArray(accountManagers) ? accountManagers.map((a: any) => ({ value: a.value, label: a.value })) : [],
-          immigration_statuses: Array.isArray(immigrationStatuses) ? immigrationStatuses.map((i: any) => ({ value: i.value, label: i.value })) : [],
-          work_locations: Array.isArray(workLocations) ? workLocations.map((w: any) => ({ value: w.value, label: w.value })) : [],
-          employment_types: Array.isArray(employmentTypes) ? employmentTypes.map((e: any) => ({ value: e.value, label: e.value })) : [],
+          recruiters: Array.isArray(recruiters) ? recruiters.map((r: string) => ({ value: r, label: r })) : [],
+          departments: Array.isArray(departments) ? departments.map((d: string) => ({ value: d, label: d })) : [],
+          positions: Array.isArray(positions) ? positions.map((p: string) => ({ value: p, label: p })) : [],
+          team_leads: Array.isArray(teamLeads) ? teamLeads.map((t: string) => ({ value: t, label: t })) : [],
+          clients: Array.isArray(clients) ? clients.map((c: string) => ({ value: c, label: c })) : [],
+          account_managers: Array.isArray(accountManagers) ? accountManagers.map((a: string) => ({ value: a, label: a })) : [],
+          immigration_statuses: Array.isArray(immigrationStatuses) ? immigrationStatuses.map((i: string) => ({ value: i, label: i })) : [],
+          work_locations: Array.isArray(workLocations) ? workLocations.map((w: string) => ({ value: w, label: w })) : [],
+          employment_types: Array.isArray(employmentTypes) ? employmentTypes.map((e: string) => ({ value: e, label: e })) : [],
         });
       } catch (error) {
         console.error('Failed to load dropdown options:', error);

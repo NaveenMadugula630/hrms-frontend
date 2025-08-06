@@ -130,8 +130,8 @@ const ConsultantRecordForm: React.FC = () => {
             active: record.active,
             customer: record.customer,
             end_client: record.end_client,
-            start_date: record.start_date.split('T')[0], // Convert to YYYY-MM-DD format
-            end_date: record.end_date.split('T')[0],
+            start_date: record.start_date.includes('T') ? record.start_date.split('T')[0] : record.start_date,
+            end_date: record.end_date.includes('T') ? record.end_date.split('T')[0] : record.end_date,
             account_manager: record.account_manager,
             recruiter: record.recruiter,
             team_lead: record.team_lead,
