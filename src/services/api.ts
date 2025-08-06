@@ -447,7 +447,16 @@ export const timesheetApi = {
 export const contractApi = {
   getAll: async (params?: any) => {
     try {
-      const response = await api.get('/contracts', { params });
+      const httpsApi = axios.create({
+        baseURL: 'https://app-ndkroppj.fly.dev',
+        timeout: 10000,
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const token = localStorage.getItem('access_token');
+      if (token) {
+        httpsApi.defaults.headers.Authorization = `Bearer ${token}`;
+      }
+      const response = await httpsApi.get('/contracts', { params });
       console.log('✅ Contract API getAll success:', response.data);
       return response.data;
     } catch (error: any) {
