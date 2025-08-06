@@ -250,9 +250,9 @@ const OnboardingList: React.FC = () => {
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{employee.position}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{employee.department}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                      <td className="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{employee.position}</td>
+                      <td className="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{employee.department}</td>
+                      <td className="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                         {new Date(employee.start_date).toLocaleDateString()}
                       </td>
                       <td className="px-4 py-4 whitespace-nowrap">
@@ -267,7 +267,7 @@ const OnboardingList: React.FC = () => {
                           </span>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                      <td className="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                         {employee.spoc_assigned || 'Not Assigned'}
                       </td>
                       <td className="px-4 py-4 whitespace-nowrap">

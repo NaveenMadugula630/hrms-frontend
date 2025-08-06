@@ -8,6 +8,7 @@ import { canEditModule } from '../../utils/rbac';
 import PageHeader from '../Common/PageHeader';
 import Card from '../Common/Card';
 import ActionButton from '../Common/ActionButton';
+import BulkUploadForm from '../ExcelUpload/BulkUploadForm';
 
 const TimesheetList: React.FC = () => {
   const navigate = useNavigate();
@@ -91,6 +92,32 @@ const TimesheetList: React.FC = () => {
     }
   };
 
+  const handleBulkUpload = async (_count: number) => {
+    try {
+      const params: any = {};
+      if (statusFilter) params.status = statusFilter;
+      if (monthFilter) params.month = monthFilter;
+      if (user?.role === 'employee') params.employee_id = user.username;
+
+      const data = await timesheetApi.getAll(params);
+      setTimesheets(data);
+    } catch (error) {
+      console.error('Failed to refresh timesheets after bulk upload:', error);
+    }
+  };
+
+  const timesheetTemplateColumns = [
+    'employee_id',
+    'month',
+    'total_hours',
+    'billable_hours',
+    'overtime_hours',
+    'status',
+    'project_name',
+    'client_name',
+    'notes'
+  ];
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -107,12 +134,19 @@ const TimesheetList: React.FC = () => {
         icon={Calendar}
         actions={
           canEdit ? (
-            <ActionButton
-              action="add"
-              label="New Timesheet"
-              onClick={() => navigate('/timesheets/new')}
-              size="md"
-            />
+            <div className="flex items-center space-x-3">
+              <BulkUploadForm
+                module="timesheets"
+                onUploadComplete={handleBulkUpload}
+                templateColumns={timesheetTemplateColumns}
+              />
+              <ActionButton
+                action="add"
+                label="New Timesheet"
+                onClick={() => navigate('/timesheets/new')}
+                size="md"
+              />
+            </div>
           ) : undefined
         }
         breadcrumbs={[

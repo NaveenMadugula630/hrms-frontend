@@ -9,6 +9,7 @@ import PageHeader from '../Common/PageHeader';
 import Card from '../Common/Card';
 import ActionButton from '../Common/ActionButton';
 import LoadingWithTimeout from '../Common/LoadingWithTimeout';
+import BulkUploadForm from '../ExcelUpload/BulkUploadForm';
 
 const ContractList: React.FC = () => {
   const navigate = useNavigate();
@@ -100,6 +101,23 @@ const ContractList: React.FC = () => {
     }
   };
 
+  const handleBulkUpload = (_count: number) => {
+    fetchContracts();
+  };
+
+  const contractTemplateColumns = [
+    'employee_id',
+    'candidate_name',
+    'client_name',
+    'job_title',
+    'pay_rate',
+    'bill_rate',
+    'start_date',
+    'end_date',
+    'contract_type',
+    'status'
+  ];
+
   return (
     <div className="space-y-4">
       <PageHeader
@@ -108,12 +126,19 @@ const ContractList: React.FC = () => {
         icon={FileText}
         actions={
           canCreate ? (
-            <ActionButton
-              action="add"
-              label="New Contract"
-              onClick={() => navigate('/contracts/new')}
-              size="md"
-            />
+            <div className="flex items-center space-x-3">
+              <BulkUploadForm
+                module="contracts"
+                onUploadComplete={handleBulkUpload}
+                templateColumns={contractTemplateColumns}
+              />
+              <ActionButton
+                action="add"
+                label="New Contract"
+                onClick={() => navigate('/contracts/new')}
+                size="md"
+              />
+            </div>
           ) : undefined
         }
         breadcrumbs={[

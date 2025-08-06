@@ -11,6 +11,7 @@ import PageHeader from '../Common/PageHeader';
 import Card from '../Common/Card';
 import StatCard from '../Common/StatCard';
 import LoadingWithTimeout from '../Common/LoadingWithTimeout';
+import BulkUploadForm from '../ExcelUpload/BulkUploadForm';
 
 interface ConsultantRecord {
   id: number;
@@ -163,6 +164,22 @@ const SalesList: React.FC = () => {
       : '0.00'
   };
 
+  const handleBulkUpload = (_count: number) => {
+    fetchData();
+  };
+
+  const salesTemplateColumns = [
+    'employee_id',
+    'candidate_name',
+    'client_name',
+    'job_title',
+    'employment_type',
+    'work_location',
+    'immigration_status',
+    'spoc_assigned',
+    'status'
+  ];
+
   if (!canView) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -181,6 +198,11 @@ const SalesList: React.FC = () => {
         actions={
           canEdit && (
             <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
+              <BulkUploadForm
+                module="sales"
+                onUploadComplete={handleBulkUpload}
+                templateColumns={salesTemplateColumns}
+              />
               <button 
                 className="btn-secondary w-full sm:w-auto text-sm"
                 onClick={() => navigate('/onboarding/new')}

@@ -275,7 +275,7 @@ const ImmigrationList: React.FC = () => {
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{immigration.visa_type}</td>
+                      <td className="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{immigration.visa_type}</td>
                       <td className="px-4 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className={`w-2 h-2 rounded-full mr-2 ${
@@ -290,10 +290,10 @@ const ImmigrationList: React.FC = () => {
                           </span>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                      <td className="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                         {new Date(immigration.issue_date).toLocaleDateString()}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                      <td className="px-4 py-4 whitespace-nowrap text-sm font-medium">
                         <span className={
                           isExpired(immigration.expiration_date) ? 'text-red-600 font-semibold' :
                           isExpiringWithin30Days(immigration.expiration_date) ? 'text-yellow-600 font-semibold' :
