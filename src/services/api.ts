@@ -1,21 +1,7 @@
 import axios from 'axios';
 import { LoginRequest, LoginResponse, User } from '../types';
 
-const getSecureApiUrl = () => {
-  const envUrl = import.meta.env.VITE_API_URL;
-  const defaultUrl = 'https://app-ndkroppj.fly.dev';
-  
-  if (window.location.protocol === 'https:') {
-    if (envUrl && envUrl.startsWith('http://')) {
-      return envUrl.replace('http://', 'https://');
-    }
-    return envUrl || defaultUrl;
-  }
-  
-  return envUrl || defaultUrl;
-};
-
-const API_BASE_URL = getSecureApiUrl();
+const API_BASE_URL = 'https://app-ndkroppj.fly.dev';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
