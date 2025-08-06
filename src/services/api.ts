@@ -447,6 +447,7 @@ export const timesheetApi = {
 export const contractApi = {
   getAll: async (params?: any) => {
     try {
+      console.log('🔒 Enforcing HTTPS for contract API calls');
       const httpsApi = axios.create({
         baseURL: 'https://app-ndkroppj.fly.dev',
         timeout: 10000,
@@ -472,7 +473,17 @@ export const contractApi = {
 
   getById: async (contractId: number) => {
     try {
-      const response = await api.get(`/contracts/${contractId}`);
+      console.log('🔒 Enforcing HTTPS for contract API calls');
+      const httpsApi = axios.create({
+        baseURL: 'https://app-ndkroppj.fly.dev',
+        timeout: 10000,
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const token = localStorage.getItem('access_token');
+      if (token) {
+        httpsApi.defaults.headers.Authorization = `Bearer ${token}`;
+      }
+      const response = await httpsApi.get(`/contracts/${contractId}`);
       console.log('✅ Contract API getById success:', response.data);
       return response.data;
     } catch (error: any) {
@@ -486,7 +497,17 @@ export const contractApi = {
 
   create: async (data: any) => {
     try {
-      const response = await api.post('/contracts', data);
+      console.log('🔒 Enforcing HTTPS for contract API calls');
+      const httpsApi = axios.create({
+        baseURL: 'https://app-ndkroppj.fly.dev',
+        timeout: 10000,
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const token = localStorage.getItem('access_token');
+      if (token) {
+        httpsApi.defaults.headers.Authorization = `Bearer ${token}`;
+      }
+      const response = await httpsApi.post('/contracts', data);
       console.log('✅ Contract API create success:', response.data);
       return response.data;
     } catch (error: any) {
@@ -502,7 +523,17 @@ export const contractApi = {
 
   update: async (contractId: number, data: any) => {
     try {
-      const response = await api.put(`/contracts/${contractId}`, data);
+      console.log('🔒 Enforcing HTTPS for contract API calls');
+      const httpsApi = axios.create({
+        baseURL: 'https://app-ndkroppj.fly.dev',
+        timeout: 10000,
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const token = localStorage.getItem('access_token');
+      if (token) {
+        httpsApi.defaults.headers.Authorization = `Bearer ${token}`;
+      }
+      const response = await httpsApi.put(`/contracts/${contractId}`, data);
       console.log('✅ Contract API update success:', response.data);
       return response.data;
     } catch (error: any) {
@@ -521,7 +552,17 @@ export const contractApi = {
 
   approve: async (contractId: number) => {
     try {
-      const response = await api.put(`/contracts/${contractId}/approve`);
+      console.log('🔒 Enforcing HTTPS for contract API calls');
+      const httpsApi = axios.create({
+        baseURL: 'https://app-ndkroppj.fly.dev',
+        timeout: 10000,
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const token = localStorage.getItem('access_token');
+      if (token) {
+        httpsApi.defaults.headers.Authorization = `Bearer ${token}`;
+      }
+      const response = await httpsApi.put(`/contracts/${contractId}/approve`);
       console.log('✅ Contract API approve success:', response.data);
       return response.data;
     } catch (error: any) {
