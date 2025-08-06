@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Save, ArrowLeft } from 'lucide-react';
-import { onboardingApi, dropdownApi } from '../../services/api';
+import { onboardingApi } from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
+import { dropdownConfigService } from '../../services/dropdownConfigService';
 import TableForm from '../Common/TableForm';
 import FormField from '../Common/FormField';
 import PredictiveInsights from '../Common/PredictiveInsights';
@@ -98,15 +99,15 @@ const OnboardingForm: React.FC = () => {
     const loadDropdownOptions = async () => {
       try {
         const [recruiters, departments, positions, teamLeads, clients, accountManagers, immigrationStatuses, workLocations, employmentTypes] = await Promise.all([
-          dropdownApi.getOptions('recruiter').catch(() => []),
-          dropdownApi.getOptions('department').catch(() => []),
-          dropdownApi.getOptions('position').catch(() => []),
-          dropdownApi.getOptions('team_lead').catch(() => []),
-          dropdownApi.getOptions('client').catch(() => []),
-          dropdownApi.getOptions('account_manager').catch(() => []),
-          dropdownApi.getOptions('immigration_status').catch(() => []),
-          dropdownApi.getOptions('work_location').catch(() => []),
-          dropdownApi.getOptions('employment_type').catch(() => []),
+          dropdownConfigService.getOptionsWithFallback('recruiter'),
+          dropdownConfigService.getOptionsWithFallback('department'),
+          dropdownConfigService.getOptionsWithFallback('position'),
+          dropdownConfigService.getOptionsWithFallback('team_lead'),
+          dropdownConfigService.getOptionsWithFallback('client_name'),
+          dropdownConfigService.getOptionsWithFallback('account_manager'),
+          dropdownConfigService.getOptionsWithFallback('immigration_status'),
+          dropdownConfigService.getOptionsWithFallback('work_location'),
+          dropdownConfigService.getOptionsWithFallback('employment_type'),
         ]);
 
         setDropdownOptions({
@@ -209,7 +210,7 @@ const OnboardingForm: React.FC = () => {
     
     if (dropdownFields.includes(name) && value) {
       const category = name.replace('_name', '');
-      dropdownApi.addOption(category, value).catch(console.error);
+      dropdownConfigService.addOption(category, value);
     }
   };
 

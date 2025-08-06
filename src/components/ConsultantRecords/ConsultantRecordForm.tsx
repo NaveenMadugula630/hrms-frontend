@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { consultantRecordApi, dropdownApi } from '../../services/api';
+import { consultantRecordApi } from '../../services/api';
 import { generateEmployeeId } from '../../utils/employeeIdGenerator';
 import { workflowService } from '../../services/workflowService';
 import { useAuth } from '../../contexts/AuthContext';
+import { dropdownConfigService } from '../../services/dropdownConfigService';
 import TableForm from '../Common/TableForm';
 import FormField from '../Common/FormField';
 
@@ -88,7 +89,7 @@ const ConsultantRecordForm: React.FC = () => {
 
         const optionsPromises = categories.map(async (category) => {
           try {
-            const options = await dropdownApi.getOptions(category);
+            const options = await dropdownConfigService.getOptionsWithFallback(category);
             return { category, options };
           } catch (error) {
             console.warn(`Failed to load options for ${category}:`, error);
@@ -100,9 +101,9 @@ const ConsultantRecordForm: React.FC = () => {
         const optionsMap: Record<string, any[]> = {};
         
         results.forEach(({ category, options }) => {
-          optionsMap[category] = options.map((opt: any) => ({
-            value: opt.value,
-            label: opt.value
+          optionsMap[category] = options.map((opt: string) => ({
+            value: opt,
+            label: opt
           }));
         });
 

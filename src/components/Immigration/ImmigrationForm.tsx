@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Upload, AlertTriangle, CheckCircle } from 'lucide-react';
-import { immigrationApi, dropdownApi } from '../../services/api';
+import { immigrationApi } from '../../services/api';
 import { workflowService } from '../../services/workflowService';
 import { useAuth } from '../../contexts/AuthContext';
+import { dropdownConfigService } from '../../services/dropdownConfigService';
 import FormField from '../Common/FormField';
 import PredictiveInsights from '../Common/PredictiveInsights';
 import ContextualAssistant from '../Common/ContextualAssistant';
@@ -39,11 +40,11 @@ const ImmigrationForm: React.FC = () => {
     const loadDropdownOptions = async () => {
       try {
         const [visaTypesData, sponsorData] = await Promise.all([
-          dropdownApi.getOptions('visa_type'),
-          dropdownApi.getOptions('sponsor_company')
+          dropdownConfigService.getOptionsWithFallback('visa_type'),
+          dropdownConfigService.getOptionsWithFallback('sponsor_company')
         ]);
-        setVisaTypes(visaTypesData.map((item: any) => item.value));
-        setSponsorCompanies(sponsorData.map((item: any) => item.value));
+        setVisaTypes(visaTypesData);
+        setSponsorCompanies(sponsorData);
       } catch (error) {
         console.error('Failed to load dropdown options:', error);
       }
@@ -89,10 +90,10 @@ const ImmigrationForm: React.FC = () => {
     setSuccess('');
 
     if (field === 'visa_type' && !visaTypes.includes(value) && value.trim()) {
-      dropdownApi.addOption('visa_type', value.trim());
+      dropdownConfigService.addOption('visa_type', value.trim());
     }
     if (field === 'sponsor_company' && !sponsorCompanies.includes(value) && value.trim()) {
-      dropdownApi.addOption('sponsor_company', value.trim());
+      dropdownConfigService.addOption('sponsor_company', value.trim());
     }
   };
 
@@ -265,12 +266,7 @@ const ImmigrationForm: React.FC = () => {
               onChange={(value) => handleInputChange('visa_type', value)}
               options={[
                 { value: '', label: 'Select visa type' },
-                ...visaTypes.map(type => ({ value: type, label: type })),
-                { value: 'H1B', label: 'H1B' },
-                { value: 'L1', label: 'L1' },
-                { value: 'F1', label: 'F1' },
-                { value: 'Green Card', label: 'Green Card' },
-                { value: 'Other', label: 'Other' }
+                ...visaTypes.map(type => ({ value: type, label: type }))
               ]}
               required
               disabled={!canEdit}

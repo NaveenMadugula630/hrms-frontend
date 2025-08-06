@@ -4,6 +4,7 @@ import { ArrowLeft, Upload, Save } from 'lucide-react';
 import { timesheetApi } from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { canEditModule, hasModuleAccess } from '../../utils/rbac';
+import { dropdownConfigService } from '../../services/dropdownConfigService';
 import TableForm from '../Common/TableForm';
 import PredictiveInsights from '../Common/PredictiveInsights';
 import ContextualAssistant from '../Common/ContextualAssistant';

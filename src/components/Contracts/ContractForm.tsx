@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Upload, Save, Send } from 'lucide-react';
-import { contractApi, dropdownApi } from '../../services/api';
+import { contractApi } from '../../services/api';
 import { workflowService } from '../../services/workflowService';
 import { useAuth } from '../../contexts/AuthContext';
 import { canEditModule, hasModuleAccess } from '../../utils/rbac';
+import { dropdownConfigService } from '../../services/dropdownConfigService';
 import TableForm from '../Common/TableForm';
 import PredictiveInsights from '../Common/PredictiveInsights';
 import ContextualAssistant from '../Common/ContextualAssistant';
@@ -49,8 +50,8 @@ const ContractForm: React.FC = () => {
 
     const fetchData = async () => {
       try {
-        const clients = await dropdownApi.getOptions('client');
-        setClientOptions(clients.map((c: any) => c.value));
+        const clients = await dropdownConfigService.getOptionsWithFallback('client_name');
+        setClientOptions(clients);
 
         if (contractId) {
           const contract = await contractApi.getById(parseInt(contractId));
