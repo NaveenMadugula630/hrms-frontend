@@ -211,7 +211,7 @@ const OnboardingList: React.FC = () => {
 
                   return (
                     <tr key={employee.id} className="h-16 hover:bg-gray-50 transition-colors duration-150">
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm">
                             {`${employee.first_name?.charAt(0) || ''}${employee.last_name?.charAt(0) || ''}`.toUpperCase()}
@@ -230,7 +230,7 @@ const OnboardingList: React.FC = () => {
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                         {new Date(employee.start_date).toLocaleDateString()}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className={`w-2 h-2 rounded-full mr-2 ${
                             (employee.onboarding_status || 'pending') === 'completed' ? 'bg-green-500' :
@@ -245,7 +245,7 @@ const OnboardingList: React.FC = () => {
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                         {employee.spoc_assigned || 'Not Assigned'}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className="w-full bg-gray-200 rounded-full h-2 mr-2">
                             <div
@@ -259,7 +259,7 @@ const OnboardingList: React.FC = () => {
                         </div>
                       </td>
                       {canEdit && (
-                        <td className="px-6 py-4 whitespace-nowrap">
+                        <td className="px-4 py-4 whitespace-nowrap">
                           <div className="flex space-x-2">
                             <ActionButton
                               action="edit"

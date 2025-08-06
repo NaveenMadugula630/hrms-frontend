@@ -471,17 +471,17 @@ const SalesList: React.FC = () => {
                 {contracts.length > 0 ? (
                   contracts.map((contract) => (
                     <tr key={contract.id} className="hover:bg-gray-50">
-                      <td className="px-3 py-3 text-sm font-medium text-gray-900 table-row">
+                      <td className="px-4 py-4 text-sm font-medium text-gray-900 table-row">
                         {contract.contract_number}
                       </td>
-                      <td className="px-3 py-3 text-sm text-gray-900 table-row">{contract.candidate_name}</td>
-                      <td className="px-3 py-3 text-sm text-gray-900 table-row">{contract.client_name}</td>
-                      <td className="px-3 py-3 table-row">
+                      <td className="px-4 py-4 text-sm text-gray-900 table-row">{contract.candidate_name}</td>
+                      <td className="px-4 py-4 text-sm text-gray-900 table-row">{contract.client_name}</td>
+                      <td className="px-4 py-4 table-row">
                         <span className={`status-badge ${getContractStatusColor(contract.status)}`}>
                           {contract.status.replace('_', ' ')}
                         </span>
                       </td>
-                      <td className="px-3 py-3 table-row">
+                      <td className="px-4 py-4 table-row">
                         <div className="flex space-x-2">
                           {canEdit && (
                             <button

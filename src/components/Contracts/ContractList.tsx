@@ -257,7 +257,7 @@ const ContractList: React.FC = () => {
               {contracts.length > 0 ? (
                 contracts.map((contract) => (
                   <tr key={contract.id} className="h-16 hover:bg-gray-50 transition-colors duration-150">
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">
+                    <td className="px-4 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">
                       {contract.contract_number}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">

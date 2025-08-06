@@ -401,7 +401,7 @@ const FinancialsList: React.FC = () => {
                   const initials = record.employee_name?.split(' ').map(n => n.charAt(0)).join('').toUpperCase() || 'EE';
                   return (
                     <tr key={record.id} className="h-16 hover:bg-gray-50 transition-colors duration-150">
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center text-white font-semibold text-sm">
                             {initials}
@@ -412,19 +412,19 @@ const FinancialsList: React.FC = () => {
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      <td className="px-4 py-4 whitespace-nowrap text-sm text-gray-900">
                         <div>
                           <div className="font-medium">#{record.contract_id}</div>
                           <div className="text-xs text-gray-500">{record.employment_type}</div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      <td className="px-4 py-4 whitespace-nowrap text-sm text-gray-900">
                         <div>
                           <div className="font-medium">${record.pay_rate} / ${record.bill_rate}</div>
                           <div className="text-xs text-gray-500">Pay / Bill</div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      <td className="px-4 py-4 whitespace-nowrap text-sm text-gray-900">
                         <div>
                           <div className="font-medium">${record.total_overhead}</div>
                           <div className="text-xs text-gray-500">
@@ -432,7 +432,7 @@ const FinancialsList: React.FC = () => {
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <div>
                           <span className={`px-2 py-1 rounded-full text-xs font-semibold ${
                             record.margin_percentage >= 25 ? 'bg-green-100 text-green-800' :
@@ -447,10 +447,10 @@ const FinancialsList: React.FC = () => {
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                      <td className="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                         {record.incentive_percentage}%
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <div>
                           <div className="text-sm font-semibold text-gray-900">
                             ${record.total_incentive.toFixed(0)}
@@ -460,7 +460,7 @@ const FinancialsList: React.FC = () => {
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className={`w-2 h-2 rounded-full mr-2 ${
                             record.status === 'active' ? 'bg-green-500' :
@@ -474,7 +474,7 @@ const FinancialsList: React.FC = () => {
                           </span>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <div className="flex space-x-2">
                           {canEdit && (
                             <ActionButton

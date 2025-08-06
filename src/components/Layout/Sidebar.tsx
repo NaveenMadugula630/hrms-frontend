@@ -48,7 +48,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     }
     
     if (user?.username && item.module !== 'dashboard' && item.module !== 'sales') {
-      return workflowService.getModuleVisibility(user.username, item.module);
+      return workflowService.getModuleVisibility(user?.employee_id || user.username, item.module);
     }
     
     return true;

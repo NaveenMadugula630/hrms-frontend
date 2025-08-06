@@ -5,8 +5,11 @@ export interface User {
   role: 'super_admin' | 'ceo' | 'accounts' | 'spoc' | 'recruiter' | 'hr' | 'sales' | 'admin' | 'employee';
   first_name: string;
   last_name: string;
+  employee_id?: string;
   created_at: string;
 }
+
+export type WorkflowStatus = 'draft' | 'in_progress' | 'completed' | 'pending_approval' | 'approved' | 'rejected' | 'onboarding_done' | 'receipt_received' | 'authorization_received';
 
 export interface EmployeeOnboarding {
   id: number;

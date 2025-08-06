@@ -265,7 +265,7 @@ const ImmigrationList: React.FC = () => {
                 {immigrations.length > 0 ? (
                   immigrations.map((immigration) => (
                     <tr key={immigration.id} className="h-16 hover:bg-gray-50 transition-colors duration-150">
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center text-white font-semibold text-sm">
                             {immigration.employee_id?.slice(-2) || 'EE'}
@@ -276,7 +276,7 @@ const ImmigrationList: React.FC = () => {
                         </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{immigration.visa_type}</td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className={`w-2 h-2 rounded-full mr-2 ${
                             immigration.visa_status === 'pending' ? 'bg-green-500' :
@@ -302,7 +302,7 @@ const ImmigrationList: React.FC = () => {
                           {new Date(immigration.expiration_date).toLocaleDateString()}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className={`w-2 h-2 rounded-full mr-2 ${
                             immigration.compliance_status === 'compliant' ? 'bg-green-500' :
@@ -315,7 +315,7 @@ const ImmigrationList: React.FC = () => {
                           </span>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         {isExpired(immigration.expiration_date) && (
                           <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
                             <XCircle className="w-3 h-3 mr-1" />
@@ -330,7 +330,7 @@ const ImmigrationList: React.FC = () => {
                         )}
                       </td>
                       {canView && (
-                        <td className="px-6 py-4 whitespace-nowrap">
+                        <td className="px-4 py-4 whitespace-nowrap">
                           <div className="flex space-x-2">
                             {canEdit && (
                               <ActionButton

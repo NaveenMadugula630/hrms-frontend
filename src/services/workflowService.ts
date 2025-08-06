@@ -44,13 +44,13 @@ class WorkflowService {
       moduleStates: {
         sales: 'completed',
         hr: employmentType === 'W2' ? 'in_progress' : 'completed',
-        contracts: employmentType === 'W2' ? 'in_progress' : 'in_progress',
-        immigration: employmentType === 'W2' ? 'in_progress' : 'in_progress',
+        contracts: 'in_progress',
+        immigration: 'in_progress',
         timesheets: 'draft',
         financials: 'draft',
         compliance: 'draft',
         spoc: 'in_progress',
-        ceo: employmentType !== 'W2' ? 'in_progress' : 'draft'
+        ceo: 'pending_approval'
       },
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString()
@@ -75,13 +75,14 @@ class WorkflowService {
     return true;
   }
 
-  private  updateOverallStatus(state: WorkflowState): void {
+  private updateOverallStatus(state: WorkflowState): void {
     const { moduleStates, employmentType } = state;
     
     if (employmentType === 'W2') {
       if (moduleStates.hr === 'completed' && 
           moduleStates.contracts === 'completed' && 
-          moduleStates.immigration === 'completed') {
+          moduleStates.immigration === 'completed' &&
+          moduleStates.ceo === 'completed') {
         state.currentStatus = 'completed';
         moduleStates.timesheets = 'in_progress';
         moduleStates.financials = 'in_progress';
@@ -105,8 +106,48 @@ class WorkflowService {
     }
   }
 
-  getModuleVisibility(_employeeId: string, _module: string): boolean {
-    return true;
+  getModuleVisibility(employeeId: string, module: string): boolean {
+    const workflowState = this.getWorkflowState(employeeId);
+    if (!workflowState) return true;
+    
+    const { employmentType, moduleStates } = workflowState;
+    
+    if (['dashboard', 'sales', 'spoc', 'ceo'].includes(module)) {
+      return true;
+    }
+    
+    if (employmentType === 'W2') {
+      switch (module) {
+        case 'onboarding':
+        case 'contracts':
+        case 'immigration':
+          return true;
+        case 'timesheets':
+        case 'financials':
+        case 'compliance':
+          return moduleStates.hr === 'completed' && 
+                 moduleStates.contracts === 'completed' && 
+                 moduleStates.immigration === 'completed' &&
+                 moduleStates.ceo === 'completed';
+        default:
+          return true;
+      }
+    } else {
+      switch (module) {
+        case 'onboarding':
+          return false;
+        case 'contracts':
+        case 'immigration':
+          return true;
+        case 'timesheets':
+        case 'financials':
+        case 'compliance':
+          return moduleStates.contracts === 'completed' && 
+                 moduleStates.ceo === 'completed';
+        default:
+          return true;
+      }
+    }
   }
 
   getWorkflowState(employeeId: string): WorkflowState | null {
