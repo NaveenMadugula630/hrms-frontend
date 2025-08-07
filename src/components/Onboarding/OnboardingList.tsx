@@ -19,7 +19,7 @@ const OnboardingList: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
 
-  const canEdit = user?.role === 'spoc' || user?.role === 'hr' || user?.role === 'admin';
+  const canEdit = user?.role === 'spoc' || user?.role === 'hr' || user?.role === 'admin' || user?.role === 'super_admin';
   const canView = canEdit || user?.role === 'recruiter';
 
   const fetchOnboardingData = async () => {
@@ -34,7 +34,7 @@ const OnboardingList: React.FC = () => {
         search: searchTerm,
         status: statusFilter,
       });
-      setOnboardingData(data || []);
+      setOnboardingData(data?.results || []);
     } catch (error: any) {
       console.error('Failed to fetch onboarding data:', error);
       setError(error.message || 'Failed to load onboarding data. Please try again.');
