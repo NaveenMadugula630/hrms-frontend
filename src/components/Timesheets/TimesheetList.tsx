@@ -30,7 +30,7 @@ const TimesheetList: React.FC = () => {
         if (user?.role === 'employee') params.employee_id = user.username;
 
         const data = await timesheetApi.getAll(params);
-        setTimesheets(data);
+        setTimesheets(data?.results || []);
       } catch (error) {
         console.error('Failed to fetch timesheets:', error);
       } finally {
@@ -73,7 +73,7 @@ const TimesheetList: React.FC = () => {
     try {
       await timesheetApi.approve(timesheetId);
       const data = await timesheetApi.getAll();
-      setTimesheets(data);
+      setTimesheets(data?.results || []);
     } catch (error) {
       console.error('Failed to approve timesheet:', error);
     }
@@ -85,7 +85,7 @@ const TimesheetList: React.FC = () => {
       try {
         await timesheetApi.pushback(timesheetId, reason);
         const data = await timesheetApi.getAll();
-        setTimesheets(data);
+        setTimesheets(data?.results || []);
       } catch (error) {
         console.error('Failed to pushback timesheet:', error);
       }
@@ -100,7 +100,7 @@ const TimesheetList: React.FC = () => {
       if (user?.role === 'employee') params.employee_id = user.username;
 
       const data = await timesheetApi.getAll(params);
-      setTimesheets(data);
+      setTimesheets(data?.results || []);
     } catch (error) {
       console.error('Failed to refresh timesheets after bulk upload:', error);
     }
