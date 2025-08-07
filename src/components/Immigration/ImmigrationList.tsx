@@ -18,8 +18,8 @@ const ImmigrationList: React.FC = () => {
   const [employeeFilter, setEmployeeFilter] = useState('');
   const { user } = useAuth();
 
-  const canCreate = user?.role === 'hr' || user?.role === 'admin';
-  const canEdit = user?.role === 'hr' || user?.role === 'admin';
+  const canCreate = user?.role === 'hr' || user?.role === 'admin' || user?.role === 'super_admin';
+  const canEdit = user?.role === 'hr' || user?.role === 'admin' || user?.role === 'super_admin';
   const canView = canEdit || user?.role === 'ceo';
 
   const fetchImmigrations = async () => {
@@ -31,7 +31,7 @@ const ImmigrationList: React.FC = () => {
       if (employeeFilter) params.employee_id = employeeFilter;
 
       const data = await immigrationApi.getAll(params);
-      setImmigrations(data || []);
+      setImmigrations(data?.results || []);
     } catch (error: any) {
       console.error('Failed to fetch immigration records:', error);
       setError(error.message || 'Failed to load immigration records. Please try again.');
